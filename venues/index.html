@@ -1,0 +1,2816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pakistani Wedding Venue Booking</title>
+<meta name="description" content="Book premium Pakistani wedding venues — Shaadi, Birthday, Corporate events">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Inter:wght@300;400;500;600;700&family=Dancing+Script:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --primary:#f1824a;--primary-light:#f4a070;--primary-dark:#d96a32;
+  --black:#000;--white:#fff;--dark:#0a0a0a;--dark2:#141414;--dark3:#1e1e1e;
+  --gray:#666;--gray-light:#999;--border:rgba(241,130,74,.15);
+  --font-corp:'Playfair Display',serif;--font-body:'Inter',sans-serif;--font-hand:'Dancing Script',cursive;--font-elegant:'Great Vibes',cursive;
+  --radius:12px;--transition:all .4s cubic-bezier(.4,0,.2,1);
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--black);color:var(--white);overflow-x:hidden;min-height:100vh}
+/* (g) All headings white */
+h1,h2,h3,h4{font-family:var(--font-corp);color:var(--white)}
+button{cursor:pointer;font-family:var(--font-body);border:none;outline:none}
+input{font-family:var(--font-body);outline:none}
+
+/* Utility */
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .5s ease,transform .5s ease;transform:translateY(20px);z-index:-1;background:var(--black);overflow-y:auto}
+.screen.active{opacity:1;pointer-events:auto;transform:translateY(0);z-index:10}
+.screen-inner{width:100%;max-width:600px;padding:20px;text-align:center}
+.btn-primary{background:var(--primary);color:var(--black);font-weight:600;padding:14px 40px;border-radius:50px;font-size:16px;transition:var(--transition);letter-spacing:.5px}
+.btn-primary:hover{background:var(--primary-light);transform:translateY(-2px);box-shadow:0 8px 30px rgba(241,130,74,.4)}
+.btn-primary:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.btn-outline{background:transparent;color:var(--primary);border:2px solid var(--primary);padding:12px 32px;border-radius:50px;font-size:15px;transition:var(--transition);font-weight:500}
+.btn-outline:hover{background:var(--primary);color:var(--black)}
+.btn-secondary{background:var(--dark2);color:var(--white);border:1px solid var(--border);padding:12px 32px;border-radius:50px;font-size:15px;transition:var(--transition);font-weight:500}
+.btn-secondary:hover{border-color:var(--primary);color:var(--primary)}
+/* (h) Greyed out button */
+.btn-primary.greyed{background:var(--dark3);color:var(--gray-light);opacity:.6}
+.btn-primary.greyed:hover{transform:none;box-shadow:none;background:var(--dark3)}
+.back-btn{position:fixed;top:20px;left:20px;z-index:100;background:rgba(255,255,255,.08);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1);color:var(--white);width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;transition:var(--transition);cursor:pointer}
+.back-btn:hover{background:var(--primary);color:var(--black)}
+.step-indicator{position:fixed;top:20px;right:20px;z-index:100;font-size:13px;color:var(--gray-light);background:rgba(0,0,0,.5);backdrop-filter:blur(10px);padding:8px 16px;border-radius:20px;border:1px solid var(--border)}
+.section-title{font-family:var(--font-corp);font-size:clamp(28px,5vw,42px);font-weight:700;margin-bottom:10px;color:var(--white)}
+.section-subtitle{font-family:var(--font-hand);font-size:clamp(18px,3vw,24px);color:var(--primary);margin-bottom:30px}
+
+/* Full-screen panels */
+.panels{display:flex;flex-direction:column;gap:0;width:100%;height:100vh;overflow:hidden}
+.panel{flex:1;position:relative;cursor:pointer;overflow:hidden;transition:flex .5s ease,filter .3s ease;display:flex;align-items:center;justify-content:center;min-height:80px}
+.panel:hover{flex:2;filter:brightness(1.1)}
+.panel.selected{flex:3;filter:brightness(1.2)}
+.panel-bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .6s ease}
+.panel:hover .panel-bg{transform:scale(1.05)}
+.panel-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.4));transition:var(--transition)}
+.panel:hover .panel-overlay{background:linear-gradient(to top,rgba(241,130,74,.3),rgba(0,0,0,.3))}
+.panel-content{position:relative;z-index:2;text-align:center}
+.panel-content h3{font-family:var(--font-corp);font-size:clamp(22px,4vw,36px);font-weight:700;color:var(--white);text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.panel-content p{font-family:var(--font-hand);font-size:18px;color:var(--primary);margin-top:5px}
+
+@media(min-width:768px){
+  .panels{flex-direction:row}
+  .panel{min-height:unset;min-width:80px}
+}
+
+/* (d) Calendar — fixed max width */
+.calendar-container{perspective:800px;margin:0 auto;width:100%;max-width:400px}
+.calendar{background:var(--dark2);border:1px solid var(--border);border-radius:var(--radius);padding:20px;transform:rotateX(5deg);transition:transform .4s ease;box-shadow:0 20px 60px rgba(0,0,0,.5);width:100%;max-width:400px}
+.calendar:hover{transform:rotateX(0deg)}
+.cal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.cal-header h3{font-size:18px;font-weight:600}
+.cal-nav{background:var(--dark3);border:1px solid var(--border);color:var(--white);width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--transition)}
+.cal-nav:hover{background:var(--primary);color:var(--black)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;max-width:400px}
+.cal-day-name{font-size:11px;color:var(--gray);padding:8px 0;font-weight:600;text-transform:uppercase}
+.cal-day{padding:10px 0;border-radius:8px;font-size:14px;cursor:pointer;transition:var(--transition);position:relative;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cal-day:hover:not(.disabled):not(.empty){background:rgba(241,130,74,.2);color:var(--primary)}
+.cal-day.selected{background:var(--primary);color:var(--black);font-weight:700}
+.cal-day.disabled{color:var(--gray);opacity:.4;cursor:not-allowed;text-decoration:line-through}
+.cal-day.today{border:1px solid var(--primary)}
+.cal-day.empty{cursor:default}
+.cal-day.unavailable{color:#ff6b6b;opacity:.6;cursor:pointer;background:rgba(255,0,0,.05)}
+.cal-day.unavailable:hover{opacity:1;background:rgba(255,0,0,.15)}
+
+/* Slider */
+.slider-container{width:100%;max-width:500px;margin:30px auto;padding:0 10px}
+.slider-track{position:relative;width:100%;height:8px;background:var(--dark3);border-radius:4px;cursor:pointer}
+.slider-fill{position:absolute;left:0;top:0;height:100%;background:linear-gradient(90deg,var(--primary),var(--primary-light));border-radius:4px;transition:width .1s}
+.slider-thumb{position:absolute;top:50%;transform:translate(-50%,-50%);width:28px;height:28px;background:var(--primary);border-radius:50%;cursor:grab;box-shadow:0 0 20px rgba(241,130,74,.5);transition:box-shadow .3s}
+.slider-thumb:hover{box-shadow:0 0 30px rgba(241,130,74,.8)}
+.slider-thumb:active{cursor:grabbing;transform:translate(-50%,-50%) scale(1.2)}
+.slider-value{font-size:clamp(36px,8vw,56px);font-weight:800;font-family:var(--font-corp);color:var(--primary);margin-bottom:10px;text-shadow:0 0 30px rgba(241,130,74,.3)}
+.slider-labels{display:flex;justify-content:space-between;margin-top:10px;font-size:12px;color:var(--gray)}
+
+/* Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;z-index:200;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal-overlay.active{opacity:1;pointer-events:auto}
+.modal{background:var(--dark2);border:1px solid var(--border);border-radius:16px;padding:30px;max-width:500px;width:90%;max-height:85vh;overflow-y:auto;transform:scale(.9);transition:transform .3s;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.modal-overlay.active .modal{transform:scale(1)}
+.modal h3{font-family:var(--font-corp);font-size:22px;margin-bottom:15px;color:var(--white)}
+.modal p{color:var(--gray-light);font-size:14px;line-height:1.6;margin-bottom:20px}
+.modal-close{position:absolute;top:15px;right:15px;background:none;color:var(--gray);font-size:24px;cursor:pointer}
+
+/* Popup tooltip for unavailable dates */
+.date-popup{position:fixed;background:var(--dark2);border:1px solid var(--primary);border-radius:10px;padding:12px 18px;z-index:300;font-size:13px;color:var(--white);box-shadow:0 10px 30px rgba(0,0,0,.6);max-width:250px;pointer-events:none;opacity:0;transition:opacity .2s}
+.date-popup.show{opacity:1}
+.date-popup strong{color:var(--primary);display:block;margin-bottom:4px}
+
+/* Preference cards for confirmation */
+.pref-card{background:var(--dark2);border:1px solid var(--border);border-radius:var(--radius);padding:16px;text-align:left;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;cursor:pointer;transition:var(--transition)}
+.pref-card:hover{border-color:var(--primary);background:rgba(241,130,74,.05)}
+.pref-card .label{color:var(--gray-light);font-size:13px}
+.pref-card .value{color:var(--primary);font-weight:600;font-size:15px}
+.pref-card .edit-icon{color:var(--gray);font-size:14px;margin-left:10px;opacity:0;transition:opacity .3s}
+.pref-card:hover .edit-icon{opacity:1}
+
+/* Update preferences modal options */
+.update-option{background:var(--dark3);border:1px solid var(--border);border-radius:var(--radius);padding:14px 20px;margin-bottom:8px;cursor:pointer;transition:var(--transition);text-align:left;font-size:15px;color:var(--white);display:block;width:100%}
+.update-option:hover{border-color:var(--primary);background:rgba(241,130,74,.08)}
+
+/* Client verification */
+.verify-input{width:100%;padding:14px 20px;background:var(--dark3);border:1px solid var(--border);border-radius:var(--radius);color:var(--white);font-size:16px;margin-bottom:15px;transition:var(--transition)}
+.verify-input:focus{border-color:var(--primary);box-shadow:0 0 15px rgba(241,130,74,.2)}
+
+/* Loading animation */
+.loader{width:60px;height:60px;border:3px solid var(--dark3);border-top-color:var(--primary);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 20px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Venue display */
+.venue-slide{position:fixed;inset:0;display:flex;align-items:flex-end;transition:opacity .4s,transform .4s;opacity:0;pointer-events:none}
+.venue-slide.active-slide{opacity:1;pointer-events:auto}
+.venue-bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.venue-gradient{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.95) 0%,rgba(0,0,0,.5) 40%,rgba(0,0,0,.2) 100%)}
+.venue-info{position:relative;z-index:2;padding:30px;padding-bottom:40px;width:100%}
+.venue-info h2{font-family:var(--font-corp);font-size:clamp(28px,5vw,40px);font-weight:700;margin-bottom:5px;color:var(--white)}
+.venue-tag{display:inline-block;background:var(--primary);color:var(--black);padding:4px 14px;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:10px;text-transform:uppercase;letter-spacing:1px}
+/* (h) Request Sent tag */
+.request-sent-tag{display:inline-block;background:#4caf50;color:var(--white);padding:4px 14px;border-radius:20px;font-size:12px;font-weight:700;margin-left:10px;text-transform:uppercase;letter-spacing:.5px}
+.venue-price{font-size:20px;color:var(--primary);font-weight:600;margin-bottom:5px}
+.venue-distance{font-size:14px;color:var(--gray-light);margin-bottom:10px}
+.venue-desc{font-size:14px;color:var(--gray-light);line-height:1.6;margin-bottom:20px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.venue-dots{display:none;justify-content:center;gap:8px;margin-bottom:20px}
+.venue-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);transition:var(--transition);cursor:pointer}
+.venue-dot.active-dot{background:var(--primary);width:24px;border-radius:4px}
+
+/* Venue nav buttons */
+.venue-nav-btn{position:fixed;top:50%;transform:translateY(-50%);z-index:55;background:rgba(255,255,255,.08);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1);color:var(--white);width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer;transition:var(--transition)}
+.venue-nav-btn:hover{background:var(--primary);color:var(--black)}
+.venue-nav-btn.prev{left:15px}
+.venue-nav-btn.next{right:15px}
+.venue-nav-btn:disabled{opacity:.3;cursor:not-allowed;pointer-events:none}
+
+/* Swipe hint */
+.swipe-hint{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);color:var(--gray);font-size:13px;z-index:50;animation:fadeInOut 3s ease forwards}
+@keyframes fadeInOut{0%{opacity:0}20%{opacity:1}80%{opacity:1}100%{opacity:0}}
+
+/* Venue details screen */
+.details-screen{position:fixed;inset:0;z-index:150;background:var(--black);overflow-y:auto;transform:translateY(100%);transition:transform .5s cubic-bezier(.4,0,.2,1);opacity:0}
+.details-screen.active{transform:translateY(0);opacity:1}
+.details-layout{max-width:1200px;margin:0 auto;padding:20px;padding-bottom:100px}
+.details-content{width:100%}
+
+@media(min-width:900px){
+  .details-layout{display:flex;gap:30px;padding-top:70px}
+  .details-content{flex:1;min-width:0}
+  .details-sidebar{width:360px;flex-shrink:0}
+  .details-sidebar-inner{position:sticky;top:80px}
+}
+
+.details-content h1{font-family:var(--font-elegant);font-size:clamp(36px,8vw,56px);text-align:center;color:var(--primary);margin:30px 0 5px;font-weight:400}
+.details-content .loc{text-align:center;color:var(--gray-light);font-size:14px;margin-bottom:10px}
+.details-content .desc{text-align:center;color:var(--gray-light);font-size:15px;line-height:1.7;margin-bottom:30px;padding:0 10px}
+
+@media(min-width:900px){
+  .details-content h1{text-align:left}
+  .details-content .loc{text-align:left}
+  .details-content .desc{text-align:left;padding:0}
+}
+
+/* Gallery */
+.gallery{position:relative;width:100%;aspect-ratio:16/10;border-radius:var(--radius);overflow:hidden;margin-bottom:30px;background:var(--dark2)}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.gallery-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.6);color:var(--white);width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;border:1px solid rgba(255,255,255,.1);transition:var(--transition);z-index:5}
+.gallery-nav:hover{background:var(--primary);color:var(--black)}
+.gallery-nav.prev{left:10px}
+.gallery-nav.next{right:10px}
+.gallery-dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.gallery-dots span{width:6px;height:6px;border-radius:50%;background:var(--gray);cursor:pointer;transition:var(--transition)}
+.gallery-dots span.active{background:var(--primary);width:18px;border-radius:3px}
+
+/* Zoom overlay */
+.zoom-overlay{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.95);display:flex;align-items:center;justify-content:center;cursor:zoom-out;opacity:0;pointer-events:none;transition:opacity .3s}
+.zoom-overlay.active{opacity:1;pointer-events:auto}
+.zoom-overlay img{max-width:95%;max-height:95%;object-fit:contain}
+
+/* Video player */
+.video-container{position:relative;width:100%;border-radius:var(--radius);overflow:hidden;margin-bottom:30px;background:var(--dark2)}
+.video-container video{width:100%;display:block}
+.video-controls{position:absolute;bottom:0;left:0;right:0;padding:8px 12px;background:linear-gradient(to top,rgba(0,0,0,.85),transparent);display:flex;flex-direction:column;gap:6px;z-index:5;opacity:0;transition:opacity .3s}
+.video-container:hover .video-controls{opacity:1}
+.video-progress-bar{width:100%;height:4px;background:rgba(255,255,255,.25);border-radius:2px;cursor:pointer;position:relative}
+.video-progress-bar:hover{height:6px}
+.video-progress-fill{height:100%;background:var(--primary);border-radius:2px;pointer-events:none;transition:width .1s linear}
+.video-btn-row{display:flex;align-items:center;gap:10px}
+.video-controls button{background:none;border:none;color:var(--white);width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:color .2s,transform .15s}
+.video-controls button:hover{color:var(--primary);transform:scale(1.15)}
+.video-controls button svg{width:20px;height:20px;fill:currentColor}
+.video-time{font-size:12px;color:rgba(255,255,255,.8);font-family:var(--font-body);margin-left:4px;white-space:nowrap}
+.video-vol-slider{width:70px;height:4px;accent-color:var(--primary);cursor:pointer}
+.video-spacer{flex:1}
+
+
+/* Amenity/card grids */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-bottom:30px}
+.amenity-card{background:var(--dark2);border:1px solid var(--border);border-radius:var(--radius);padding:16px;text-align:center;font-size:13px;color:var(--gray-light);transition:var(--transition)}
+.amenity-card:hover{border-color:var(--primary);color:var(--primary)}
+
+/* Selection cards */
+.select-card{background:var(--dark2);border:2px solid var(--border);border-radius:var(--radius);padding:18px;cursor:pointer;transition:var(--transition);text-align:left;position:relative}
+.select-card:hover{border-color:rgba(241,130,74,.4)}
+.select-card.selected{border-color:var(--primary);background:rgba(241,130,74,.08);box-shadow:0 0 20px rgba(241,130,74,.15)}
+.select-card h4{font-size:16px;margin-bottom:6px;color:var(--white)}
+.select-card .card-detail{font-size:13px;color:var(--gray-light);margin-bottom:3px}
+.select-card .card-price{color:var(--primary);font-weight:700;font-size:15px;margin-top:6px}
+.selected-tag{display:none;position:absolute;top:8px;right:8px;background:var(--primary);color:var(--black);font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.5px}
+.select-card.selected .selected-tag{display:block}
+
+.section-label{font-family:var(--font-corp);font-size:20px;margin:25px 0 15px;color:var(--white);text-align:left;border-left:3px solid var(--primary);padding-left:12px}
+
+/* Menu tabs */
+.menu-tabs{display:flex;gap:0;margin-bottom:20px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border)}
+.menu-tab{flex:1;padding:12px;text-align:center;font-size:14px;font-weight:600;cursor:pointer;transition:var(--transition);background:var(--dark2);color:var(--gray-light)}
+.menu-tab.active{background:var(--primary);color:var(--black)}
+
+/* Menu card */
+.menu-card{background:var(--dark2);border:2px solid var(--border);border-radius:var(--radius);padding:20px;cursor:pointer;transition:var(--transition);margin-bottom:12px;position:relative}
+.menu-card:hover{border-color:rgba(241,130,74,.4)}
+.menu-card.selected{border-color:var(--primary);background:rgba(241,130,74,.08)}
+.menu-card.selected .selected-tag{display:block}
+.menu-card h4{font-size:17px;margin-bottom:4px;color:var(--white)}
+.menu-card .menu-price{color:var(--primary);font-weight:700;font-size:18px;margin-bottom:12px}
+.menu-items-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.menu-cat{font-size:12px}
+.menu-cat strong{color:var(--primary);display:block;margin-bottom:2px;font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+.menu-cat span{color:var(--gray-light);line-height:1.4;display:block}
+
+/* Custom menu items */
+.custom-item{background:var(--dark3);border:1px solid var(--border);border-radius:8px;padding:10px 14px;cursor:pointer;transition:var(--transition);font-size:13px;color:var(--gray-light);text-align:center}
+.custom-item:hover{border-color:rgba(241,130,74,.4)}
+.custom-item.picked{border-color:var(--primary);background:rgba(241,130,74,.1);color:var(--primary)}
+.custom-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-bottom:20px}
+
+/* Summary */
+.summary-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:14px}
+.summary-row .s-label{color:var(--gray-light)}
+.summary-row .s-value{color:var(--white);font-weight:500}
+.summary-total{display:flex;justify-content:space-between;padding:16px 0;font-size:20px;font-weight:700;border-top:2px solid var(--primary);margin-top:10px}
+.summary-total .s-value{color:var(--primary)}
+
+/* Checkbox */
+.checkbox-row{display:flex;align-items:flex-start;gap:12px;margin:20px 0;text-align:left}
+.checkbox-row input[type=checkbox]{width:20px;height:20px;accent-color:var(--primary);margin-top:2px;flex-shrink:0;cursor:pointer}
+.checkbox-row label{font-size:14px;color:var(--gray-light);line-height:1.5;cursor:pointer}
+
+/* (c) Book button at bottom */
+.book-btn{position:relative;bottom:0;left:0;right:0;padding:15px 20px;background:none;z-index:160;display:flex;justify-content:center;pointer-events:none}
+.book-btn button{width:100%;max-width:400px;pointer-events:auto}
+
+/* Success screen */
+.success-icon{font-size:80px;margin-bottom:20px;animation:bounceIn .6s ease}
+@keyframes bounceIn{0%{transform:scale(0)}50%{transform:scale(1.2)}100%{transform:scale(1)}}
+
+/* Warning badge */
+.warning-box{background:rgba(241,130,74,.1);border:1px solid var(--primary);border-radius:var(--radius);padding:16px;margin:15px 0;text-align:center}
+.warning-box p{color:var(--primary);font-size:14px;line-height:1.5}
+
+/* No venues */
+.sad-emoji{font-size:80px;margin-bottom:20px;opacity:.6}
+
+/* Dropdown */
+.dropdown{position:relative;width:100%;max-width:300px;margin:0 auto}
+.dropdown-trigger{width:100%;padding:14px 20px;background:var(--dark2);border:1px solid var(--border);border-radius:var(--radius);color:var(--white);font-size:16px;text-align:left;cursor:pointer;transition:var(--transition);display:flex;justify-content:space-between;align-items:center}
+.dropdown-trigger:hover{border-color:var(--primary)}
+.dropdown-menu{position:absolute;top:calc(100% + 5px);left:0;right:0;background:var(--dark2);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;max-height:0;transition:max-height .3s ease;z-index:10}
+.dropdown-menu.open{max-height:200px}
+.dropdown-item{padding:14px 20px;cursor:pointer;transition:var(--transition);font-size:15px}
+.dropdown-item:hover{background:rgba(241,130,74,.1);color:var(--primary)}
+
+/* Sending animation */
+.sending-dots{display:flex;gap:8px;justify-content:center;margin:20px 0}
+.sending-dots span{width:12px;height:12px;background:var(--primary);border-radius:50%;animation:sendPulse 1.4s ease-in-out infinite}
+.sending-dots span:nth-child(2){animation-delay:.2s}
+.sending-dots span:nth-child(3){animation-delay:.4s}
+@keyframes sendPulse{0%,80%,100%{transform:scale(.6);opacity:.4}40%{transform:scale(1);opacity:1}}
+
+/* Confetti canvas */
+#confetti-canvas{position:fixed;inset:0;z-index:999;pointer-events:none}
+
+/* Location buttons */
+.loc-buttons{display:flex;flex-direction:column;gap:12px;max-width:350px;margin:0 auto}
+.loc-btn{padding:18px 24px;border-radius:var(--radius);font-size:16px;font-weight:500;transition:var(--transition);display:flex;align-items:center;gap:12px;justify-content:center}
+.loc-btn.primary-loc{background:var(--primary);color:var(--black)}
+.loc-btn.primary-loc:hover{background:var(--primary-light);transform:translateY(-2px)}
+.loc-btn.secondary-loc{background:var(--dark2);color:var(--white);border:1px solid var(--border)}
+.loc-btn.secondary-loc:hover{border-color:var(--primary);color:var(--primary)}
+
+/* AC/Heating toggle */
+.toggle-group{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.toggle-btn{padding:10px 20px;border-radius:var(--radius);background:var(--dark2);border:1px solid var(--border);color:var(--gray-light);font-size:14px;cursor:pointer;transition:var(--transition)}
+.toggle-btn:hover{border-color:rgba(241,130,74,.4)}
+.toggle-btn.active{border-color:var(--primary);background:rgba(241,130,74,.1);color:var(--primary)}
+
+/* Welcome client screen */
+.welcome-client{text-align:center;padding:40px 20px}
+.welcome-client .welcome-avatar{width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary-dark));display:flex;align-items:center;justify-content:center;font-size:42px;margin:0 auto 20px;color:var(--black);font-family:var(--font-corp);font-weight:700}
+.welcome-client h2{font-family:var(--font-corp);font-size:clamp(24px,5vw,36px);margin-bottom:5px;color:var(--white)}
+.welcome-client .client-name{font-family:var(--font-elegant);font-size:clamp(32px,7vw,52px);color:var(--primary);margin-bottom:15px;display:block}
+
+/* My Bookings dashboard */
+.dashboard-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:400px;margin:20px auto}
+.dashboard-card{background:var(--dark2);border:1px solid var(--border);border-radius:var(--radius);padding:24px 16px;text-align:center;cursor:pointer;transition:var(--transition)}
+.dashboard-card:hover{border-color:var(--primary);transform:translateY(-3px);box-shadow:0 8px 25px rgba(241,130,74,.15)}
+.dashboard-card .card-emoji{font-size:32px;margin-bottom:10px}
+.dashboard-card h4{font-size:14px;font-weight:600;color:var(--white)}
+
+.booking-list-item{background:var(--dark2);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:10px;text-align:left;cursor:pointer;transition:var(--transition)}
+.booking-list-item:hover{border-color:var(--primary)}
+.booking-list-item h4{font-size:15px;margin-bottom:4px;color:var(--white)}
+.booking-list-item p{font-size:13px;color:var(--gray-light);margin-bottom:2px}
+.booking-list-item .status-badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;text-transform:uppercase}
+.status-pending{background:rgba(255,193,7,.15);color:#ffc107}
+.status-confirmed{background:rgba(76,175,80,.15);color:#4caf50}
+.status-cancelled{background:rgba(244,67,54,.15);color:#f44336}
+
+/* (b) Budget panels — no longer cards, now full panels */
+/* Budget category selector — kept as fallback, but primary uses panels */
+.budget-categories{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:450px;margin:0 auto 20px}
+.budget-cat{background:var(--dark2);border:2px solid var(--border);border-radius:var(--radius);padding:18px;text-align:center;cursor:pointer;transition:var(--transition)}
+.budget-cat:hover{border-color:rgba(241,130,74,.4)}
+.budget-cat.selected{border-color:var(--primary);background:rgba(241,130,74,.08)}
+.budget-cat h4{font-size:15px;margin-bottom:4px;color:var(--white)}
+.budget-cat p{font-size:12px;color:var(--gray-light)}
+
+@media(max-width:600px){
+  .screen-inner{padding:15px}
+  .panel-content h3{font-size:20px}
+  .card-grid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
+  .menu-items-grid{grid-template-columns:1fr}
+  .custom-grid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}
+  .dashboard-grid{grid-template-columns:1fr}
+}
+.details-screen:not(.active) {
+  pointer-events: none !important;
+  z-index: -1;
+}
+
+.mobile-book-btn {
+  position: static !important;
+  margin: 20px;
+  z-index: 170;
+}
+
+
+@media(min-width:900px) {
+  .mobile-book-btn { display: none !important; }
+}
+
+@media(max-width:899px) {
+  .desktop-book-btn { display: none !important; }
+}
+
+
+</style>
+</head>
+<body>
+
+<!-- Date Popup Tooltip -->
+<div class="date-popup" id="datePopup"></div>
+
+<!-- Zoom Overlay -->
+<div class="zoom-overlay" id="zoomOverlay" onclick="closeZoom()"><img id="zoomImg" src="" alt="Zoomed"></div>
+
+<!-- Confetti Canvas -->
+<canvas id="confetti-canvas"></canvas>
+
+<!-- Back Button -->
+<button class="back-btn" id="backBtn" style="display:none" onclick="goBack()">←</button>
+
+<!-- Step Indicator -->
+<div class="step-indicator" id="stepIndicator" style="display:none">Step <span id="stepNum">1</span> of 8</div>
+
+<!-- ===== SCREEN 1: WELCOME ===== -->
+<div class="screen active" id="screen-welcome">
+  <div class="screen-inner">
+    <p style="font-family:var(--font-hand);font-size:22px;color:var(--primary);margin-bottom:10px">رمضان المبارک</p>
+    <h1 class="section-title" style="font-size:clamp(32px,7vw,52px);line-height:1.1;margin-bottom:5px">Find Your<br><span style="color:var(--primary)">Perfect Venue</span></h1>
+    <p class="section-subtitle">Creating memories that last forever</p>
+
+    <div style="display:flex;flex-direction:column;gap:12px;align-items:center">
+      <button class="btn-primary" onclick="goToStep('eventType')">Let's Begin</button>
+      <button class="btn-secondary" onclick="startMyBookings()">Client Dashboard</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCREEN 2: EVENT TYPE ===== -->
+<div class="screen" id="screen-eventType">
+  <div class="panels" id="eventPanels"></div>
+</div>
+
+<!-- ===== SCREEN 2b: SHAADI SUB TYPE ===== -->
+<div class="screen" id="screen-shaadiSubType">
+  <div class="panels" id="shaadiPanels"></div>
+</div>
+
+<!-- ===== SCREEN 3: DATE ===== -->
+<div class="screen" id="screen-eventDate">
+  <div class="screen-inner" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh">
+    <h2 class="section-title">Pick Your Date</h2>
+    <p class="section-subtitle">When is the big day?</p>
+    <div class="calendar-container">
+      <div class="calendar" id="calendar"></div>
+    </div>
+    <div class="checkbox-row" style="justify-content:center;margin-top:15px">
+      <input type="checkbox" id="dateNotDecided" onchange="toggleDateNotDecided(this.checked)">
+      <label for="dateNotDecided" style="color:var(--primary);font-weight:500">Not decided yet</label>
+    </div>
+    <button class="btn-primary" style="margin-top:15px" id="dateNextBtn" disabled onclick="finishPreferenceStep('eventDate')">Continue</button>
+  </div>
+</div>
+
+<!-- ===== SCREEN 4: GUESTS ===== -->
+<div class="screen" id="screen-guests">
+  <div class="screen-inner" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh">
+    <h2 class="section-title">How Many Guests?</h2>
+    <p class="section-subtitle">Estimate your guest count</p>
+    <div class="slider-value" id="guestValue">200</div>
+    <div class="slider-container">
+      <div class="slider-track" id="guestTrack">
+        <div class="slider-fill" id="guestFill"></div>
+        <div class="slider-thumb" id="guestThumb"></div>
+      </div>
+      <div class="slider-labels"><span>20</span><span style="color:var(--primary)">300</span><span>1,000</span></div>
+    </div>
+    <button class="btn-primary" style="margin-top:25px" onclick="confirmGuests()">Continue</button>
+  </div>
+</div>
+
+<!-- ===== SCREEN 5: BUDGET — (b) NOW PANELS ===== -->
+<div class="screen" id="screen-budget">
+  <div class="panels" id="budgetPanels"></div>
+</div>
+
+<!-- ===== SCREEN 6: VENUE TYPE ===== -->
+<div class="screen" id="screen-venueType">
+  <div class="panels" id="venueTypePanels"></div>
+</div>
+
+<!-- ===== SCREEN 7: LOCATION ===== -->
+<div class="screen" id="screen-location">
+  <div class="screen-inner" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh">
+    <h2 class="section-title">Your Location</h2>
+    <p class="section-subtitle">Where are you based?</p>
+    <div class="loc-buttons">
+      <button class="loc-btn primary-loc" onclick="usePreciseLocation()">Use Precise Location</button>
+      <button class="loc-btn secondary-loc" onclick="showManualLocation()">Select Manually</button>
+    </div>
+    <div id="manualLocSection" style="display:none;margin-top:20px;width:100%;max-width:350px">
+      <div class="dropdown">
+        <div class="dropdown-trigger" onclick="toggleDropdown()" id="cityDropdown">
+          <span id="cityLabel">Select City</span><span>▾</span>
+        </div>
+        <div class="dropdown-menu" id="cityMenu">
+          <div class="dropdown-item" onclick="selectCity('Islamabad')">Islamabad</div>
+          <div class="dropdown-item" onclick="selectCity('Rawalpindi')">Rawalpindi</div>
+        </div>
+        <div id="areaSection" style="display:none;margin-top:12px">
+  <div class="dropdown">
+    <div class="dropdown-trigger" onclick="toggleAreaDropdown()" id="areaDropdown">
+      <span id="areaLabel">Select Area</span><span>▾</span>
+    </div>
+    <div class="dropdown-menu" id="areaMenu"></div>
+  </div>
+</div>
+
+      </div>
+    </div>
+    <div id="locStatus" style="margin-top:15px;font-size:14px;color:var(--primary);display:none"></div>
+    <button class="btn-primary" style="margin-top:25px" id="locNextBtn" disabled onclick="finishPreferenceStep('location')">Continue</button>
+  </div>
+</div>
+
+<!-- ===== SCREEN 8: DISTANCE ===== -->
+<div class="screen" id="screen-distance">
+  <div class="screen-inner" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh">
+    <h2 class="section-title">Max Distance</h2>
+    <p class="section-subtitle">How far should the venue be?</p>
+    <div class="slider-value" id="distValue">15 KM</div>
+    <div class="slider-container">
+      <div class="slider-track" id="distTrack">
+        <div class="slider-fill" id="distFill"></div>
+        <div class="slider-thumb" id="distThumb"></div>
+      </div>
+      <div class="slider-labels"><span>1 KM</span><span>50 KM</span></div>
+    </div>
+    <button class="btn-primary" style="margin-top:25px" onclick="prefs.maxDistance=currentDistance;finishPreferenceStep('distance')">Continue</button>
+  </div>
+</div>
+
+<!-- ===== SCREEN 9: CONFIRMATION ===== -->
+<div class="screen" id="screen-confirmation">
+  <div class="screen-inner" style="padding-top:60px;padding-bottom:40px">
+    <h2 class="section-title">Your Preferences</h2>
+    <p class="section-subtitle">Review your selections</p>
+    <div id="prefsSummary"></div>
+    <div style="display:flex;gap:12px;justify-content:center;margin-top:25px;flex-wrap:wrap">
+      <button class="btn-primary" onclick="goToStep('loading')">See Venues</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCREEN 10: LOADING ===== -->
+<div class="screen" id="screen-loading">
+  <div class="screen-inner">
+    <div class="loader"></div>
+    <h2 class="section-title" style="font-size:24px">Finding Venues</h2>
+    <p style="color:var(--gray-light);font-size:14px">Matching your preferences...</p>
+  </div>
+</div>
+
+<!-- ===== SCREEN 11: VERIFICATION ===== -->
+<div class="modal-overlay" id="screen-verification">
+  <div class="modal" style="position:relative">
+    <h3 style="text-align:center" id="verifyTitle">Client Verification</h3>
+    <p style="text-align:center" id="verifySubtitle">Please enter your Client ID to proceed</p>
+    <input type="text" class="verify-input" id="clientIdInput" placeholder="Enter Client ID (e.g. CLI001)">
+    <div id="verifyError" style="color:#ff6b6b;font-size:13px;margin-bottom:10px;display:none"></div>
+    <button class="btn-primary" style="width:100%;margin-bottom:15px" onclick="verifyClient()">Verify</button>
+    <p style="text-align:center;font-size:13px;color:var(--gray-light)">
+      New User? <a href="https://wa.me/03345833757?text=Hello%2C%20I%20would%20like%20to%20request%20a%20Client%20ID" target="_blank" id="whatsappLink" style="color:var(--primary);text-decoration:underline">Request a Client ID now</a>
+    </p>
+  </div>
+</div>
+
+<!-- ===== SCREEN: WELCOME CLIENT ===== -->
+<div class="screen" id="screen-welcomeClient">
+  <div class="screen-inner">
+    <div class="welcome-client">
+      <div class="welcome-avatar" id="clientAvatar">A</div>
+      <h2>Welcome Back!</h2>
+      <span class="client-name" id="clientWelcomeName">Ahmed Khan</span>
+      <p style="color:var(--gray-light);font-size:14px;margin-bottom:30px">We're glad to have you. Let's find your perfect venue.</p>
+      <div class="loader" id="welcomeLoader"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCREEN 12: VENUE DISPLAY ===== -->
+<div class="screen" id="screen-venueDisplay">
+  <div id="venueSlides"></div>
+  <div class="venue-dots" id="venueDots" style="position:fixed;bottom:90px;left:50%;transform:translateX(-50%);z-index:50"></div>
+  <button class="venue-nav-btn prev" id="venuePrevBtn" style="display:none" onclick="goToVenueSlide(currentVenueIdx-1)">‹</button>
+  <button class="venue-nav-btn next" id="venueNextBtn" style="display:none" onclick="goToVenueSlide(currentVenueIdx+1)">›</button>
+  <!-- (e) Update button on venue display now goes to confirmation -->
+  <button class="back-btn" id="venueUpdateBtn" style="display:none;z-index:55;top:20px;left:70px;width:auto;border-radius:var(--radius);padding:0 14px;font-size:13px" onclick="goToConfirmFromVenueDisplay()">Update Preferences</button>
+</div>
+
+<!-- ===== SCREEN: NO VENUES ===== -->
+<div class="screen" id="screen-noVenues">
+  <div class="screen-inner">
+    <div class="sad-emoji">😔</div>
+    <h2 class="section-title" style="font-size:28px">Oops! No Venues Found</h2>
+    <p style="color:var(--gray-light);margin-bottom:25px">Try updating your preferences for better results.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <button class="btn-outline" onclick="goToConfirmFromVenueDisplay()">Update Preferences</button>
+      <button class="btn-primary" onclick="location.reload()">Start Over</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== VENUE DETAILS SCREEN ===== -->
+<div class="details-screen" id="screen-venueDetails">
+  <button class="back-btn" style="z-index:170;display:flex" onclick="closeDetails()">←</button>
+  
+  <div class="details-layout">
+    <div class="details-content" id="detailsContent"></div>
+    
+    <div class="details-sidebar" id="detailsSidebar" style="display:none">
+      <div class="details-sidebar-inner">
+        <div class="section-label">Booking Summary</div>
+        <div id="bookingSummarySidebar"></div>
+        
+        <div class="book-btn desktop-book-btn" id="bookBtnBar" style="display:none; margin-top: 20px;">
+  <button class="btn-primary" style="width:100%; font-size:17px; padding:16px" onclick="attemptBooking()">
+    Book This Venue
+  </button>
+</div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Mobile Book Button -->
+<div class="book-btn mobile-book-btn" id="mobileBookBtn" style="display:none;">
+  <button class="btn-primary" style="width:100%; max-width:400px; font-size:17px; padding:16px" onclick="attemptBooking()">
+    Book This Venue
+  </button>
+</div>
+
+  
+</div>
+
+<!-- ===== UPDATE PREFERENCES MODAL ===== -->
+<div class="modal-overlay" id="updateModal">
+  <div class="modal" style="position:relative">
+    <button class="modal-close" onclick="closeUpdateModal()">×</button>
+    <h3>What do you want to update?</h3>
+    <div id="updateOptions"></div>
+  </div>
+</div>
+
+<!-- ===== GUEST UPDATE MODAL ===== -->
+<div class="modal-overlay" id="guestUpdateModal">
+  <div class="modal" style="position:relative">
+    <button class="modal-close" onclick="closeGuestUpdateModal()">×</button>
+    <h3>Update Guests</h3>
+    <div class="slider-value" id="guestUpdateValue" style="font-size:36px">200</div>
+    <div class="slider-container">
+      <div class="slider-track" id="guestUpdateTrack"><div class="slider-fill" id="guestUpdateFill"></div><div class="slider-thumb" id="guestUpdateThumb"></div></div>
+      <div class="slider-labels"><span>20</span><span>1,000</span></div>
+    </div>
+    <button class="btn-primary" style="margin-top:20px;width:100%" onclick="saveGuestUpdate()">Save</button>
+  </div>
+</div>
+
+<!-- ===== WARNING MODAL ===== -->
+<div class="modal-overlay" id="warningModal">
+  <div class="modal" style="position:relative;text-align:center">
+    <div id="warningContent"></div>
+  </div>
+</div>
+
+<!-- ===== FINAL CONFIRM MODAL ===== -->
+<div class="modal-overlay" id="finalConfirmModal">
+  <div class="modal" style="position:relative;text-align:center">
+    <h3>Important Notice</h3>
+    <p style="line-height:1.7">This is <strong style="color:var(--primary)">not a booking confirmation</strong>. We will review your preferences before sending them to the venue. Please avoid duplicate submissions for the same venue.</p>
+    <button class="btn-primary" style="margin-top:10px" onclick="submitBooking()">I Understand</button>
+  </div>
+</div>
+
+<!-- ===== SENDING SCREEN ===== -->
+<div class="modal-overlay" id="sendingModal">
+  <div class="modal" style="text-align:center;border:none;background:transparent;box-shadow:none">
+    <div class="sending-dots"><span></span><span></span><span></span></div>
+    <h3 style="font-size:20px">Sending Your Proposal...</h3>
+    <p style="color:var(--gray-light)">Please wait while we process your booking.</p>
+  </div>
+</div>
+
+<!-- ===== SUCCESS SCREEN ===== -->
+<div class="screen" id="screen-bookingSuccess">
+  <div class="screen-inner">
+    <div class="success-icon">🎉</div>
+    <h2 class="section-title">Booking Submitted!</h2>
+    <p class="section-subtitle">Your proposal has been sent successfully</p>
+    <p style="color:var(--gray-light);font-size:14px;margin-bottom:10px">Our team will review and get back to you shortly.</p>
+    <p style="color:var(--primary);font-size:16px;font-weight:600" id="redirectTimer">Redirecting in 10 seconds...</p>
+  </div>
+</div>
+
+<!-- ===== MY BOOKINGS SCREEN ===== -->
+<div class="screen" id="screen-myBookings">
+  <div class="screen-inner" style="padding-top:60px;padding-bottom:40px">
+    <h2 class="section-title">My Dashboard</h2>
+    <p class="section-subtitle" id="dashboardClientName">Welcome!</p>
+    <div class="dashboard-grid">
+      <div class="dashboard-card" onclick="goToStep('eventType');dashboardMode=false">
+        <h4>New Booking</h4>
+      </div>
+      <div class="dashboard-card" onclick="showMyBookingsList()">
+        <h4>My Bookings</h4>
+      </div>
+    </div>
+    <div id="bookingsListContainer" style="display:none;margin-top:20px">
+      <div class="section-label">Your Bookings</div>
+      <div id="bookingsList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== (h) VENUE BOOKED POPUP MODAL ===== -->
+<div class="modal-overlay" id="venueBookedModal">
+  <div class="modal" style="position:relative;text-align:center">
+    <button class="modal-close" onclick="closeVenueBookedModal()">×</button>
+    <h3 id="venueBookedTitle">Booking Request Sent</h3>
+    <p id="venueBookedMsg"></p>
+    <div style="display:flex;gap:12px;justify-content:center;margin-top:15px;flex-wrap:wrap">
+      <button class="btn-outline" id="venueBookedUpdateBtn" onclick="handleVenueBookedUpdate()">Update Preferences</button>
+      <button class="btn-primary" style="background:#ff6b6b" id="venueBookedCancelBtn" onclick="handleVenueBookedCancel()">Cancel Request</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PREMADE MENUS UNAVAILABLE MODAL ===== -->
+<div class="modal-overlay" id="premadeUnavailableModal">
+  <div class="modal" style="position:relative;text-align:center">
+    <button class="modal-close" onclick="closePremadeUnavailableModal()">×</button>
+    <h3 style="margin-bottom:15px">Pre-made Menus Unavailable</h3>
+    <p id="premadeUnavailableMsg" style="line-height:1.7"></p>
+    <button class="btn-primary" style="margin-top:15px" onclick="closePremadeUnavailableModal()">OK</button>
+  </div>
+</div>
+
+<!-- ===== CUSTOM MENU TYPE SELECTION MODAL ===== -->
+<div class="modal-overlay" id="customMenuTypeModal">
+  <div class="modal" style="position:relative;text-align:center">
+    <button class="modal-close" onclick="closeCustomMenuTypeModal()">×</button>
+    <h3 style="margin-bottom:10px">What type of menu do you prefer?</h3>
+    <p style="color:var(--gray-light);font-size:14px;margin-bottom:20px">Select one option below</p>
+    <div style="display:flex;flex-direction:column;gap:12px;max-width:300px;margin:0 auto">
+      <button class="btn-outline" style="width:100%;padding:16px;font-size:16px" onclick="selectCustomMenuType('single')">Single Dish Menu</button>
+      <button class="btn-outline" style="width:100%;padding:16px;font-size:16px" onclick="selectCustomMenuType('multiple')">Multiple Dish Menu</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLASH CHOICE MODAL (for / items) ===== -->
+<div class="modal-overlay" id="slashChoiceModal">
+  <div class="modal" style="position:relative;text-align:center">
+    <button class="modal-close" onclick="closeSlashChoiceModal()">×</button>
+    <h3 style="margin-bottom:10px">Choose One Option</h3>
+    <p id="slashChoiceCategory" style="color:var(--primary);font-size:13px;text-transform:uppercase;letter-spacing:1px;margin-bottom:15px"></p>
+    <div id="slashChoiceOptions" style="display:flex;flex-direction:column;gap:10px;max-width:350px;margin:0 auto"></div>
+  </div>
+</div>
+
+<script>
+// ===== CONFIG =====
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxtftATf40YGf4w1wrmaQSL-90aIrB_wqu_EgRE83qyYXJYU5zeEzCuZe_F7KniHtQMDA/exec';
+const WHATSAPP_URL = 'https://wa.me/923345833757?text=Hi%2C%20I%20would%20like%20to%20request%20a%20Client%20ID%20for%20venue%20booking.';
+// (h) WhatsApp number for cancel requests
+const CANCEL_WHATSAPP_NUM = '923345833757';
+
+// ===== STATE =====
+let prefs = {};
+let selections = {};
+let currentStep = 'welcome';
+let stepHistory = [];
+let filteredVenues = [];
+let currentVenueIdx = 0;
+let currentGuests = 200;
+let currentBudget = 500000;
+let currentDistance = 15;
+let calMonth = new Date().getMonth();
+let calYear = new Date().getFullYear();
+let detailGalleryIdx = 0;
+let currentDetailVenue = null;
+let clientInfo = null;
+let dashboardMode = false;
+let updatingSinglePref = null;
+let returnAfterUpdate = null;
+let verifyCallback = null;
+let clientBookings = [];
+
+// (h) Track booked venues in current session: { venueId, bookingId, status }
+let bookedVenuesInSession = [];
+// Currently selected booked venue for popup
+let currentBookedPopupVenue = null;
+
+const CITY_COORDS = {
+  Islamabad: { lat: 33.6844, lng: 73.0479 },
+  Rawalpindi: { lat: 33.5651, lng: 73.0169 }
+};
+
+const CITY_AREAS = {
+  Islamabad: [
+  { name: 'AGOCHS', lat: 33.5604043, lng: 73.1447753 },
+  { name: 'Airport Green Garden', lat: 33.5625083, lng: 72.8745749 },
+  { name: 'Alipur Farash', lat: 33.6484273, lng: 73.1831068 },
+  { name: 'B-17 (Multi Gardens)', lat: 33.6883311, lng: 72.8010462 },
+  { name: 'Bahria Enclave', lat: 33.6958888, lng: 73.2046074 },
+  { name: 'Bahria Garden City', lat: 33.5284833, lng: 73.0991422 },
+  { name: 'Bahria Town Phase 2', lat: 33.559249, lng: 73.1086816 },
+  { name: 'Bahria Town Phase 3', lat: 33.5532687, lng: 73.1039874 },
+  { name: 'Bahria Town Phase 5', lat: 33.5553842, lng: 73.1254255 },
+  { name: 'Bahria Town Phase 6', lat: 33.5558072, lng: 73.1323278 },
+  { name: 'Bahria Town Phase 7', lat: 33.5294502, lng: 73.1054306 },
+  { name: 'Bani Gala', lat: 33.7105199, lng: 73.1419779 },
+  { name: 'Bhara Kahu', lat: 33.7403512, lng: 73.1588284 },
+  { name: 'Blue Area', lat: 33.7179558, lng: 73.0608543 },
+  { name: 'CBR Town', lat: 33.5575456, lng: 73.1407828 },
+  { name: 'Chak Shahzad', lat: 33.6621171, lng: 73.1333958 },
+  { name: 'D-12', lat: 33.7005771, lng: 72.9385312 },
+  { name: 'D-17', lat: 33.6572533, lng: 72.8489209 },
+  { name: 'DHA Phase 1', lat: 33.5274885, lng: 73.0776856 },
+  { name: 'DHA Phase 2', lat: 33.5276785, lng: 73.1320844 },
+  { name: 'DHA Phase 3', lat: 33.5281423, lng: 73.1114804 },
+  { name: 'DHA Phase 5', lat: 33.526295, lng: 73.1874628 },
+  { name: 'Diplomatic Enclave', lat: 33.7272347, lng: 73.1067565 },
+  { name: 'E-7', lat: 33.7328404, lng: 73.0107607 },
+  { name: 'E-8', lat: 33.7225232, lng: 73.0217366 },
+  { name: 'E-9', lat: 33.7168157, lng: 73.0061127 },
+  { name: 'E-11', lat: 33.6975337, lng: 72.9667156 },
+  { name: 'F-5', lat: 33.7360604, lng: 73.07741 },
+  { name: 'F-6', lat: 33.7310265, lng: 73.0642201 },
+  { name: 'F-7', lat: 33.7310614, lng: 73.0642201 },
+  { name: 'F-8', lat: 33.7108926, lng: 73.0298234 },
+  { name: 'F-10', lat: 33.6923678, lng: 72.9947775 },
+  { name: 'F-11', lat: 33.6834305, lng: 72.9778521 },
+  { name: 'Faisal Town', lat: 33.608979, lng: 72.8623128 },
+  { name: 'G-5', lat: 33.7206388, lng: 73.0778091 },
+  { name: 'G-6', lat: 33.7144058, lng: 73.0756188 },
+  { name: 'G-7', lat: 33.7054476, lng: 73.0293554 },
+  { name: 'G-8', lat: 33.6967185, lng: 73.0117244 },
+  { name: 'G-9 (Karachi Company)', lat: 33.6873245, lng: 73.0225914 },
+  { name: 'G-10', lat: 33.6782865, lng: 73.005515 },
+  { name: 'G-11', lat: 33.6693336, lng: 72.9883823 },
+  { name: 'G-12', lat: 33.6587513, lng: 72.9707315 },
+  { name: 'G-13', lat: 33.6503976, lng: 72.9528932 },
+  { name: 'G-14', lat: 33.6422136, lng: 72.9352558 },
+  { name: 'G-15', lat: 33.6322404, lng: 72.9172381 },
+  { name: 'G-16', lat: 33.6237909, lng: 72.9012895 },
+  { name: 'Ghouri Town', lat: 33.6218851, lng: 73.1196499 },
+  { name: 'Golra Sharif', lat: 33.6928026, lng: 72.9689652 },
+  { name: 'Gulberg Greens', lat: 33.6087587, lng: 73.146081 },
+  { name: 'Gulberg Residencia', lat: 33.5996424, lng: 73.2097042 },
+  { name: 'H-8', lat: 33.6813901, lng: 73.0519637 },
+  { name: 'H-9', lat: 33.6719211, lng: 73.0341134 },
+  { name: 'H-10 (IIUI)', lat: 33.6629376, lng: 73.0168947 },
+  { name: 'H-12 (NUST)', lat: 33.6449016, lng: 72.9819913 },
+  { name: 'H-13', lat: 33.6358865, lng: 72.9667685 },
+  { name: 'Humak', lat: 33.5437864, lng: 73.1238577 },
+  { name: 'I-8', lat: 33.6665129, lng: 73.0628557 },
+  { name: 'I-9', lat: 33.6665478, lng: 73.0628557 },
+  { name: 'I-10', lat: 33.648104, lng: 72.9992904 },
+  { name: 'I-11', lat: 33.6389836, lng: 73.0107921 },
+  { name: 'I-12', lat: 33.6300385, lng: 72.9901182 },
+  { name: 'I-14', lat: 33.6115168, lng: 72.9577937 },
+  { name: 'I-16', lat: 33.5863381, lng: 72.9206219 },
+  { name: 'Jinnah Gardens', lat: 33.5749334, lng: 73.1665154 },
+  { name: 'Korang Town', lat: 33.5783947, lng: 73.1343175 },
+  { name: 'Lohi Bhair', lat: 33.5819205, lng: 73.1578946 },
+  { name: 'Margalla Town', lat: 33.6698996, lng: 73.1016138 },
+  { name: 'Model Town Humak', lat: 33.5391362, lng: 73.1350772 },
+  { name: 'Mumtaz City', lat: 33.5850107, lng: 72.8465407 },
+  { name: 'Naval Anchorage', lat: 33.5800198, lng: 73.1800726 },
+  { name: 'Nilore', lat: 33.6541296, lng: 73.2291762 },
+  { name: 'Park Enclave', lat: 33.6723751, lng: 73.1583059 },
+  { name: 'Park View City', lat: 33.7197335, lng: 73.2010658 },
+  { name: 'PWD Housing Society', lat: 33.5715662, lng: 73.1406127 },
+  { name: 'Rawal Town', lat: 33.685176, lng: 73.1139639 },
+  { name: 'Saidpur Village', lat: 33.7436937, lng: 73.0639738 },
+  { name: 'Shah Allah Ditta', lat: 33.7130819, lng: 72.9135991 },
+  { name: 'Sihala', lat: 33.5448164, lng: 73.1842843 },
+  { name: 'Soan Gardens', lat: 33.5619588, lng: 73.1445052 },
+  { name: 'Tarnol', lat: 33.6538773, lng: 72.8998114 },
+  { name: 'Top City-1', lat: 33.5698153, lng: 72.849319 },
+  { name: 'University Town', lat: 33.584272, lng: 72.8752578 },
+  { name: 'Zaraj Housing Scheme', lat: 33.5146973, lng: 73.1479596 }
+  ]
+};
+
+
+const preferenceSteps = ['eventType','shaadiSubType','eventDate','guests','budget','venueType','location','distance'];
+const stepNumbers = { eventType:1, shaadiSubType:2, eventDate:3, guests:4, budget:5, venueType:6, location:7, distance:8 };
+
+// ===== MOCK DATA =====
+let unavailableDates = [
+  { date:'2026-03-23', reason:'Pakistan Day — National Holiday' },
+  { date:'2026-05-01', reason:'Labour Day — National Holiday' },
+  { date:'2026-08-14', reason:'Independence Day — National Holiday' },
+  { date:'2026-12-25', reason:'Quaid-e-Azam Day' },
+  { date:'2026-03-14', reason:'Shab-e-Meraj — Venue Closed' },
+  { date:'2026-04-15', reason:'Fully Booked' },
+  { date:'2026-04-16', reason:'Fully Booked' },
+];
+
+let mockClients = [
+  { clientId:'CLI001', name:'Ahmed Khan', email:'ahmed@example.com', phone:'+923001234567' },
+  { clientId:'CLI002', name:'Sara Ali', email:'sara@example.com', phone:'+923009876543' },
+  { clientId:'CLI003', name:'Usman Tariq', email:'usman@example.com', phone:'+923005551234' },
+];
+
+let venues = [
+  {
+    id:'V001',name:'Royal Orchid Banquet',tag:'Premium',
+    budgetCategory:'Premium',
+    description:'An exquisite banquet hall featuring grand chandeliers, marble flooring, and a regal ambiance.',
+    location:'F-7 Markaz, Islamabad',city:'Islamabad',
+    coordinates:{lat:33.7215,lng:73.058},venueType:'Banquet Hall',
+    eventTypes:['Shaadi','Birthday','Corporate'],startingPrice:2500,
+    images:['https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1200','https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=1200','https://images.unsplash.com/photo-1478146059778-26028b07395a?w=1200','https://images.unsplash.com/photo-1505236858219-8359eb29e329?w=1200'],
+    videoUrl:'https://www.w3schools.com/html/mov_bbb.mp4',
+    amenities:['Valet Parking','Bridal Suite','Stage Setup','Sound System','Photography Area','Prayer Room'],
+    halls:[
+      {id:'H1',name:'Grand Ballroom',hallCharges:150000,acCharges:50000,heatingCharges:40000,capacity:800,minGuestsToWaive:400},
+      {id:'H2',name:'Crystal Hall',hallCharges:80000,acCharges:30000,heatingCharges:25000,capacity:400,minGuestsToWaive:200}
+    ],
+    menus:[
+      {id:'M1',name:'Royal Feast',pricePerHead:3500,starters:['Chicken Malai Boti','Seekh Kebab','Spring Rolls'],mainCourse:['Chicken Biryani','Mutton Karahi','Butter Naan','Dal Makhni'],desserts:['Gulab Jamun','Kheer','Jalebi'],drinks:['Soft Drinks','Fresh Juice','Kashmiri Chai']},
+      {id:'M2',name:'Classic Dinner',pricePerHead:2500,starters:['Chicken Tikka','Fish Fry'],mainCourse:['Chicken Pulao','Beef Qorma','Tandoori Roti'],desserts:['Kheer','Fruit Chaat'],drinks:['Soft Drinks','Water']}
+    ],
+    timeSlots:['Afternoon','Evening']
+  },
+  {
+    id:'V002',name:'Emerald Marquee',tag:'Luxury',
+    budgetCategory:'Luxury',
+    description:'A sprawling open-air marquee surrounded by lush gardens, perfect for magical celebrations under the stars.',
+    location:'GT Road, Rawalpindi',city:'Rawalpindi',
+    coordinates:{lat:33.581,lng:73.0482},venueType:'Marquee',
+    eventTypes:['Shaadi','Birthday'],startingPrice:1800,
+    images:['https://images.unsplash.com/photo-1530023367847-a683933f4172?w=1200','https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=1200','https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=1200'],
+    amenities:['Parking','Stage Setup','Lighting','Generator Backup','Catering Kitchen'],
+    halls:[
+      {id:'H3',name:'Main Marquee',hallCharges:100000,acCharges:60000,heatingCharges:45000,capacity:1000,minGuestsToWaive:500},
+      {id:'H4',name:'Side Hall',hallCharges:50000,acCharges:20000,heatingCharges:15000,capacity:300,minGuestsToWaive:150}
+    ],
+    menus:[
+      {id:'M3',name:'Grand Dastarkhan',pricePerHead:2800,starters:['Chapli Kebab','Chicken Wings','Samosa'],mainCourse:['Kabuli Pulao','Nihari','Chicken Handi','Garlic Naan'],desserts:['Ras Malai','Gajar Ka Halwa'],drinks:['Lassi','Rooh Afza','Soft Drinks']},
+      {id:'M4',name:'Budget Feast',pricePerHead:1800,starters:['Pakora','Chana Chaat'],mainCourse:['Chicken Biryani','Mixed Vegetable','Roti'],desserts:['N/A'],drinks:['Soft Drinks']}
+    ],
+    timeSlots:['Afternoon','Evening']
+  },
+  {
+    id:'V003',name:'Jasmine Garden Lawn',tag:'Elegant',
+    budgetCategory:'Standard',
+    description:'A beautifully manicured garden lawn with fountains and fairy lights — ideal for intimate gatherings.',
+    location:'Bahria Town, Rawalpindi',city:'Rawalpindi',
+    coordinates:{lat:33.526,lng:73.089},venueType:'Lawn',
+    eventTypes:['Shaadi','Birthday','Corporate'],startingPrice:1500,
+    images:['https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=1200','https://images.unsplash.com/photo-1507504031003-b417219a0fde?w=1200','https://images.unsplash.com/photo-1520854221256-17451cc331bf?w=1200'],
+    amenities:['Open Parking','Fairy Lights','Sound System','Food Stalls Area','Kids Play Area'],
+    halls:[
+      {id:'H5',name:'Garden Pavilion',hallCharges:60000,acCharges:0,heatingCharges:30000,capacity:500,minGuestsToWaive:250}
+    ],
+    menus:[
+      {id:'M5',name:'Garden Special',pricePerHead:2200,starters:['BBQ Platter','Dahi Baray'],mainCourse:['Chicken Biryani','Seekh Kebab','Naan'],desserts:['Kulfi','Kheer'],drinks:['Lemon Water','Soft Drinks','Doodh Patti']}
+    ],
+    timeSlots:['Evening']
+  }
+];
+
+// ===== HELPER FUNCTIONS =====
+function haversine(c1, c2) {
+  const R = 6371, toRad = x => x * Math.PI / 180;
+  const dLat = toRad(c2.lat - c1.lat), dLng = toRad(c2.lng - c1.lng);
+  const a = Math.sin(dLat/2)**2 + Math.cos(toRad(c1.lat)) * Math.cos(toRad(c2.lat)) * Math.sin(dLng/2)**2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+}
+
+function formatPKR(n) {
+  return 'PKR ' + n.toLocaleString('en-PK');
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById('screen-' + id);
+  if (el) el.classList.add('active');
+}
+
+function updateBackBtn() {
+  const show = (preferenceSteps.includes(currentStep) && stepHistory.length > 0) || currentStep === 'confirmation' || currentStep === 'myBookings';
+  document.getElementById('backBtn').style.display = show ? 'flex' : 'none';
+}
+
+function updateStepIndicator() {
+  const num = stepNumbers[currentStep];
+  const el = document.getElementById('stepIndicator');
+  if (num && !updatingSinglePref) {
+    el.style.display = 'block';
+    document.getElementById('stepNum').textContent = num;
+  } else {
+    el.style.display = 'none';
+  }
+}
+
+// (a) Push browser history state for mobile back navigation
+function goToStep(step) {
+  // FIX: Close venue details screen when navigating away from venue display
+  if (currentStep === 'venueDisplay' && step !== 'venueDisplay') {
+    const detailsScreen = document.getElementById('screen-venueDetails');
+    if (detailsScreen && detailsScreen.classList.contains('active')) {
+      detailsScreen.classList.remove('active');
+      document.getElementById('bookBtnBar').style.display = 'none';
+    }
+  }
+
+  if (preferenceSteps.includes(currentStep) || currentStep === 'confirmation' || currentStep === 'myBookings' || currentStep === 'welcome') {
+    stepHistory.push(currentStep);
+  }
+  currentStep = step;
+  showScreen(step);
+  updateBackBtn();
+  updateStepIndicator();
+
+  // Push state so browser back button works
+  history.pushState({ step: step }, '', '');
+
+  if (step === 'confirmation') { updatingSinglePref = null; buildConfirmation(); }
+  if (step === 'loading') startLoading();
+}
+
+
+function goBack() {
+  if (stepHistory.length === 0) return;
+  
+  // FIX: Close venue details screen when going back from venue display
+  const detailsScreen = document.getElementById('screen-venueDetails');
+  if (detailsScreen && detailsScreen.classList.contains('active')) {
+    detailsScreen.classList.remove('active');
+    document.getElementById('bookBtnBar').style.display = 'none';
+  }
+
+  const prev = stepHistory.pop();
+  currentStep = prev;
+  updatingSinglePref = null;
+  showScreen(prev);
+  updateBackBtn();
+  updateStepIndicator();
+}
+
+
+// (a) Listen to popstate for mobile back button
+window.addEventListener('popstate', function(e) {
+  if (currentStep === 'welcome') return;
+  // If details screen is open, close it
+  if (document.getElementById('screen-venueDetails').classList.contains('active')) {
+    closeDetails();
+    return;
+  }
+  // Close any open modals first
+  const modals = ['updateModal','guestUpdateModal','warningModal','finalConfirmModal','venueBookedModal','premadeUnavailableModal','customMenuTypeModal','slashChoiceModal'];
+  for (const m of modals) {
+    const el = document.getElementById(m);
+    if (el && el.classList.contains('active')) {
+      el.classList.remove('active');
+      return;
+    }
+  }
+  goBack();
+});
+
+function finishPreferenceStep(step) {
+  if (step === 'eventDate') prefs.eventDate = prefs.eventDate;
+  if (step === 'budget') prefs.budgetCategory = prefs.budgetCategory;
+  if (step === 'location') { /* already set */ }
+  
+  if (updatingSinglePref) {
+    updatingSinglePref = null;
+    goToStep('confirmation');
+    return;
+  }
+  
+  const flow = ['eventType','shaadiSubType','eventDate','guests','budget','venueType','location','distance','confirmation'];
+  const idx = flow.indexOf(step);
+  if (idx >= 0 && idx < flow.length - 1) {
+    let next = flow[idx + 1];
+    if (next === 'shaadiSubType' && prefs.eventType !== 'Shaadi') next = flow[idx + 2];
+    goToStep(next);
+  }
+}
+
+// ===== EVENT TYPE PANELS =====
+function buildEventPanels() {
+  const types = [
+    { name: 'Shaadi', bg: 'https://widestar.pk/wp-content/uploads/2026/02/wedding.webp', sub: 'Wedding Celebrations' },
+    { name: 'Birthday', bg: 'https://widestar.pk/wp-content/uploads/2026/02/birthday.webp', sub: 'Birthday Parties' },
+    { name: 'Corporate', bg: 'https://widestar.pk/wp-content/uploads/2026/02/corporate.webp', sub: 'Corporate Events' }
+  ];
+  const container = document.getElementById('eventPanels');
+  container.innerHTML = types.map(t => `
+    <div class="panel" onclick="selectEventType('${t.name}')">
+      <div class="panel-bg" style="background-image:url('${t.bg}')"></div>
+      <div class="panel-overlay"></div>
+      <div class="panel-content"><h3>${t.name}</h3><p>${t.sub}</p></div>
+    </div>
+  `).join('');
+}
+
+function selectEventType(type) {
+  prefs.eventType = type;
+  if (updatingSinglePref) {
+    if (type === 'Shaadi') {
+      updatingSinglePref = 'shaadiSubType';
+      goToStep('shaadiSubType');
+    } else {
+      prefs.shaadiSubType = null;
+      updatingSinglePref = null;
+      goToStep('confirmation');
+    }
+    return;
+  }
+  if (type === 'Shaadi') {
+    goToStep('shaadiSubType');
+  } else {
+    prefs.shaadiSubType = null;
+    goToStep('eventDate');
+  }
+}
+
+function buildShaadiPanels() {
+  const subs = [
+    { name:'Engagement', bg:'https://widestar.pk/wp-content/uploads/2026/02/Engagement.webp' },
+    { name:'Mehndi', bg:'https://widestar.pk/wp-content/uploads/2026/02/Mehndi-1.webp' },
+    { name:'Baraat', bg:'https://widestar.pk/wp-content/uploads/2025/10/baraat.webp' },
+    { name:'Walima', bg:'https://widestar.pk/wp-content/uploads/2025/10/walima.webp' }
+  ];
+  const container = document.getElementById('shaadiPanels');
+  container.innerHTML = subs.map(s => `
+    <div class="panel" onclick="selectShaadiSub('${s.name}')">
+      <div class="panel-bg" style="background-image:url('${s.bg}')"></div>
+      <div class="panel-overlay"></div>
+      <div class="panel-content"><h3>${s.name}</h3></div>
+    </div>
+  `).join('');
+}
+
+function selectShaadiSub(sub) {
+  prefs.shaadiSubType = sub;
+  if (updatingSinglePref) {
+    updatingSinglePref = null;
+    goToStep('confirmation');
+    return;
+  }
+  goToStep('eventDate');
+}
+
+// ===== VENUE TYPE PANELS =====
+function buildVenueTypePanels() {
+  const types = [
+    { name:'Banquet Hall', bg:'https://widestar.pk/wp-content/uploads/2026/02/marriage-hall.webp', sub:'Indoor Elegance' },
+    { name:'Marquee', bg:'https://widestar.pk/wp-content/uploads/2026/02/marquee.webp', sub:'Grand Open-Air' },
+    { name:'Lawn', bg:'https://widestar.pk/wp-content/uploads/2026/02/Lawn.webp', sub:'Garden Serenity' }
+  ];
+  const container = document.getElementById('venueTypePanels');
+  container.innerHTML = types.map(t => `
+    <div class="panel" onclick="selectVenueType('${t.name}')">
+      <div class="panel-bg" style="background-image:url('${t.bg}')"></div>
+      <div class="panel-overlay"></div>
+      <div class="panel-content"><h3>${t.name}</h3><p>${t.sub}</p></div>
+    </div>
+  `).join('');
+}
+
+function selectVenueType(type) {
+  prefs.venueType = type;
+  if (updatingSinglePref) {
+    updatingSinglePref = null;
+    goToStep('confirmation');
+    return;
+  }
+  goToStep('location');
+}
+
+// ===== (b) BUDGET PANELS =====
+function buildBudgetPanels() {
+  const budgets = [
+    { name:'Economy', bg:'https://widestar.pk/wp-content/uploads/2026/02/100k-1.webp', sub:'Below PKR 100,000', emoji:'💰' },
+    { name:'Standard', bg:'https://widestar.pk/wp-content/uploads/2026/02/200k-500k-1.webp', sub:'PKR 100,000 - 250,000', emoji:'⭐' },
+    { name:'Premium', bg:'https://widestar.pk/wp-content/uploads/2026/02/500k-1.webp', sub:'PKR 250,000 - 500,000', emoji:'👑' },
+    { name:'Luxury', bg:'https://widestar.pk/wp-content/uploads/2026/02/500k-e1767006623325.webp', sub:'Above PKR 500,000', emoji:'💎' }
+  ];
+  const container = document.getElementById('budgetPanels');
+  container.innerHTML = budgets.map(b => `
+    <div class="panel" onclick="selectBudgetPanel('${b.name}')">
+      <div class="panel-bg" style="background-image:url('${b.bg}')"></div>
+      <div class="panel-overlay"></div>
+      <div class="panel-content"><h3>${b.name}</h3><p>${b.sub}</p></div>
+    </div>
+  `).join('');
+}
+
+function selectBudgetPanel(cat) {
+  prefs.budgetCategory = cat;
+  if (updatingSinglePref) {
+    updatingSinglePref = null;
+    goToStep('confirmation');
+    return;
+  }
+  finishPreferenceStep('budget');
+}
+
+// ===== CALENDAR =====
+function renderCalendar() {
+  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const firstDay = new Date(calYear, calMonth, 1).getDay();
+  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+  const today = new Date();
+
+  let html = `<div class="cal-header">
+    <button class="cal-nav" onclick="calMonth--;if(calMonth<0){calMonth=11;calYear--;}renderCalendar()">‹</button>
+    <h3>${months[calMonth]} ${calYear}</h3>
+    <button class="cal-nav" onclick="calMonth++;if(calMonth>11){calMonth=0;calYear++;}renderCalendar()">›</button>
+  </div><div class="cal-grid">`;
+
+  days.forEach(d => html += `<div class="cal-day-name">${d}</div>`);
+  for (let i = 0; i < firstDay; i++) html += `<div class="cal-day empty"></div>`;
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dateStr = `${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const isPast = new Date(calYear, calMonth, d) < new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    const unavail = unavailableDates.find(u => u.date === dateStr);
+    const isToday = today.getDate() === d && today.getMonth() === calMonth && today.getFullYear() === calYear;
+    const isSelected = prefs.eventDate === dateStr;
+
+    let cls = 'cal-day';
+    if (isPast) cls += ' disabled';
+    else if (unavail) cls += ' unavailable';
+    if (isToday) cls += ' today';
+    if (isSelected) cls += ' selected';
+
+    if (unavail && !isPast) {
+      html += `<div class="${cls}" onmouseenter="showDatePopup(event,'${dateStr}','${unavail.reason}')" onmouseleave="hideDatePopup()" onclick="showDatePopup(event,'${dateStr}','${unavail.reason}')">${d}</div>`;
+    } else if (!isPast) {
+      html += `<div class="${cls}" onclick="selectDate('${dateStr}')">${d}</div>`;
+    } else {
+      html += `<div class="${cls}">${d}</div>`;
+    }
+  }
+  html += '</div>';
+  document.getElementById('calendar').innerHTML = html;
+}
+
+function toggleDateNotDecided(checked) {
+  const btn = document.getElementById('dateNextBtn');
+  const calContainer = document.querySelector('.calendar-container');
+  if (checked) {
+    prefs.eventDate = 'Not decided yet';
+    prefs.dateNotDecided = true;
+    calContainer.style.opacity = '0.3';
+    calContainer.style.pointerEvents = 'none';
+    btn.disabled = false;
+    btn.style.opacity = '1';
+  } else {
+    prefs.eventDate = null;
+    prefs.dateNotDecided = false;
+    calContainer.style.opacity = '1';
+    calContainer.style.pointerEvents = 'auto';
+    btn.disabled = true;
+    btn.style.opacity = '';
+  }
+}
+
+function selectDate(dateStr) {
+  prefs.eventDate = dateStr;
+  prefs.dateNotDecided = false;
+  document.getElementById('dateNotDecided').checked = false;
+  document.querySelector('.calendar-container').style.opacity = '1';
+  document.querySelector('.calendar-container').style.pointerEvents = 'auto';
+  renderCalendar();
+  const btn = document.getElementById('dateNextBtn');
+  btn.disabled = false;
+  btn.style.opacity = '1';
+}
+
+function showDatePopup(e, date, reason) {
+  const popup = document.getElementById('datePopup');
+  popup.innerHTML = `<strong>${date}</strong>${reason}`;
+  popup.classList.add('show');
+  const rect = e.target.getBoundingClientRect();
+  popup.style.left = Math.min(rect.left, window.innerWidth - 260) + 'px';
+  popup.style.top = (rect.bottom + 8) + 'px';
+}
+
+function hideDatePopup() {
+  document.getElementById('datePopup').classList.remove('show');
+}
+
+// ===== SLIDERS =====
+function initSlider(trackId, fillId, thumbId, min, max, initial, onChange) {
+  const track = document.getElementById(trackId);
+  const fill = document.getElementById(fillId);
+  const thumb = document.getElementById(thumbId);
+  if (!track || !fill || !thumb) return null;
+  let val = initial, dragging = false;
+
+  function updateUI(v) {
+    const pct = ((v - min) / (max - min)) * 100;
+    fill.style.width = pct + '%';
+    thumb.style.left = pct + '%';
+    onChange(v);
+  }
+  updateUI(val);
+
+  function getVal(clientX) {
+    const rect = track.getBoundingClientRect();
+    const pct = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+    return Math.round(min + pct * (max - min));
+  }
+
+  function onMove(clientX) {
+    if (!dragging) return;
+    val = getVal(clientX);
+    updateUI(val);
+  }
+
+  thumb.addEventListener('mousedown', () => dragging = true);
+  thumb.addEventListener('touchstart', () => dragging = true, {passive:true});
+  track.addEventListener('click', e => { val = getVal(e.clientX); updateUI(val); });
+  window.addEventListener('mousemove', e => onMove(e.clientX));
+  window.addEventListener('touchmove', e => onMove(e.touches[0].clientX), {passive:true});
+  window.addEventListener('mouseup', () => dragging = false);
+  window.addEventListener('touchend', () => dragging = false);
+
+  return { setValue: v => { val = v; updateUI(v); }, getValue: () => val };
+}
+
+// ===== GUESTS =====
+let guestSlider, guestUpdateSlider;
+
+function confirmGuests() {
+  prefs.guests = currentGuests;
+  if (currentGuests < 300) {
+    showWarning(
+      `<h3>Low Guest Count</h3>
+      <p>Your guests are below 300 and some premium venues may charge extra venue charges. Are you sure you want to keep the guests at <strong style="color:var(--primary)">${currentGuests}</strong>?</p>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:15px;flex-wrap:wrap">
+        <button class="btn-primary" onclick="prefs.guests=${currentGuests};closeWarning();finishPreferenceStep('guests')">Proceed with ${currentGuests}</button>
+        <button class="btn-outline" onclick="closeWarning()">Update Guests</button>
+      </div>`
+    );
+  } else {
+    prefs.guests = currentGuests;
+    finishPreferenceStep('guests');
+  }
+}
+
+// ===== LOCATION =====
+function usePreciseLocation() {
+  if (!navigator.geolocation) {
+    alert('Geolocation not supported');
+    return;
+  }
+  const status = document.getElementById('locStatus');
+  status.style.display = 'block';
+  status.textContent = 'Fetching your location...';
+
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      prefs.coordinates = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+      prefs.locationMethod = 'precise';
+      status.textContent = `Location captured: ${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)}`;
+      const btn = document.getElementById('locNextBtn');
+      btn.disabled = false;
+      btn.style.opacity = '1';
+    },
+    () => {
+      status.textContent = 'Could not get location. Please select manually.';
+      status.style.color = '#ff6b6b';
+    }
+  );
+}
+
+function showManualLocation() {
+  document.getElementById('manualLocSection').style.display = 'block';
+}
+
+function toggleDropdown() {
+  document.getElementById('cityMenu').classList.toggle('open');
+}
+
+function selectCity(city) {
+  prefs.city = city;
+  prefs.locationMethod = 'manual';
+  prefs.coordinates = CITY_COORDS[city];
+  document.getElementById('cityLabel').textContent = city;
+  document.getElementById('cityMenu').classList.remove('open');
+  // Show animated area selection modal
+  showAreaSelectionModal(city);
+}
+
+function showAreaSelectionModal(city) {
+  const areas = CITY_AREAS[city] || [];
+  let modalHtml = `
+    <div class="modal-overlay active" id="areaSelectionModal" style="z-index:250">
+      <div class="modal" style="position:relative;max-height:80vh;overflow:hidden;animation:slideUpModal .4s cubic-bezier(.4,0,.2,1)">
+        <button class="modal-close" onclick="closeAreaSelectionModal()" style="z-index:10">×</button>
+        <h3 style="margin-bottom:5px">Select Area in ${city}</h3>
+        <p style="color:var(--gray-light);font-size:13px;margin-bottom:15px">Choose your area for accurate venue matching</p>
+        <div style="max-height:55vh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-right:5px" id="areaScrollContainer">
+          ${areas.map(a => `
+            <div class="select-card" style="margin-bottom:10px;cursor:pointer;transition:all .3s ease" onclick="selectAreaFromModal('${city}','${a.name}',${a.lat},${a.lng})">
+              <h4 style="margin-bottom:2px">${a.name}</h4>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>`;
+  
+  // Add animation style if not already present
+  if (!document.getElementById('areaModalStyle')) {
+    const style = document.createElement('style');
+    style.id = 'areaModalStyle';
+    style.textContent = `
+      @keyframes slideUpModal {
+        from { transform: translateY(100px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+      }
+      #areaScrollContainer::-webkit-scrollbar { width: 4px; }
+      #areaScrollContainer::-webkit-scrollbar-track { background: var(--dark3); border-radius: 4px; }
+      #areaScrollContainer::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
+    `;
+    document.head.appendChild(style);
+  }
+  
+  const container = document.createElement('div');
+  container.innerHTML = modalHtml;
+  document.body.appendChild(container.firstElementChild);
+}
+
+function closeAreaSelectionModal() {
+  const modal = document.getElementById('areaSelectionModal');
+  if (modal) modal.remove();
+}
+
+function selectAreaFromModal(city, areaName, lat, lng) {
+  prefs.coordinates = { lat, lng };
+  prefs.area = areaName;
+  closeAreaSelectionModal();
+  const status = document.getElementById('locStatus');
+  status.style.display = 'block';
+  status.style.color = 'var(--primary)';
+  status.textContent = `Selected: ${city} — ${areaName}`;
+  const btn = document.getElementById('locNextBtn');
+  btn.disabled = false;
+  btn.style.opacity = '1';
+}
+
+// ===== CONFIRMATION =====
+function buildConfirmation() {
+  const items = [
+    { label: 'Event Type', value: prefs.eventType + (prefs.shaadiSubType ? ` — ${prefs.shaadiSubType}` : ''), step: 'eventType' },
+    { label: 'Event Date', value: prefs.eventDate || 'Not selected', step: 'eventDate' },
+    { label: 'Guests', value: prefs.guests?.toLocaleString() || 'Not set', step: 'guests' },
+    { label: 'Budget', value: prefs.budgetCategory || 'Not set', step: 'budget' },
+    { label: 'Venue Type', value: prefs.venueType || 'Not selected', step: 'venueType' },
+    { label: 'Location', value: prefs.city || (prefs.locationMethod === 'precise' ? 'Precise Location' : 'Not set'), step: 'location' },
+    { label: 'Max Distance', value: prefs.maxDistance ? prefs.maxDistance + ' KM' : 'Not set', step: 'distance' },
+  ];
+  document.getElementById('prefsSummary').innerHTML = items.map(i =>
+    `<div class="pref-card" onclick="updateSinglePref('${i.step}')">
+      <span class="label">${i.label}</span>
+      <span><span class="value">${i.value}</span><span class="edit-icon"></span></span>
+    </div>`
+  ).join('');
+}
+
+// ===== UPDATE PREFERENCES =====
+function updateSinglePref(step) {
+  updatingSinglePref = step;
+  returnAfterUpdate = currentStep;
+  stepHistory.push(currentStep);
+  currentStep = step;
+  showScreen(step);
+  updateBackBtn();
+  updateStepIndicator();
+  // (a) Push state for browser back
+  history.pushState({ step: step }, '', '');
+}
+
+function showUpdateModal() {
+  const options = [
+    { label: 'Event Type', step: 'eventType' },
+    { label: 'Event Date', step: 'eventDate' },
+    { label: 'Number of Guests', step: 'guests' },
+    { label: 'Budget', step: 'budget' },
+    { label: 'Venue Type', step: 'venueType' },
+    { label: 'Location', step: 'location' },
+    { label: 'Max Distance', step: 'distance' },
+  ];
+  document.getElementById('updateOptions').innerHTML = options.map(o =>
+    `<button class="update-option" onclick="closeUpdateModal();updateSinglePref('${o.step}')">${o.label}</button>`
+  ).join('');
+  document.getElementById('updateModal').classList.add('active');
+}
+
+function closeUpdateModal() {
+  document.getElementById('updateModal').classList.remove('active');
+}
+
+// (e) Update preferences from Venue Display goes to Confirm Your Preferences screen
+function goToConfirmFromVenueDisplay() {
+  // Hide venue display elements
+  document.getElementById('venueUpdateBtn').style.display = 'none';
+  document.getElementById('venuePrevBtn').style.display = 'none';
+  document.getElementById('venueNextBtn').style.display = 'none';
+  returnAfterUpdate = 'venueDisplay';
+  goToStep('confirmation');
+}
+
+// ===== WARNING =====
+function showWarning(html) {
+  document.getElementById('warningContent').innerHTML = html;
+  document.getElementById('warningModal').classList.add('active');
+}
+function closeWarning() {
+  document.getElementById('warningModal').classList.remove('active');
+}
+
+// ===== LOADING & VERIFICATION =====
+function startLoading() {
+  setTimeout(() => {
+    if (clientInfo) {
+      filterAndShowVenues();
+    } else {
+      verifyCallback = 'showVenues';
+      document.getElementById('verifyTitle').textContent = 'Client Verification';
+      document.getElementById('verifySubtitle').textContent = 'Please enter your Client ID to proceed';
+      document.getElementById('screen-verification').classList.add('active');
+      document.getElementById('whatsappLink').href = WHATSAPP_URL;
+    }
+  }, 1500);
+}
+
+function verifyClient() {
+  const id = document.getElementById('clientIdInput').value.trim().toUpperCase();
+  const client = mockClients.find(c => c.clientId === id);
+  if (!client) {
+    const err = document.getElementById('verifyError');
+    err.textContent = 'Invalid Client ID. Please try again.';
+    err.style.display = 'block';
+    return;
+  }
+  clientInfo = client;
+  document.getElementById('verifyError').style.display = 'none';
+  document.getElementById('screen-verification').classList.remove('active');
+
+  showWelcomeClient(() => {
+    if (verifyCallback === 'showVenues') {
+      filterAndShowVenues();
+    } else if (verifyCallback === 'myBookings') {
+      showMyBookingsDashboard();
+    }
+  });
+}
+
+function showWelcomeClient(callback) {
+  const initial = clientInfo.name.charAt(0).toUpperCase();
+  document.getElementById('clientAvatar').textContent = initial;
+  document.getElementById('clientWelcomeName').textContent = clientInfo.name;
+  showScreen('welcomeClient');
+  currentStep = 'welcomeClient';
+  
+  setTimeout(() => {
+    if (callback) callback();
+  }, 2000);
+}
+
+function filterAndShowVenues() {
+  filteredVenues = venues.filter(v => {
+    if (prefs.venueType && v.venueType !== prefs.venueType) return false;
+    if (prefs.eventType && !v.eventTypes.includes(prefs.eventType)) return false;
+    if (prefs.budgetCategory && v.budgetCategory && v.budgetCategory !== prefs.budgetCategory) return false;
+    if (prefs.coordinates && prefs.maxDistance) {
+      const dist = haversine(prefs.coordinates, v.coordinates);
+      if (dist > prefs.maxDistance) return false;
+    }
+    return true;
+  });
+
+  filteredVenues.forEach(v => {
+    v._distance = prefs.coordinates ? haversine(prefs.coordinates, v.coordinates) : 0;
+  });
+
+  if (filteredVenues.length === 0) {
+    showScreen('noVenues');
+    currentStep = 'noVenues';
+  } else {
+    filteredVenues.forEach(v => v.images.forEach(src => { const img = new Image(); img.src = src; }));
+    currentVenueIdx = 0;
+    buildVenueSlides();
+    showScreen('venueDisplay');
+    currentStep = 'venueDisplay';
+    document.getElementById('venueUpdateBtn').style.display = 'flex';
+    updateVenueNavBtns();
+  }
+  updateBackBtn();
+  updateStepIndicator();
+}
+
+// ===== VENUE DISPLAY =====
+// (h) Check if a venue has been booked in this session
+function isVenueBooked(venueId) {
+  return bookedVenuesInSession.find(b => b.venueId === venueId);
+}
+
+function buildVenueSlides() {
+  const container = document.getElementById('venueSlides');
+  container.innerHTML = filteredVenues.map((v, i) => {
+    const booked = isVenueBooked(v.id);
+    const requestSentTag = booked ? `<span class="request-sent-tag">Request Sent</span>` : '';
+    const btnClass = booked ? 'btn-primary greyed' : 'btn-primary';
+    const btnOnclick = booked ? `showVenueBookedPopup(${i})` : `openDetails(${i})`;
+    
+    return `
+    <div class="venue-slide ${i === 0 ? 'active-slide' : ''}" id="vslide-${i}">
+      <div class="venue-bg" style="background-image:url('${v.images[0]}')"></div>
+      <div class="venue-gradient"></div>
+      <div class="venue-info">
+        <span class="venue-tag">${v.tag}</span>
+        <h2>${v.name} ${requestSentTag}</h2>
+        <div class="venue-price">From ${formatPKR(v.startingPrice)}/head</div>
+        <div class="venue-distance">${v._distance.toFixed(1)} KM away from you</div>
+        <p class="venue-desc">${v.description}</p>
+        <div style="text-align:center; width: 100%;"><button class="${btnClass}" onclick="${btnOnclick}">See Details</button></div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // Dots
+  const dots = document.getElementById('venueDots');
+  dots.innerHTML = filteredVenues.map((_, i) =>
+    `<div class="venue-dot ${i === 0 ? 'active-dot' : ''}" onclick="goToVenueSlide(${i})"></div>`
+  ).join('');
+
+  // Swipe
+  let startX = 0;
+  container.addEventListener('touchstart', e => startX = e.touches[0].clientX, {passive:true});
+  container.addEventListener('touchend', e => {
+    const diff = startX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) {
+      if (diff > 0 && currentVenueIdx < filteredVenues.length - 1) goToVenueSlide(currentVenueIdx + 1);
+      else if (diff < 0 && currentVenueIdx > 0) goToVenueSlide(currentVenueIdx - 1);
+    }
+  });
+}
+
+// (h) Show popup for booked venue
+function showVenueBookedPopup(idx) {
+  const v = filteredVenues[idx];
+  const booked = isVenueBooked(v.id);
+  currentBookedPopupVenue = { venue: v, booking: booked, idx: idx };
+  
+  document.getElementById('venueBookedMsg').innerHTML = 
+    `Booking request for <strong style="color:var(--primary)">${v.name}</strong> has already been sent.`;
+  
+  // (f) Check booking status — if "New Request", allow update; otherwise contact
+  const updateBtn = document.getElementById('venueBookedUpdateBtn');
+  if (booked && booked.status === 'New Request') {
+    updateBtn.style.display = 'inline-block';
+    updateBtn.textContent = 'Update Preferences';
+  } else {
+    updateBtn.style.display = 'none';
+  }
+  
+  document.getElementById('venueBookedModal').classList.add('active');
+}
+
+function closeVenueBookedModal() {
+  document.getElementById('venueBookedModal').classList.remove('active');
+  currentBookedPopupVenue = null;
+}
+
+// (h) Handle Update Preferences from booked venue popup
+function handleVenueBookedUpdate() {
+  closeVenueBookedModal();
+  if (!currentBookedPopupVenue) return;
+  
+  const booked = currentBookedPopupVenue.booking;
+  // (f) If status is "New Request", allow editing preferences
+  if (booked && booked.status === 'New Request') {
+    // Open venue details for editing
+    openDetails(currentBookedPopupVenue.idx);
+  }
+}
+
+// (h) Handle Cancel Request — link to WhatsApp
+function handleVenueBookedCancel() {
+  closeVenueBookedModal();
+  if (!currentBookedPopupVenue) return;
+  
+  const booked = currentBookedPopupVenue.booking;
+  const clientId = clientInfo ? clientInfo.clientId : 'N/A';
+  const bookingId = booked ? booked.bookingId : 'N/A';
+  
+  const msg = encodeURIComponent(`Hello! My Client ID is ${clientId}. I want to cancel the booking request for ${bookingId}.`);
+  window.open(`https://wa.me/${CANCEL_WHATSAPP_NUM}?text=${msg}`, '_blank');
+}
+
+// Keyboard navigation
+document.addEventListener('keydown', e => {
+  if (currentStep === 'venueDisplay') {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (currentVenueIdx < filteredVenues.length - 1) goToVenueSlide(currentVenueIdx + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (currentVenueIdx > 0) goToVenueSlide(currentVenueIdx - 1);
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      const v = filteredVenues[currentVenueIdx];
+      if (isVenueBooked(v.id)) {
+        showVenueBookedPopup(currentVenueIdx);
+      } else {
+        openDetails(currentVenueIdx);
+      }
+    }
+  }
+});
+
+function updateVenueNavBtns() {
+  const prev = document.getElementById('venuePrevBtn');
+  const next = document.getElementById('venueNextBtn');
+  if (filteredVenues.length > 1) {
+    prev.style.display = 'flex';
+    next.style.display = 'flex';
+    prev.disabled = currentVenueIdx <= 0;
+    next.disabled = currentVenueIdx >= filteredVenues.length - 1;
+  } else {
+    prev.style.display = 'none';
+    next.style.display = 'none';
+  }
+}
+
+function goToVenueSlide(idx) {
+  if (idx < 0 || idx >= filteredVenues.length) return;
+  document.querySelectorAll('.venue-slide').forEach(s => s.classList.remove('active-slide'));
+  document.querySelectorAll('.venue-dot').forEach(d => d.classList.remove('active-dot'));
+  document.getElementById('vslide-' + idx)?.classList.add('active-slide');
+  document.querySelectorAll('.venue-dot')[idx]?.classList.add('active-dot');
+  currentVenueIdx = idx;
+  updateVenueNavBtns();
+}
+
+// ===== VENUE DETAILS =====
+function openDetails(idx) {
+  const v = filteredVenues[idx];
+  currentDetailVenue = v;
+  selections = { venueId: v.id, menuType: 'premade', acHeating: 'none', customMenuItems: [] };
+  detailGalleryIdx = 0;
+
+  let html = `<h1>${v.name}</h1><p class="loc">${v.location}</p><p class="desc">${v.description}</p>`;
+
+  // Video
+  if (v.videoUrl) {
+    html += `<div class="video-container" id="videoWrap">
+  <video onclick="togglePlayPause(this)" id="detailVideo" src="${v.videoUrl}" autoplay loop muted playsinline
+    ontimeupdate="updateVideoProgress()" onloadedmetadata="updateVideoProgress()"></video>
+  <div class="video-controls">
+    <div class="video-progress-bar" id="vpBar" onclick="seekVideo(event)">
+      <div class="video-progress-fill" id="vpFill" style="width:0%"></div>
+    </div>
+    <div class="video-btn-row">
+      <button id="vPlayBtn" onclick="toggleVideoPlay()" title="Play/Pause">
+        <svg id="vPlayIcon" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+      </button>
+      <button id="vMuteBtn" onclick="toggleVideoMute()" title="Mute/Unmute">
+        <svg id="vMuteIcon" viewBox="0 0 24 24"><path d="M16.5 12A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM5 9v6h4l5 5V4L9 9H5zm11.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+      </button>
+      <span class="video-time" id="vTime">0:00 / 0:00</span>
+      <div class="video-spacer"></div>
+      <button onclick="toggleVideoFullscreen()" title="Fullscreen">
+        <svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+      </button>
+    </div>
+  </div>
+</div>`;
+
+  }
+
+  // Gallery
+  html += `<div class="gallery" id="detailGallery">
+    <img src="${v.images[0]}" alt="${v.name}" onclick="zoomImage(this.src)" id="galleryImg">
+    <button class="gallery-nav prev" onclick="galleryPrev()">‹</button>
+    <button class="gallery-nav next" onclick="galleryNext()">›</button>
+  </div>
+  <div class="gallery-dots" id="galleryDots">${v.images.map((_, i) => `<span class="${i===0?'active':''}" onclick="galleryGo(${i})"></span>`).join('')}</div>`;
+
+  // Amenities
+  html += `<div class="section-label">Amenities</div>
+  <div class="card-grid">${v.amenities.map(a => `<div class="amenity-card">${a}</div>`).join('')}</div>`;
+
+  // Time Slots
+  html += `<div class="section-label">Time Slot</div>
+  <div class="card-grid" id="timeSlotsGrid">${v.timeSlots.map(t => `<div class="select-card" onclick="selectTimeSlot('${t}',this)" style="text-align:center;cursor:pointer"><span class="selected-tag">Selected</span><h4>${t}</h4><p class="card-detail">${t==='Afternoon'?'12:00 PM — 5:00 PM':'6:00 PM — 11:00 PM'}</p></div>`).join('')}</div>`;
+
+  // Halls
+  html += `<div class="section-label">Select Hall <span style="font-size:12px;color:var(--gray-light);font-family:var(--font-body);font-weight:400">(Optional)</span></div><div id="hallsGrid" style="display:grid;gap:12px;margin-bottom:20px">`;
+  if (v.halls && v.halls.length > 0) {
+    v.halls.forEach(h => {
+      html += `<div class="select-card" onclick="selectHall('${h.id}',this)" data-hall="${h.id}">
+        <span class="selected-tag">Selected</span>
+        <h4>${h.name}</h4>
+        <p class="card-detail">Capacity: ${h.capacity} guests</p>
+        <p class="card-detail">Hall Charges: ${formatPKR(h.hallCharges)}</p>
+        <p class="card-detail">AC: ${h.acCharges?formatPKR(h.acCharges):'N/A'} | Heating: ${h.heatingCharges?formatPKR(h.heatingCharges):'N/A'}</p>
+        <p class="card-detail" style="font-size:12px;color:var(--gray)">Min ${h.minGuestsToWaive} guests to waive hall charges</p>
+      </div>`;
+    });
+  } else {
+    html += `<div style="text-align:center;padding:25px 20px;color:var(--gray-light);font-style:italic;background:var(--dark2);border-radius:var(--radius);border:1px solid var(--border)">
+      <p style="font-size:15px;margin-bottom:6px">🏛️</p>
+      <p style="font-size:14px">Hall information for <strong style="color:var(--primary)">${v.name}</strong> unavailable at the moment.</p>
+    </div>`;
+  }
+  html += '</div>';
+
+  // AC/Heating
+  html += `<div class="section-label">AC / Heating (Optional)</div>
+  <div class="toggle-group">
+    <button class="toggle-btn active" onclick="selectAcHeating('none',this)">None</button>
+    <button class="toggle-btn" onclick="selectAcHeating('ac',this)">AC</button>
+    <button class="toggle-btn" onclick="selectAcHeating('heating',this)">Heating</button>
+  </div>`;
+
+  // Menu — check if premade menus are available
+  const hasPremadeMenus = v.menus && v.menus.length > 0;
+  const premadeTabClass = hasPremadeMenus ? 'menu-tab active' : 'menu-tab';
+  const premadeTabStyle = hasPremadeMenus ? '' : 'opacity:0.4;cursor:not-allowed;';
+  const premadeTabClick = hasPremadeMenus ? `showMenuTab('premade',this)` : `showPremadeUnavailablePopup()`;
+  const customTabClass = hasPremadeMenus ? 'menu-tab' : 'menu-tab active';
+
+  if (!hasPremadeMenus) {
+    selections.menuType = 'custom';
+    selections.customMenuSubType = null;
+  }
+
+  html += `<div class="section-label" id="menuSectionLabel">Menu Selection</div>
+  <div class="menu-tabs"><div class="${premadeTabClass}" style="${premadeTabStyle}" onclick="${premadeTabClick}" id="premadeMenuTab">Pre-made Menus</div><div class="${customTabClass}" onclick="showMenuTab('custom',this)" id="customMenuTab">Custom Menu</div></div>
+  <div id="menuContent"></div>`;
+
+  // Mobile summary
+  html += `<div class="section-label details-mobile-summary">Booking Summary</div><div id="bookingSummary" class="details-mobile-summary"></div>`;
+
+  // Confirmation
+  html += `<div style="margin-top:20px;padding:20px;background:var(--dark2);border-radius:var(--radius);border:1px solid var(--border)">
+    <p style="font-size:13px;color:var(--gray-light);line-height:1.6;margin-bottom:12px">By proceeding, you acknowledge that this is a booking proposal and not a confirmed reservation. Our team will review your request and contact you for confirmation.</p>
+    <div class="checkbox-row">
+      <input type="checkbox" id="understandCheck" onchange="selections.understood=this.checked;updateSummary()">
+      <label for="understandCheck">I understand that this is a booking proposal and agree to the terms.</label>
+    </div>
+  </div>`;
+  
+  
+
+  html += '<div style="height:80px"></div>';
+
+  document.getElementById('detailsContent').innerHTML = html;
+  
+  const sidebar = document.getElementById('detailsSidebar');
+  sidebar.style.display = '';
+  
+  document.getElementById('screen-venueDetails').classList.add('active');
+  // (c) Show book button at bottom
+  document.getElementById('bookBtnBar').style.display = 'flex';
+document.getElementById('mobileBookBtn').style.display = 'flex';
+
+  // (a) Push state for browser back
+  history.pushState({ step: 'venueDetails' }, '', '');
+
+  if (hasPremadeMenus) {
+    showPremadeMenus();
+  } else {
+    showNoPremadeMenusMessage();
+    // Set up scroll observer for premade unavailable popup
+    setupMenuScrollObserver(v);
+  }
+  updateSummary();
+
+  // Gallery swipe
+  const gallery = document.getElementById('detailGallery');
+  let gsx = 0;
+  gallery.addEventListener('touchstart', e => gsx = e.touches[0].clientX, {passive:true});
+  gallery.addEventListener('touchend', e => {
+    const diff = gsx - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 40) { diff > 0 ? galleryNext() : galleryPrev(); }
+  });
+  
+  addResponsiveSummaryStyles();
+}
+
+function addResponsiveSummaryStyles() {
+  if (document.getElementById('responsiveSummaryStyle')) return;
+  const style = document.createElement('style');
+  style.id = 'responsiveSummaryStyle';
+  style.textContent = `
+    @media(min-width:900px) {
+      .details-mobile-summary { display:none !important; }
+    }
+    @media(max-width:899px) {
+      #detailsSidebar { display:none !important; }
+    }
+  `;
+  document.head.appendChild(style);
+}
+
+function closeDetails() {
+  document.getElementById('screen-venueDetails').classList.remove('active');
+  document.getElementById('bookBtnBar').style.display = 'none';
+document.getElementById('mobileBookBtn').style.display = 'none';
+
+}
+
+// Gallery
+function galleryGo(idx) {
+  detailGalleryIdx = idx;
+  document.getElementById('galleryImg').src = currentDetailVenue.images[idx];
+  document.querySelectorAll('#galleryDots span').forEach((d, i) => d.classList.toggle('active', i === idx));
+}
+function galleryNext() {
+  galleryGo((detailGalleryIdx + 1) % currentDetailVenue.images.length);
+}
+function galleryPrev() {
+  galleryGo((detailGalleryIdx - 1 + currentDetailVenue.images.length) % currentDetailVenue.images.length);
+}
+function zoomImage(src) {
+  document.getElementById('zoomImg').src = src;
+  document.getElementById('zoomOverlay').classList.add('active');
+}
+function closeZoom() {
+  document.getElementById('zoomOverlay').classList.remove('active');
+}
+
+// Selections
+function selectTimeSlot(slot, el) {
+  selections.timeSlot = slot;
+  document.querySelectorAll('#timeSlotsGrid .select-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  updateSummary();
+}
+
+function selectHall(hallId, el) {
+  const hall = currentDetailVenue.halls.find(h => h.id === hallId);
+  if (hall && prefs.guests < hall.minGuestsToWaive) {
+    showWarning(`
+      <h3>Hall Charges Apply</h3>
+      <p>Your guest count (${prefs.guests}) is below the minimum (${hall.minGuestsToWaive}) required to waive hall charges of <strong style="color:var(--primary)">${formatPKR(hall.hallCharges)}</strong>.</p>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:15px;flex-wrap:wrap">
+        <button class="btn-primary" onclick="closeWarning();doSelectHall('${hallId}')">Keep ${prefs.guests} Guests</button>
+        <button class="btn-outline" onclick="closeWarning();openGuestUpdateModal()">Update Guests</button>
+      </div>
+    `);
+  } else {
+    doSelectHall(hallId);
+  }
+}
+
+function doSelectHall(hallId) {
+  selections.hallId = hallId;
+  document.querySelectorAll('#hallsGrid .select-card').forEach(c => c.classList.remove('selected'));
+  document.querySelector(`[data-hall="${hallId}"]`)?.classList.add('selected');
+  updateSummary();
+}
+
+function selectAcHeating(val, el) {
+  selections.acHeating = val;
+  document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  updateSummary();
+}
+
+// Guest update modal
+function openGuestUpdateModal() {
+  document.getElementById('guestUpdateModal').classList.add('active');
+  if (!guestUpdateSlider) {
+    guestUpdateSlider = initSlider('guestUpdateTrack','guestUpdateFill','guestUpdateThumb', 20, 1000, prefs.guests || 200, v => {
+      v = Math.round(v / 10) * 10;
+      document.getElementById('guestUpdateValue').textContent = v.toLocaleString();
+    });
+  } else {
+    guestUpdateSlider.setValue(prefs.guests || 200);
+  }
+}
+function closeGuestUpdateModal() { document.getElementById('guestUpdateModal').classList.remove('active'); }
+function saveGuestUpdate() {
+  prefs.guests = Math.round(guestUpdateSlider.getValue() / 10) * 10;
+  currentGuests = prefs.guests;
+  closeGuestUpdateModal();
+  updateSummary();
+}
+
+// ===== CUSTOM MENU DATA =====
+const SINGLE_DISH_MENU = {
+  starters: [
+    { name: 'Fresh Green Salad', type: 'select' },
+    { name: 'Chana Salad', type: 'select' },
+    { name: 'Russian Salad', type: 'select' },
+    { name: 'Red Beans Salad', type: 'select' }
+  ],
+  startersLimit: 3,  // user picks up to 3
+  mainCourse: [
+    { name: 'Chicken Qorma / Chicken Karahi / Beef Qorma / Mutton Qorma / Mutton Qunna', type: 'slash' },
+    { name: 'Chicken Pulao / Chicken Biryani / Beef Yakhni Pulao / Beef Kabuli Pulao / Mutton Biryani', type: 'slash' },
+    { name: 'Assorted Naan', type: 'fixed' }
+  ],
+  desserts: [
+    { name: 'Kheer / Zarda / Custard', type: 'slash' }
+  ],
+  drinks: [
+    { name: 'Mineral Water', type: 'fixed' },
+    { name: 'Cold Drinks / Kehwa / Green Tea', type: 'slash' }
+  ],
+  sides: [
+    { name: 'Chutney', type: 'select' },
+    { name: 'Raita', type: 'select' },
+    { name: 'Sauces', type: 'select' }
+  ],
+  sidesLimit: 3  // user picks up to 3
+};
+
+
+const MULTIPLE_DISH_MENU = {
+  'Starters & Appetizers': {
+    'BBQ (Live Station)': { items: ['Chicken Malai Boti','Chicken Tikka Boti','Chicken Rashmi Kabab','Beef Seekh Kabab','Mutton Chops','Chicken Angara Boti','Turkish Kabab'], limit: 2 },
+    'Crunchy/Fried': { items: ['Finger Fish with Tartar Sauce','Chicken Tempura','Crispy Chicken Strips','Chicken Cheese Balls','Peri Bites','Spring Rolls','Mini Samosas'], limit: 2 },
+    'Soups (Seasonal)': { items: ['Hot & Sour Soup','Chicken Corn Soup','Cream of Mushroom'], limit: 1 },
+    'Street Food (Live)': { items: ['Gol Gappay','Dahi Bhallay','Chana Chaat'], limit: 1 },
+    _totalLimit: 3
+  },
+  'Main Course': {
+    'Rice Dishes': { items: ['Chicken Sindhi Biryani','Mutton Yakhni Pulao','Beef Kabuli Pulao','Egg Fried Rice','Mutton Dehli Biryani','Afghani Pulao'], limit: 2 },
+    'Traditional Gravies': { items: ['Chicken Qorma (Badami)','Mutton Kunna','Chicken White Karahi','Beef Nihari','Chicken Makhani Handi','Mutton Shahi Qorma','Chicken Ginger'], limit: 3 },
+    'Continental/Asian Fusion': { items: ['Chicken Manchurian','Chicken Chow Mein','Alfredo Pasta (Live Station)','Chicken Cashew Nut','Beef Chilli Dry'], limit: 2 },
+    'Vegetables & Lentils': { items: ['Palak Paneer','Mix Vegetable Saute','Daal Makhani (Mian Ji Style)','Lahori Channay','Aloo Achari'], limit: 1 },
+    'Live Tandoor (Assorted Naan)': { items: ['Roghni Naan','Garlic Naan','Kalonji Naan','Kandhari Naan','Live Paratha/Puri'], limit: 3 }
+  },
+  'Salads & Accompaniments': {
+    'Salad Bar': { items: ['Russian Salad','Apple Cabbage Salad','Macaroni Salad','Pasta Salad','Fresh Green Salad','Red Beans Salad','Kachumar Salad'], limit: 4 },
+    'Sauces & Raita': { items: ['Mint Raita','Zeera Raita','Plum Chutney (Aloo Bukhara)','BBQ Sauce','Tamarind (Imli) Chutney'], limit: 3 }
+  },
+  'Desserts': {
+    'Hot Desserts': { items: ['Gulab Jamun','Gajar Ka Halwa (Seasonal)','Shahi Tukray','Live Jalebi','Suji Ka Halwa'], limit: 1 },
+    'Cold Desserts': { items: ['Shahi Kheer','Thooti (Pot Kheer)','Ras Malai','Lab-e-Shireen','Fruit Trifle','Caramel Crunch Ice Cream','Kulfa Falooda'], limit: 2 }
+  },
+  'Drinks': {
+    'Cold': { items: ['Mineral Water','Assorted Soft Drinks','Mint Margarita','Fresh Lime','Seasonal Juices'], limit: 2 },
+    'Hot (Post-Meal)': { items: ['Kashmiri Tea (Pink Tea)','Peshawari Kehwa','Mixed Tea','Coffee Station'], limit: 1 }
+  }
+};
+
+let pendingSlashCallback = null;
+let menuScrollObserver = null;
+let premadeUnavailableShown = false;
+
+// ===== PREMADE UNAVAILABLE FUNCTIONS =====
+function showPremadeUnavailablePopup() {
+  const v = currentDetailVenue;
+  const venueName = v ? v.name : 'this venue';
+  document.getElementById('premadeUnavailableMsg').innerHTML =
+    `Pre-made menus for <strong style="color:var(--primary)">${venueName}</strong> are not available at the moment. Please select items from the <strong style="color:var(--primary)">Custom Menu</strong> to create your own menu. Final pricing will be quoted by the venue operator afterwards.`;
+  document.getElementById('premadeUnavailableModal').classList.add('active');
+}
+
+function closePremadeUnavailableModal() {
+  document.getElementById('premadeUnavailableModal').classList.remove('active');
+}
+
+function showNoPremadeMenusMessage() {
+  document.getElementById('menuContent').innerHTML = `
+    <div style="text-align:center;padding:30px 20px;color:var(--gray-light);font-style:italic;background:var(--dark2);border-radius:var(--radius);border:1px solid var(--border)">
+      <p style="font-size:16px;margin-bottom:8px">🍽️</p>
+      <p style="font-size:14px">No pre-made menus available at this time</p>
+    </div>`;
+}
+
+function setupMenuScrollObserver(v) {
+  premadeUnavailableShown = false;
+  setTimeout(() => {
+    const menuSection = document.getElementById('menuSectionLabel');
+    if (!menuSection) return;
+    if (menuScrollObserver) menuScrollObserver.disconnect();
+    menuScrollObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !premadeUnavailableShown && selections.menuType !== 'custom') {
+          premadeUnavailableShown = true;
+          showPremadeUnavailablePopup();
+        }
+      });
+    }, { threshold: 0.5 });
+    menuScrollObserver.observe(menuSection);
+  }, 500);
+}
+
+// ===== MENU TAB FUNCTIONS =====
+function showMenuTab(type, el) {
+  const v = currentDetailVenue;
+  const hasPremadeMenus = v && v.menus && v.menus.length > 0;
+
+  if (type === 'premade' && !hasPremadeMenus) {
+    showPremadeUnavailablePopup();
+    return;
+  }
+
+  selections.menuType = type;
+  selections.selectedMenuId = null;
+  selections.customMenuItems = [];
+  selections.customMenuSubType = null;
+  document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+  el?.classList.add('active');
+
+  if (type === 'premade') {
+    showPremadeMenus();
+  } else {
+    document.getElementById('customMenuTypeModal').classList.add('active');
+  }
+  updateSummary();
+}
+
+function showPremadeMenus() {
+  const v = currentDetailVenue;
+  if (!v.menus || v.menus.length === 0) {
+    showNoPremadeMenusMessage();
+    return;
+  }
+  document.getElementById('menuContent').innerHTML = v.menus.map(m => `
+    <div class="menu-card" onclick="selectPremadeMenu('${m.id}',this)" data-menu="${m.id}">
+      <span class="selected-tag">Selected</span>
+      <h4>${m.name}</h4>
+      <div class="menu-price">${formatPKR(m.pricePerHead)}/head</div>
+      <div class="menu-items-grid">
+        <div class="menu-cat"><strong>Starters</strong><span>${m.starters.join(', ')}</span></div>
+        <div class="menu-cat"><strong>Main Course</strong><span>${m.mainCourse.join(', ')}</span></div>
+        <div class="menu-cat"><strong>Desserts</strong><span>${m.desserts.join(', ')}</span></div>
+        <div class="menu-cat"><strong>Drinks</strong><span>${m.drinks.join(', ')}</span></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function selectPremadeMenu(menuId, el) {
+  selections.selectedMenuId = menuId;
+  document.querySelectorAll('.menu-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  updateSummary();
+}
+
+// ===== CUSTOM MENU TYPE MODAL =====
+function closeCustomMenuTypeModal() {
+  document.getElementById('customMenuTypeModal').classList.remove('active');
+}
+
+function selectCustomMenuType(type) {
+  closeCustomMenuTypeModal();
+  selections.customMenuSubType = type;
+  selections.customMenuItems = [];
+  if (type === 'single') {
+    showSingleDishMenu();
+  } else {
+    showMultipleDishMenu();
+  }
+}
+
+// ===== SINGLE DISH MENU =====
+function showSingleDishMenu() {
+  let html = `<div style="margin-bottom:15px;padding:12px;background:rgba(241,130,74,.08);border:1px solid var(--border);border-radius:var(--radius)">
+    <p style="color:var(--primary);font-size:13px;font-weight:600">Single Dish Menu</p>
+    <p style="color:var(--gray-light);font-size:12px;margin-top:4px"></p>
+  </div>`;
+
+  const categories = [
+    { key: 'starters', label: 'Starters', items: SINGLE_DISH_MENU.starters, limit: SINGLE_DISH_MENU.startersLimit },
+    { key: 'mainCourse', label: 'Main Course', items: SINGLE_DISH_MENU.mainCourse },
+    { key: 'desserts', label: 'Desserts', items: SINGLE_DISH_MENU.desserts },
+    { key: 'drinks', label: 'Drinks', items: SINGLE_DISH_MENU.drinks },
+    { key: 'sides', label: 'Sides', items: SINGLE_DISH_MENU.sides, limit: SINGLE_DISH_MENU.sidesLimit }
+  ];
+
+  categories.forEach(cat => {
+    const selectedInCat = (selections.customMenuItems || []).filter(ci => ci.category === cat.key && ci.selType === 'select').length;
+    const limitText = cat.limit ? ` (Select up to ${cat.limit})` : '';
+    const countText = cat.limit ? ` — ${selectedInCat}/${cat.limit}` : '';
+
+    html += `<div style="margin-bottom:15px"><strong style="color:var(--primary);font-size:13px;text-transform:uppercase;letter-spacing:1px">${cat.label}${limitText}${countText}</strong>
+    <div class="custom-grid" style="margin-top:8px">`;
+
+    cat.items.forEach(item => {
+      if (item.type === 'fixed') {
+        if (!selections.customMenuItems.some(ci => ci.name === item.name)) {
+          selections.customMenuItems.push({ name: item.name, category: cat.key, selType: 'fixed' });
+        }
+        html += `<div class="custom-item picked" style="cursor:default;opacity:0.9">${item.name} ✓</div>`;
+      } else if (item.type === 'slash') {
+        const options = item.name.split(' / ').map(o => o.trim());
+        const selected = selections.customMenuItems.find(ci => options.includes(ci.name));
+        if (selected) {
+          html += `<div class="custom-item picked" onclick="openSlashChoice('${encodeURIComponent(item.name)}','${cat.key}','${cat.label}')" style="cursor:pointer">${selected.name} ✓ <span style="font-size:10px;opacity:0.7">(tap to change)</span></div>`;
+        } else {
+          html += `<div class="custom-item" onclick="openSlashChoice('${encodeURIComponent(item.name)}','${cat.key}','${cat.label}')" style="cursor:pointer;border-color:var(--primary);color:var(--primary)">Choose: ${options[0]} or ... <span style="font-size:10px">(${options.length} options)</span></div>`;
+        }
+      } else if (item.type === 'select') {
+        const picked = selections.customMenuItems.some(ci => ci.name === item.name && ci.category === cat.key);
+        const limitReached = cat.limit && selectedInCat >= cat.limit && !picked;
+        const disabledStyle = limitReached ? 'opacity:0.4;cursor:not-allowed;' : 'cursor:pointer;';
+        const onclick = limitReached ? '' : `onclick="toggleSingleDishSelect('${item.name}','${cat.key}',${cat.limit || 0})"`;
+        html += `<div class="custom-item ${picked ? 'picked' : ''}" style="${disabledStyle}" ${onclick}>${item.name}${picked ? ' ✓' : ''}</div>`;
+      }
+    });
+    html += '</div></div>';
+  });
+
+  document.getElementById('menuContent').innerHTML = html;
+  updateSummary();
+}
+
+function toggleSingleDishSelect(name, categoryKey, limit) {
+  if (!selections.customMenuItems) selections.customMenuItems = [];
+  const idx = selections.customMenuItems.findIndex(ci => ci.name === name && ci.category === categoryKey);
+  
+  if (idx > -1) {
+    selections.customMenuItems.splice(idx, 1);
+  } else {
+    const currentCount = selections.customMenuItems.filter(ci => ci.category === categoryKey && ci.selType === 'select').length;
+    if (limit && currentCount >= limit) {
+      showWarning(`<h3>Limit Reached</h3><p>You can select up to <strong style="color:var(--primary)">${limit}</strong> items from this category.</p><button class="btn-primary" style="margin-top:10px" onclick="closeWarning()">OK</button>`);
+      return;
+    }
+    selections.customMenuItems.push({ name, category: categoryKey, selType: 'select' });
+  }
+  showSingleDishMenu();
+}
+
+
+// ===== SLASH CHOICE MODAL =====
+function openSlashChoice(encodedName, categoryKey, categoryLabel) {
+  const fullName = decodeURIComponent(encodedName);
+  const options = fullName.split(' / ').map(o => o.trim());
+  const currentSelection = selections.customMenuItems.find(ci => options.includes(ci.name));
+
+  document.getElementById('slashChoiceCategory').textContent = categoryLabel;
+  document.getElementById('slashChoiceOptions').innerHTML = options.map(opt => {
+    const isSelected = currentSelection && currentSelection.name === opt;
+    return `<button class="btn-${isSelected ? 'primary' : 'outline'}" style="width:100%;padding:14px;font-size:14px" onclick="resolveSlashChoice('${encodeURIComponent(fullName)}','${encodeURIComponent(opt)}','${categoryKey}')">${opt} ${isSelected ? '✓' : ''}</button>`;
+  }).join('');
+
+  document.getElementById('slashChoiceModal').classList.add('active');
+}
+
+function closeSlashChoiceModal() {
+  document.getElementById('slashChoiceModal').classList.remove('active');
+}
+
+function resolveSlashChoice(encodedFullName, encodedChoice, categoryKey) {
+  const fullName = decodeURIComponent(encodedFullName);
+  const choice = decodeURIComponent(encodedChoice);
+  const options = fullName.split(' / ').map(o => o.trim());
+
+  selections.customMenuItems = selections.customMenuItems.filter(ci => !options.includes(ci.name));
+  selections.customMenuItems.push({ name: choice, category: categoryKey });
+
+  closeSlashChoiceModal();
+  showSingleDishMenu();
+}
+
+// ===== MULTIPLE DISH MENU =====
+function showMultipleDishMenu() {
+  let html = `<div style="margin-bottom:15px;padding:12px;background:rgba(241,130,74,.08);border:1px solid var(--border);border-radius:var(--radius)">
+    <p style="color:var(--primary);font-size:13px;font-weight:600">Multiple Dish Menu</p>
+    <p style="color:var(--gray-light);font-size:12px;margin-top:4px">Select multiple items per category (limits shown). Starters total must not exceed 3.</p>
+  </div>`;
+
+  for (const [mainCat, subCats] of Object.entries(MULTIPLE_DISH_MENU)) {
+    html += `<div style="margin-bottom:20px">
+      <h4 style="font-family:var(--font-corp);font-size:18px;color:var(--white);margin-bottom:12px;border-left:3px solid var(--primary);padding-left:10px">${mainCat}</h4>`;
+
+    const totalLimit = subCats._totalLimit;
+
+    for (const [subCatName, subCatData] of Object.entries(subCats)) {
+      if (subCatName === '_totalLimit') continue;
+
+      const selectedInSubCat = getSelectedCountInSubCat(mainCat, subCatName);
+      const limitReached = selectedInSubCat >= subCatData.limit;
+
+      let totalLimitReached = false;
+      if (totalLimit) {
+        const totalSelected = getTotalSelectedInMainCat(mainCat);
+        totalLimitReached = totalSelected >= totalLimit;
+      }
+
+      html += `<div style="margin-bottom:12px;margin-left:10px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+          <strong style="color:var(--primary-light);font-size:12px;text-transform:uppercase;letter-spacing:.5px">${subCatName}</strong>
+          <span style="font-size:11px;color:${limitReached ? '#ff6b6b' : 'var(--gray-light)'}">Selected: ${selectedInSubCat}/${subCatData.limit}</span>
+        </div>
+        <div class="custom-grid" style="margin-top:4px">`;
+
+      subCatData.items.forEach(item => {
+        const picked = selections.customMenuItems?.some(ci => ci.name === item && ci.subCategory === subCatName);
+        const disabled = !picked && (limitReached || totalLimitReached);
+        const disabledStyle = disabled ? 'opacity:0.4;cursor:not-allowed;' : '';
+        const safeItem = item.replace(/'/g, "\\'");
+        const safeMainCat = mainCat.replace(/'/g, "\\'");
+        const safeSubCat = subCatName.replace(/'/g, "\\'");
+        const onclickAttr = disabled ? '' : `onclick="toggleMultiDishItem('${safeItem}','${safeMainCat}','${safeSubCat}',${subCatData.limit},${totalLimit || 0})"`;
+        html += `<div class="custom-item ${picked ? 'picked' : ''}" style="${disabledStyle}" ${onclickAttr}>${item}</div>`;
+      });
+
+      html += '</div></div>';
+    }
+
+    if (totalLimit) {
+      const totalSelected = getTotalSelectedInMainCat(mainCat);
+      html += `<div style="text-align:right;font-size:11px;color:${totalSelected >= totalLimit ? '#ff6b6b' : 'var(--gray-light)'}; margin-top:4px;padding-right:10px">
+        Total ${mainCat}: ${totalSelected}/${totalLimit}
+      </div>`;
+    }
+
+    html += '</div>';
+  }
+
+  document.getElementById('menuContent').innerHTML = html;
+  updateSummary();
+}
+
+function getSelectedCountInSubCat(mainCat, subCatName) {
+  return (selections.customMenuItems || []).filter(ci => ci.mainCategory === mainCat && ci.subCategory === subCatName).length;
+}
+
+function getTotalSelectedInMainCat(mainCat) {
+  return (selections.customMenuItems || []).filter(ci => ci.mainCategory === mainCat).length;
+}
+
+function toggleMultiDishItem(name, mainCat, subCatName, subLimit, totalLimit) {
+  if (!selections.customMenuItems) selections.customMenuItems = [];
+  const idx = selections.customMenuItems.findIndex(i => i.name === name && i.subCategory === subCatName);
+
+  if (idx > -1) {
+    selections.customMenuItems.splice(idx, 1);
+  } else {
+    const subCount = getSelectedCountInSubCat(mainCat, subCatName);
+    if (subCount >= subLimit) {
+      showWarning(`<h3>Limit Reached</h3><p>You can select up to <strong style="color:var(--primary)">${subLimit}</strong> item(s) from <strong style="color:var(--primary)">${subCatName}</strong>.</p><button class="btn-primary" style="margin-top:10px" onclick="closeWarning()">OK</button>`);
+      return;
+    }
+    if (totalLimit > 0) {
+      const totalCount = getTotalSelectedInMainCat(mainCat);
+      if (totalCount >= totalLimit) {
+        showWarning(`<h3>Total Limit Reached</h3><p>You can select up to <strong style="color:var(--primary)">${totalLimit}</strong> items total across all sub-categories in this section.</p><button class="btn-primary" style="margin-top:10px" onclick="closeWarning()">OK</button>`);
+        return;
+      }
+    }
+    selections.customMenuItems.push({ name, category: 'custom', mainCategory: mainCat, subCategory: subCatName });
+  }
+
+  showMultipleDishMenu();
+}
+
+// Legacy custom menu (fallback)
+function showCustomMenu() {
+  document.getElementById('customMenuTypeModal').classList.add('active');
+}
+
+function toggleCustomItem(name, category, el) {
+  const catMap = { starters: 'starter', main: 'main', desserts: 'dessert', drinks: 'drinks' };
+  if (!selections.customMenuItems) selections.customMenuItems = [];
+  const idx = selections.customMenuItems.findIndex(i => i.name === name);
+  if (idx > -1) {
+    selections.customMenuItems.splice(idx, 1);
+    el.classList.remove('picked');
+  } else {
+    selections.customMenuItems.push({ name, category: catMap[category] });
+    el.classList.add('picked');
+  }
+  updateSummary();
+}
+
+// Summary
+function updateSummary() {
+  const v = currentDetailVenue;
+  if (!v) return;
+  const hall = v.halls.find(h => h.id === selections.hallId);
+  const menu = selections.menuType === 'premade' ? v.menus.find(m => m.id === selections.selectedMenuId) : null;
+  const guests = prefs.guests || 0;
+
+  let menuCost = 0;
+  if (menu) menuCost = menu.pricePerHead * guests;
+  else if (selections.menuType === 'custom' && selections.customMenuItems?.length > 0) {
+    const avgPrice = v.menus.reduce((s, m) => s + m.pricePerHead, 0) / v.menus.length;
+    menuCost = Math.round(avgPrice) * guests;
+  }
+
+  let extraCharges = 0;
+  let chargesLabel = '';
+  if (hall) {
+    if (guests < hall.minGuestsToWaive) {
+      extraCharges += hall.hallCharges;
+      chargesLabel += `Hall Charges: ${formatPKR(hall.hallCharges)}`;
+    }
+    if (selections.acHeating === 'ac' && hall.acCharges) {
+      extraCharges += hall.acCharges;
+      chargesLabel += (chargesLabel ? ' + ' : '') + `AC: ${formatPKR(hall.acCharges)}`;
+    }
+    if (selections.acHeating === 'heating' && hall.heatingCharges) {
+      extraCharges += hall.heatingCharges;
+      chargesLabel += (chargesLabel ? ' + ' : '') + `Heating: ${formatPKR(hall.heatingCharges)}`;
+    }
+  }
+
+  const total = menuCost + extraCharges;
+
+  let html = '';
+  html += `<div class="summary-row"><span class="s-label">Event</span><span class="s-value">${prefs.eventType || '—'}${prefs.shaadiSubType ? ' — '+prefs.shaadiSubType : ''}</span></div>`;
+  html += `<div class="summary-row"><span class="s-label">Date</span><span class="s-value">${prefs.eventDate || '—'}</span></div>`;
+  html += `<div class="summary-row"><span class="s-label">Guests</span><span class="s-value">${guests.toLocaleString()}</span></div>`;
+  html += `<div class="summary-row"><span class="s-label">Venue</span><span class="s-value">${v.name}</span></div>`;
+  html += `<div class="summary-row"><span class="s-label">Time Slot</span><span class="s-value">${selections.timeSlot || '—'}</span></div>`;
+  html += `<div class="summary-row"><span class="s-label">Hall</span><span class="s-value">${hall ? hall.name : '—'}</span></div>`;
+  html += `<div class="summary-row"><span class="s-label">AC/Heating</span><span class="s-value">${selections.acHeating === 'none' ? 'None' : selections.acHeating?.toUpperCase()}</span></div>`;
+  const menuLabel = menu ? menu.name + ' (' + formatPKR(menu.pricePerHead) + '/head)' : selections.menuType === 'custom' ? (selections.customMenuSubType === 'single' ? 'Single Dish' : selections.customMenuSubType === 'multiple' ? 'Multiple Dish' : 'Custom') + ' (' + (selections.customMenuItems?.length || 0) + ' items)' : '—';
+  html += `<div class="summary-row"><span class="s-label">Menu</span><span class="s-value">${menuLabel}</span></div>`;
+  // Show selected custom items in summary
+  if (selections.menuType === 'custom' && selections.customMenuItems?.length > 0) {
+    const itemNames = selections.customMenuItems.map(ci => ci.name).join(', ');
+    html += `<div class="summary-row"><span class="s-label">Items</span><span class="s-value" style="font-size:12px;max-width:250px;text-align:right">${itemNames}</span></div>`;
+  }
+  const isCustomMenu = selections.menuType === 'custom';
+  html += `<div class="summary-row"><span class="s-label">Menu Cost</span><span class="s-value">${isCustomMenu ? 'TBD' : (menuCost ? formatPKR(menuCost) : '—')}</span></div>`;
+  if (chargesLabel) html += `<div class="summary-row"><span class="s-label">Extra Charges</span><span class="s-value">${chargesLabel}</span></div>`;
+  html += `<div class="summary-total"><span class="s-label">Estimated Total</span><span class="s-value">${isCustomMenu ? 'TBD' : (total ? formatPKR(total) : '—')}</span></div>`;
+  
+  
+
+  const mobileSummary = document.getElementById('bookingSummary');
+  if (mobileSummary) mobileSummary.innerHTML = html;
+  const sidebarSummary = document.getElementById('bookingSummarySidebar');
+  if (sidebarSummary) sidebarSummary.innerHTML = html;
+}
+
+// Booking
+function attemptBooking() {
+  if (!selections.timeSlot) { scrollToSection('timeSlotsGrid', 'Please select a time slot'); return; }
+  // Hall selection is optional - no validation required
+  if (selections.menuType === 'premade' && !selections.selectedMenuId) { scrollToSection('menuContent', 'Please select a menu'); return; }
+  if (selections.menuType === 'custom' && (!selections.customMenuItems || selections.customMenuItems.length === 0)) { scrollToSection('menuContent', 'Please select at least one menu item'); return; }
+  if (!selections.understood) { scrollToSection('understandCheck', 'Please confirm that you understand the terms'); return; }
+
+  document.getElementById('finalConfirmModal').classList.add('active');
+}
+
+function scrollToSection(id, msg) {
+  const el = document.getElementById(id);
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    showWarning(`<h3>Incomplete Selection</h3><p>${msg}</p><button class="btn-primary" style="margin-top:10px" onclick="closeWarning()">OK</button>`);
+  }
+}
+
+function submitBooking() {
+  document.getElementById('finalConfirmModal').classList.remove('active');
+  document.getElementById('sendingModal').classList.add('active');
+
+  const v = currentDetailVenue;
+  const hall = v.halls.find(h => h.id === selections.hallId);
+  const menu = selections.menuType === 'premade' ? v.menus.find(m => m.id === selections.selectedMenuId) : null;
+  const guests = prefs.guests || 0;
+
+  let menuCost = 0;
+  if (menu) menuCost = menu.pricePerHead * guests;
+  else if (selections.menuType === 'custom' && selections.customMenuItems?.length > 0) {
+    const avgPrice = v.menus.reduce((s, m) => s + m.pricePerHead, 0) / v.menus.length;
+    menuCost = Math.round(avgPrice) * guests;
+  }
+  let extraCharges = 0;
+  if (hall) {
+    if (guests < hall.minGuestsToWaive) extraCharges += hall.hallCharges;
+    if (selections.acHeating === 'ac' && hall.acCharges) extraCharges += hall.acCharges;
+    if (selections.acHeating === 'heating' && hall.heatingCharges) extraCharges += hall.heatingCharges;
+  }
+
+  const bookingData = {
+    action: 'submitBooking',
+    booking: {
+      clientId: clientInfo.clientId,
+      clientName: clientInfo.name,
+      clientEmail: clientInfo.email,
+      eventType: prefs.eventType,
+      subType: prefs.shaadiSubType || '',
+      eventDate: prefs.eventDate,
+      guests: guests,
+      venueName: v.name,
+      hallName: hall ? hall.name : '',
+      timeSlot: selections.timeSlot,
+      acHeating: selections.acHeating === 'none' ? 'None' : selections.acHeating?.toUpperCase(),
+      menuName: menu ? menu.name : (() => {
+        const items = selections.customMenuItems || [];
+        if (items.length === 0) return 'Custom (No items)';
+        const grouped = {};
+        items.forEach(ci => {
+          const cat = ci.category || ci.subCategory || 'Other';
+          if (!grouped[cat]) grouped[cat] = [];
+          grouped[cat].push(ci.name);
+        });
+        return Object.entries(grouped).map(([cat, names]) => cat + ': ' + names.join(', ')).join(' | ');
+      })(),
+      estimatedTotal: menuCost + extraCharges,
+      budgetCategory: prefs.budgetCategory || ''
+    }
+  };
+
+  if (APPS_SCRIPT_URL) {
+    fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify(bookingData)
+    })
+    .then(r => r.json())
+    .then(result => {
+      if (result.success) {
+        showBookingSuccess(result.bookingId);
+      } else {
+        document.getElementById('sendingModal').classList.remove('active');
+        showWarning(`<h3>Booking Error</h3><p>${result.error || 'Something went wrong.'}</p><button class="btn-primary" style="margin-top:10px" onclick="closeWarning()">OK</button>`);
+      }
+    })
+    .catch(err => {
+      console.error('Booking error:', err);
+      showBookingSuccess('BK-DEMO');
+    });
+  } else {
+    setTimeout(() => showBookingSuccess('BK-DEMO'), 2000);
+  }
+}
+
+// (h) UPDATED: Redirect to venue display instead of reloading
+function showBookingSuccess(bookingId) {
+  document.getElementById('sendingModal').classList.remove('active');
+  document.getElementById('screen-venueDetails').classList.remove('active');
+  document.getElementById('bookBtnBar').style.display = 'none';
+  
+  // (h) Track this venue as booked
+  bookedVenuesInSession.push({
+    venueId: currentDetailVenue.id,
+    venueName: currentDetailVenue.name,
+    bookingId: bookingId,
+    status: 'New Request'
+  });
+  
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-bookingSuccess').classList.add('active');
+  document.getElementById('venueUpdateBtn').style.display = 'none';
+  document.getElementById('venuePrevBtn').style.display = 'none';
+  document.getElementById('venueNextBtn').style.display = 'none';
+  document.getElementById('backBtn').style.display = 'none';
+  document.getElementById('stepIndicator').style.display = 'none';
+
+  launchConfetti();
+
+  // (h) Redirect to venue display page instead of reloading
+  let count = 10;
+  const timer = setInterval(() => {
+    count--;
+    document.getElementById('redirectTimer').textContent = `Redirecting in ${count} seconds...`;
+    if (count <= 0) {
+      clearInterval(timer);
+      // Rebuild venue slides with updated booked status and go to venue display
+      redirectToVenueDisplay();
+    }
+  }, 1000);
+}
+
+// (h) Redirect to venue display with updated tags
+function redirectToVenueDisplay() {
+  currentVenueIdx = 0;
+  buildVenueSlides();
+  showScreen('venueDisplay');
+  currentStep = 'venueDisplay';
+  document.getElementById('venueUpdateBtn').style.display = 'flex';
+  updateVenueNavBtns();
+  updateBackBtn();
+  updateStepIndicator();
+}
+
+// Confetti
+function launchConfetti() {
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const particles = [];
+  const colors = ['#f1824a','#fff','#f4a070','#FFD700','#FF6347','#00CED1'];
+
+  for (let i = 0; i < 150; i++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height - canvas.height,
+      w: Math.random() * 10 + 5,
+      h: Math.random() * 6 + 3,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      vy: Math.random() * 3 + 2,
+      vx: (Math.random() - 0.5) * 2,
+      rot: Math.random() * 360,
+      vr: (Math.random() - 0.5) * 10
+    });
+  }
+
+  let frame = 0;
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+      p.y += p.vy;
+      p.x += p.vx;
+      p.rot += p.vr;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot * Math.PI / 180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+      ctx.restore();
+    });
+    frame++;
+    if (frame < 300) requestAnimationFrame(animate);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  animate();
+}
+
+// ===== MY BOOKINGS =====
+function startMyBookings() {
+  dashboardMode = true;
+  if (clientInfo) {
+    showMyBookingsDashboard();
+  } else {
+    verifyCallback = 'myBookings';
+    document.getElementById('verifyTitle').textContent = 'Client Verification';
+    document.getElementById('verifySubtitle').textContent = 'Enter your Client ID to access your dashboard';
+    document.getElementById('screen-verification').classList.add('active');
+    document.getElementById('whatsappLink').href = WHATSAPP_URL;
+  }
+}
+
+function showMyBookingsDashboard() {
+  document.getElementById('dashboardClientName').textContent = `Welcome, ${clientInfo.name}!`;
+  document.getElementById('bookingsListContainer').style.display = 'none';
+  goToStep('myBookings');
+}
+
+function showMyBookingsList() {
+  const container = document.getElementById('bookingsListContainer');
+  container.style.display = 'block';
+  
+  if (APPS_SCRIPT_URL) {
+    document.getElementById('bookingsList').innerHTML = '<div class="loader" style="margin:20px auto"></div>';
+    fetch(APPS_SCRIPT_URL + '?action=getClientBookings&clientId=' + encodeURIComponent(clientInfo.clientId))
+      .then(r => r.json())
+      .then(data => {
+        if (data.bookings && data.bookings.length > 0) {
+          renderBookingsList(data.bookings);
+        } else {
+          document.getElementById('bookingsList').innerHTML = '<p style="text-align:center;color:var(--gray-light);padding:20px">No bookings found.</p>';
+        }
+      })
+      .catch(() => {
+        document.getElementById('bookingsList').innerHTML = '<p style="text-align:center;color:var(--gray-light);padding:20px">No bookings found (demo mode).</p>';
+      });
+  } else {
+    document.getElementById('bookingsList').innerHTML = '<p style="text-align:center;color:var(--gray-light);padding:20px">No bookings found (demo mode).</p>';
+  }
+}
+
+function renderBookingsList(bookings) {
+  document.getElementById('bookingsList').innerHTML = bookings.map(b => {
+    let statusClass = 'status-pending';
+    if (b.status === 'Confirmed') statusClass = 'status-confirmed';
+    else if (b.status === 'Cancelled') statusClass = 'status-cancelled';
+    return `<div class="booking-list-item" onclick="viewBookingDetail('${b.bookingId}','${b.status}','${b.venueName}')">
+      <h4>${b.venueName} — ${b.eventType}</h4>
+      <p>📅 ${b.eventDate} | 👥 ${b.guests} guests</p>
+      <p>💰 ${formatPKR(b.estimatedTotal)}</p>
+      <span class="status-badge ${statusClass}">${b.status}</span>
+    </div>`;
+  }).join('');
+}
+
+// (f) View booking detail — if "New Request" allow modify, otherwise contact
+function viewBookingDetail(bookingId, status, venueName) {
+  if (status === 'New Request') {
+    showWarning(`
+      <h3>Booking Details</h3>
+      <p>Booking ID: <strong style="color:var(--primary)">${bookingId}</strong></p>
+      <p style="color:var(--gray-light)">Status: <strong style="color:#ffc107">New Request</strong></p>
+      <p style="color:var(--gray-light);margin-bottom:15px">You can modify any preference for this booking.</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn-primary" onclick="closeWarning();modifyBookingPreferences('${bookingId}')">Modify Preferences</button>
+        <button class="btn-outline" onclick="closeWarning()">Close</button>
+      </div>
+    `);
+  } else {
+    // (f) Non "New Request" — contact us
+    const msg = encodeURIComponent(`Hello! My Client ID is ${clientInfo.clientId}. I want to make changes to booking ${bookingId} for ${venueName}.`);
+    showWarning(`
+      <h3>Booking Details</h3>
+      <p>Booking ID: <strong style="color:var(--primary)">${bookingId}</strong></p>
+      <p style="color:var(--gray-light)">Status: <strong>${status}</strong></p>
+      <p style="color:var(--gray-light);margin-bottom:15px">To make changes to this booking, please contact us.</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <a href="https://wa.me/${CANCEL_WHATSAPP_NUM}?text=${msg}" target="_blank" class="btn-primary" style="text-decoration:none;display:inline-block">Contact Us on WhatsApp</a>
+        <button class="btn-outline" onclick="closeWarning()">Close</button>
+      </div>
+    `);
+  }
+}
+
+// (f) Modify preferences for a "New Request" booking
+function modifyBookingPreferences(bookingId) {
+  // Navigate to the confirmation/preference editing flow
+  goToConfirmFromVenueDisplay();
+}
+
+function showEditPrefsFromDashboard() {
+  dashboardMode = false;
+  goToStep('eventType');
+}
+
+// ===== INITIALIZATION =====
+function init() {
+  buildEventPanels();
+  buildShaadiPanels();
+  buildVenueTypePanels();
+  buildBudgetPanels(); // (b) Build budget panels
+  renderCalendar();
+
+  // Guest slider
+  guestSlider = initSlider('guestTrack','guestFill','guestThumb', 20, 1000, 200, v => {
+    v = Math.round(v / 10) * 10;
+    currentGuests = v;
+    document.getElementById('guestValue').textContent = v.toLocaleString();
+  });
+
+  // Distance slider
+  initSlider('distTrack','distFill','distThumb', 1, 50, 15, v => {
+    currentDistance = v;
+    document.getElementById('distValue').textContent = v + ' KM';
+  });
+
+  // (a) Initial history state
+  history.replaceState({ step: 'welcome' }, '', '');
+
+  if (APPS_SCRIPT_URL) fetchFromSheets();
+}
+
+function toggleVideoPlay() {
+  const v = document.getElementById('detailVideo');
+  const icon = document.getElementById('vPlayIcon');
+  if (v.paused) {
+    v.play();
+    icon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>'; // pause
+  } else {
+    v.pause();
+    icon.innerHTML = '<path d="M8 5v14l11-7z"/>'; // play
+  }
+}
+
+function toggleVideoMute() {
+  const v = document.getElementById('detailVideo');
+  const icon = document.getElementById('vMuteIcon');
+  const slider = document.getElementById('vVolSlider');
+  v.muted = !v.muted;
+  if (v.muted) {
+    icon.innerHTML = '<path d="M16.5 12A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM19 12c0 3.5-2.33 6.46-5.5 7.44V21.5a9 9 0 0 0 0-18.99v2.06C16.67 5.54 19 8.5 19 12zM4.27 3L3 4.27 7.73 9H5v6h4l5 5v-6.73l4.25 4.25A7.2 7.2 0 0 1 14 19.48v2.06a9.2 9.2 0 0 0 4.98-3.46L21.73 21 23 19.73l-9-9L4.27 3zM9 9l-2-2H5v.28L9 11.5V9zm5.5 3a4.5 4.5 0 0 0-1.5-3.35v.07l3.28 3.28c-.01-.33.22-.67.22-1z"/>'; // muted
+    slider.value = 0;
+  } else {
+    icon.innerHTML = '<path d="M16.5 12A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM5 9v6h4l5 5V4L9 9H5zm11.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>'; // unmuted
+    slider.value = v.volume;
+  }
+}
+
+function setVideoVolume(val) {
+  const v = document.getElementById('detailVideo');
+  v.volume = val;
+  v.muted = (val == 0);
+}
+
+function updateVideoProgress() {
+  const v = document.getElementById('detailVideo');
+  const fill = document.getElementById('vpFill');
+  const time = document.getElementById('vTime');
+  if (!v || !fill) return;
+  const pct = v.duration ? (v.currentTime / v.duration) * 100 : 0;
+  fill.style.width = pct + '%';
+  time.textContent = formatVTime(v.currentTime) + ' / ' + formatVTime(v.duration || 0);
+}
+
+function seekVideo(e) {
+  const v = document.getElementById('detailVideo');
+  const bar = document.getElementById('vpBar');
+  const rect = bar.getBoundingClientRect();
+  const pct = (e.clientX - rect.left) / rect.width;
+  v.currentTime = pct * v.duration;
+}
+
+function toggleVideoFullscreen() {
+  const wrap = document.getElementById('videoWrap');
+  if (!document.fullscreenElement) wrap.requestFullscreen();
+  else document.exitFullscreen();
+}
+
+function formatVTime(secs) {
+  if (isNaN(secs)) return '0:00';
+  const m = Math.floor(secs / 60);
+  const s = Math.floor(secs % 60).toString().padStart(2, '0');
+  return m + ':' + s;
+}
+
+function togglePlayPause(vid) {
+  if (vid.paused) {
+    vid.play();
+  } else {
+    vid.pause();
+  }
+}
+
+
+
+async function fetchFromSheets() {
+  try {
+    const res = await fetch(APPS_SCRIPT_URL + '?action=getData');
+    const data = await res.json();
+    if (data.venues) venues = data.venues;
+    if (data.unavailableDates) unavailableDates = data.unavailableDates;
+    if (data.clients) mockClients = data.clients;
+    renderCalendar();
+  } catch(e) { console.log('Using mock data:', e); }
+}
+
+init();
+</script>
+</body>
+</html>
