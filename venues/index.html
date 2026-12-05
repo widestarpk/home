@@ -1099,8 +1099,8 @@ function buildShaadiPanels() {
   const subs = [
     { name:'Engagement', bg:'https://raw.githubusercontent.com/widestarpk/home/refs/heads/main/venues/images/engagement.webp' },
     { name:'Mehndi', bg:'https://raw.githubusercontent.com/widestarpk/home/refs/heads/main/venues/images/mehndi.webp' },
-    { name:'Baraat', bg:'https://widestar.pk/wp-content/uploads/2025/10/baraat.webp' },
-    { name:'Walima', bg:'https://widestar.pk/wp-content/uploads/2025/10/walima.webp' }
+    { name:'Baraat', bg:'https://raw.githubusercontent.com/widestarpk/home/refs/heads/main/venues/images/baraat.webp' },
+    { name:'Walima', bg:'https://raw.githubusercontent.com/widestarpk/home/refs/heads/main/venues/images/walima.webp' }
   ];
   const container = document.getElementById('shaadiPanels');
   container.innerHTML = subs.map(s => `
@@ -1152,10 +1152,10 @@ function selectVenueType(type) {
 // ===== (b) BUDGET PANELS =====
 function buildBudgetPanels() {
   const budgets = [
-    { name:'Economy', bg:'https://widestar.pk/wp-content/uploads/2026/02/100k-1.webp', sub:'Below PKR 100,000', emoji:'💰' },
-    { name:'Standard', bg:'https://widestar.pk/wp-content/uploads/2026/02/200k-500k-1.webp', sub:'PKR 100,000 - 250,000', emoji:'⭐' },
-    { name:'Premium', bg:'https://widestar.pk/wp-content/uploads/2026/02/500k-1.webp', sub:'PKR 250,000 - 500,000', emoji:'👑' },
-    { name:'Luxury', bg:'https://widestar.pk/wp-content/uploads/2026/02/500k-e1767006623325.webp', sub:'Above PKR 500,000', emoji:'💎' }
+    { name:'Economy', bg:'https://raw.githubusercontent.com/widestarpk/home/refs/heads/main/venues/images/economy.webp', sub:'Below PKR 100,000', emoji:'💰' },
+    { name:'Standard', bg:'https://raw.githubusercontent.com/widestarpk/home/refs/heads/main/venues/images/standard.webp', sub:'PKR 100,000 - 250,000', emoji:'⭐' },
+    { name:'Premium', bg:'https://raw.githubusercontent.com/widestarpk/home/refs/heads/main/venues/images/premium.webp', sub:'PKR 250,000 - 500,000', emoji:'👑' },
+    { name:'Luxury', bg:'https://raw.githubusercontent.com/widestarpk/home/refs/heads/main/venues/images/luxury.webp', sub:'Above PKR 500,000', emoji:'💎' }
   ];
   const container = document.getElementById('budgetPanels');
   container.innerHTML = budgets.map(b => `
