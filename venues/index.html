@@ -65,8 +65,9 @@ tailwind.config = {
   ::selection{background:rgba(241,130,74,.28)}
   .pattern-jali{background-image:radial-gradient(circle at 50% 0,rgba(241,130,74,.20) 0 1px,transparent 1.6px),radial-gradient(circle at 0 50%,rgba(241,130,74,.12) 0 1px,transparent 1.2px);background-size:26px 26px,26px 26px;background-position:0 0,13px 13px}
   #shell{position:relative;height:100vh;height:100dvh;overflow:hidden;isolation:isolate}
-  .screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;opacity:0;pointer-events:none;z-index:-1;-webkit-overflow-scrolling:touch}
+  .screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;opacity:0;pointer-events:none;z-index:-1;-webkit-overflow-scrolling:touch;transition:opacity .38s ease}
   .screen.active{opacity:1;pointer-events:auto;z-index:20}
+  .screen.leaving{opacity:0;pointer-events:none;z-index:19}
   .screen::-webkit-scrollbar{width:0}
   .pad-top{padding-top:calc(env(safe-area-inset-top) + 78px)}
   .pad-bottom{padding-bottom:calc(env(safe-area-inset-bottom) + 28px)}
@@ -117,7 +118,24 @@ tailwind.config = {
     overflow:hidden;
     background:#EFE9E2
   }
-  .gallery img{width:100%;height:100%;object-fit:cover;display:block}
+  .gallery img,.gallery video{width:100%;height:100%;object-fit:cover;display:block}
+  .gallery .gallery-video{object-fit:contain;background:#090909}
+  .gallery .gallery-media-stage{position:absolute;inset:0}
+  .gallery .gallery-video-controls{position:absolute;left:0;right:0;bottom:0;z-index:15;padding:34px 12px 10px;background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,.48) 65%,transparent);color:#fff}
+  .gallery .gallery-video-controls button{background:none;border:0;color:#fff;width:34px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+  .gallery .gallery-video-controls button svg{width:19px;height:19px;fill:currentColor}
+  .gallery .gallery-video-controls button:hover{color:var(--gold)}
+  .gallery .gallery-video-seek{height:5px;border-radius:5px;background:rgba(255,255,255,.32);cursor:pointer;overflow:hidden;touch-action:pan-y}
+  .gallery .gallery-video-seek-fill{height:100%;width:0;background:var(--gold);pointer-events:none}
+  .gallery .gallery-video-controls .gallery-video-time{font-size:10px;color:rgba(255,255,255,.8);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .gallery .gallery-video-controls button:focus-visible,.gallery .gallery-video-seek:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .gallery:has(.gallery-video) .gallery-nav{z-index:12}
+  @media (hover:hover){.gallery .gallery-video-controls{opacity:.0;transition:opacity .2s}.gallery:hover .gallery-video-controls,.gallery:focus-within .gallery-video-controls{opacity:1}}
+  @media (hover:none){.gallery .gallery-video-controls{opacity:1}}
+  .gallery:fullscreen{width:100vw;height:100vh;max-height:none;max-width:none;aspect-ratio:auto;background:#000}
+  .gallery:fullscreen .gallery-media-stage video{object-fit:contain}
+  .gallery:fullscreen .gallery-media-stage{display:flex;align-items:center;justify-content:center}
+  .gallery:fullscreen .gallery-media-stage video{width:100%;height:100%}
   .zoom{position:absolute;inset:0;z-index:95;background:rgba(12,6,4,.95);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
   .zoom.open{opacity:1;pointer-events:auto}
   .zoom img{max-width:94%;max-height:92%;object-fit:contain}
@@ -629,7 +647,9 @@ const CANCEL_WHATSAPP_NUM = '923345833757';
 
 let prefs = {}, selections = {};
 let currentStep = 'welcome';
+let screenTransitionTimer = null;
 let filteredVenues = [], currentVenueIdx = 0;
+const venueImagePreloadCache = new Map();
 let currentGuests = 200, currentDistance = 15;
 let calMonth = new Date().getMonth(), calYear = new Date().getFullYear();
 let detailGalleryIdx = 0, currentDetailVenue = null;
@@ -781,10 +801,24 @@ const MULTIPLE_DISH_MENU = {
 function showScreen(id) {
   const next = $('screen-' + id);
   if (!next) return;
-  document.querySelectorAll('.screen').forEach((s) => { if (s !== next) s.classList.remove('active'); });
+
+  const screens = document.querySelectorAll('.screen');
+  const current = document.querySelector('.screen.active');
+  if (screenTransitionTimer) clearTimeout(screenTransitionTimer);
+
+  screens.forEach((screen) => {
+    screen.classList.remove('active', 'leaving');
+  });
+
+  if (current && current !== next) current.classList.add('leaving');
   next.classList.add('active');
   next.scrollTop = 0;
   animateIn(next);
+
+  screenTransitionTimer = setTimeout(() => {
+    screens.forEach((screen) => screen.classList.remove('leaving'));
+    screenTransitionTimer = null;
+  }, 420);
 }
 
 function goToStep(step) {
@@ -1152,6 +1186,7 @@ function verifyClient() {
   clientInfo = client;
   $('verifyError').classList.add('hidden');
   closeOverlay('screen-verification');
+  // Keep verification lightweight; venue images are loaded only when a venue is opened.
   showWelcomeClient(() => {
     if (verifyCallback === 'showVenues') filterAndShowVenues();
     else if (verifyCallback === 'myBookings') showMyBookingsDashboard();
@@ -1163,18 +1198,53 @@ function showWelcomeClient(callback) {
   $('clientWelcomeName').textContent = clientInfo.name;
   openOverlay('screen-welcomeClient');
   currentStep = 'welcomeClient';
-  setTimeout(() => { closeOverlay('screen-welcomeClient'); if (callback) callback(); }, 1900);
+  setTimeout(() => {
+    Promise.resolve().then(() => callback && callback()).finally(() => closeOverlay('screen-welcomeClient'));
+  }, 1900);
 }
 /* ---------- venue deck ---------- */
-function filterAndShowVenues() {
-  filteredVenues = venues.filter((v) => {
+function getMatchingVenues() {
+  const matches = venues.filter((v) => {
     if (prefs.venueType && v.venueType !== prefs.venueType) return false;
     if (prefs.eventType && !v.eventTypes.includes(prefs.eventType)) return false;
     if (prefs.budgetCategory && v.budgetCategory && v.budgetCategory !== prefs.budgetCategory) return false;
     if (prefs.coordinates && prefs.maxDistance && haversine(prefs.coordinates, v.coordinates) > prefs.maxDistance) return false;
     return true;
   });
-  filteredVenues.forEach((v) => { v._distance = prefs.coordinates ? haversine(prefs.coordinates, v.coordinates) : 0; });
+  matches.forEach((v) => { v._distance = prefs.coordinates ? haversine(prefs.coordinates, v.coordinates) : 0; });
+  return matches;
+}
+
+function preloadVenueImages(venueList) {
+  const urls = [...new Set(venueList.flatMap((v) => (v.images || []).filter((url) => typeof url === 'string' && !isMp4Url(url))))];
+  urls.forEach((url) => {
+    if (venueImagePreloadCache.has(url)) return;
+    const img = new Image();
+    img.decoding = 'async';
+    img.loading = 'eager';
+    img.fetchPriority = 'high';
+    const entry = { image: img, promise: null };
+    entry.promise = new Promise((resolve) => {
+      img.onload = () => {
+        const decoded = typeof img.decode === 'function' ? img.decode().catch(() => null) : Promise.resolve(img);
+        decoded.then((result) => resolve(result || (img.naturalWidth ? img : null)));
+      };
+      img.onerror = () => resolve(null);
+      if (img.complete) {
+        if (img.naturalWidth) {
+          const decoded = typeof img.decode === 'function' ? img.decode().catch(() => null) : Promise.resolve(img);
+          decoded.then((result) => resolve(result || img));
+        } else resolve(null);
+      }
+    });
+    venueImagePreloadCache.set(url, entry);
+    img.src = url;
+  });
+  return Promise.all(urls.map((url) => venueImagePreloadCache.get(url).promise));
+}
+
+function filterAndShowVenues() {
+  filteredVenues = getMatchingVenues();
   if (!filteredVenues.length) {
     showScreen('noVenues');
     currentStep = 'noVenues';
@@ -1278,35 +1348,28 @@ function handleVenueBookedCancel() {
 /* ---------- details ---------- */
 function openDetails(idx) {
   const v = filteredVenues[idx];
+  // Load this venue's gallery only; never fetch images for unopened venues.
+  preloadVenueImages([v]);
   currentDetailVenue = v;
   selections = { venueId: v.id, menuType: v.menus && v.menus.length ? 'premade' : 'custom', acHeating:'none', customMenuItems: [], customMenuSubType: null, selectedMenuId: null };
   detailGalleryIdx = 0;
   const hasPremade = v.menus && v.menus.length > 0;
   const rule = (label) => '<div class="mt-7 flex items-center gap-3"><p class="text-[10px] font-medium uppercase tracking-[0.2em] text-gold-deep">' + label + '</p><span class="h-px flex-1 hairline"></span></div>';
 
+  const galleryItems = getVenueGalleryItems(v);
   let html = '<div class="detail-layout"><div class="detail-main"><div class="gallery" id="detailGallery">' +
-    '<img id="galleryImg" src="' + v.images[0] + '" alt="' + v.name + '" onclick="zoomImage(this.src)">' +
-    '<div class="absolute left-0 top-0 z-10 flex h-full w-full items-center justify-between px-3">' +
-    '<button onclick="galleryPrev()" class="flex h-9 w-9 items-center justify-center rounded-full bg-black/30 text-white backdrop-blur-md"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>' +
-    '<button onclick="galleryNext()" class="flex h-9 w-9 items-center justify-center rounded-full bg-black/30 text-white backdrop-blur-md"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div>' +
-    '<div class="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 gap-1.5" id="galleryDots">' +
-    v.images.map((_, i) => '<button onclick="galleryGo(' + i + ')" class="h-1.5 rounded-full transition-all ' + (i === 0 ? 'w-5 bg-gold' : 'w-1.5 bg-white/50') + '"></button>').join('') +
+    '<div class="gallery-media-stage" id="galleryMediaStage"></div>' +
+    '<div class="gallery-nav absolute left-0 top-0 z-10 flex h-full w-full items-center justify-between px-3">' +
+    '<button onclick="galleryPrev()" aria-label="Previous gallery item" class="flex h-9 w-9 items-center justify-center rounded-full bg-black/30 text-white backdrop-blur-md"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>' +
+    '<button onclick="galleryNext()" aria-label="Next gallery item" class="flex h-9 w-9 items-center justify-center rounded-full bg-black/30 text-white backdrop-blur-md"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div>' +
+    '<div class="absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 gap-1.5" id="galleryDots">' +
+    galleryItems.map((_, i) => '<button aria-label="Go to gallery item ' + (i + 1) + '" onclick="galleryGo(' + i + ')" class="h-1.5 rounded-full transition-all ' + (i === 0 ? 'w-5 bg-gold' : 'w-1.5 bg-white/50') + '"></button>').join('') +
     '</div></div><div class="px-5 pt-6">' +
     '<div class="flex items-center gap-2"><span class="rounded-full border border-gold/50 px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.18em] text-gold-deep">' + v.tag + '</span>' +
     '<span class="text-[10.5px] uppercase tracking-[0.14em] text-ink/40">' + v.venueType + '</span></div>' +
     '<h1 class="mt-2.5 font-display text-[34px] font-light leading-[1.05] text-ink">' + v.name + '</h1>' +
     '<p class="mt-1.5 flex items-center gap-1.5 text-[12px] text-ink/50"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 1114 0c0 4.8-7 11-7 11z"/></svg>' + v.location + '</p>' +
     '<p class="mt-3 text-[13px] leading-relaxed text-ink/60">' + v.description + '</p>';
-
-  if (v.videoUrl) {
-    html += '<div class="video-wrap relative mt-5 overflow-hidden rounded-[22px] bg-ink" id="videoWrap">' +
-      '<video id="detailVideo" src="' + v.videoUrl + '" autoplay loop muted playsinline onclick="toggleVideoPlay()"></video>' +
-      '<div class="v-ctrl"><div class="v-bar" id="vpBar" onclick="seekVideo(event)"><div class="v-fill" id="vpFill" style="width:0%"></div></div>' +
-      '<div class="mt-1 flex items-center gap-2"><button onclick="toggleVideoPlay()" title="Play / pause"><svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg></button>' +
-      '<button onclick="toggleVideoMute()" title="Mute / unmute" id="vMuteBtn"><svg viewBox="0 0 24 24"><path d="M5 9v6h4l5 5V4L9 9H5zm11.5 3a4.5 4.5 0 00-2.5-4.03v8.05A4.5 4.5 0 0016.5 12z"/></svg></button>' +
-      '<span class="text-[10.5px] text-white/70" id="vTime">0:00 / 0:00</span>' +
-      '<button onclick="toggleVideoFullscreen()" class="ml-auto" title="Fullscreen"><svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg></button></div></div></div>';
-  }
 
   html += rule('Amenities') + '<div class="mt-3 grid grid-cols-2 gap-2">' +
     v.amenities.map((a) => '<div class="flex items-center gap-2 rounded-xl border border-ink/10 bg-white px-3 py-2.5 text-[11.5px] text-ink/70"><span class="h-1.5 w-1.5 rotate-45 bg-gold"></span>' + a + '</div>').join('') + '</div>' +
@@ -1361,26 +1424,94 @@ function openDetails(idx) {
     const diff = gsx - e.changedTouches[0].clientX;
     if (Math.abs(diff) > 40) { if (diff > 0) galleryNext(); else galleryPrev(); }
   };
-  const video = $('detailVideo');
-  if (video) { video.ontimeupdate = updateVideoProgress; video.onloadedmetadata = updateVideoProgress; }
+  renderGalleryItem(0);
   staggerIn(Array.from($('detailsContent').children));
 }
 
 function closeDetails() {
+  stopGalleryVideo();
   $('screen-venueDetails').classList.remove('open');
   $('bookBar').style.display = 'none';
 }
 
-/* ---------- gallery ---------- */
-function galleryGo(idx) {
-  detailGalleryIdx = idx;
-  $('galleryImg').src = currentDetailVenue.images[idx];
-  document.querySelectorAll('#galleryDots button').forEach((d, i) => {
-    d.className = 'h-1.5 rounded-full transition-all ' + (i === idx ? 'w-5 bg-gold' : 'w-1.5 bg-white/50');
+/* ---------- mixed image / MP4 gallery ---------- */
+function isMp4Url(value) {
+  return typeof value === 'string' && /\\.mp4(?:$|[?#])/i.test(value.trim());
+}
+function getVenueGalleryItems(venue) {
+  const items = [];
+  const add = (value, typeHint) => {
+    if (!value) return;
+    if (typeof value === 'string') {
+      const url = value.trim();
+      if (!url) return;
+      items.push({ type: typeHint === 'video' || isMp4Url(url) ? 'video' : 'image', url });
+      return;
+    }
+    if (typeof value === 'object') {
+      const url = value.url || value.src || value.videoUrl || value.imageUrl || value.fileUrl;
+      if (url) add(url, value.type || value.mimeType || typeHint);
+    }
+  };
+  (Array.isArray(venue.images) ? venue.images : []).forEach((item) => add(item));
+  // Accept common backend column/property names, plus arrays of media records.
+  ['videoUrl','videoURL','video','mp4Url','mp4URL','mediaUrl'].forEach((key) => add(venue[key], 'video'));
+  ['videos','videoUrls','media','gallery','galleryMedia'].forEach((key) => {
+    const value = venue[key];
+    if (Array.isArray(value)) value.forEach((item) => add(item, 'video'));
+    else if (value && typeof value === 'object') Object.values(value).forEach((item) => add(item, 'video'));
+  });
+  const seen = new Set();
+  const unique = items.filter((item) => {
+    const key = item.type + '|' + item.url;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+  return unique.length ? unique : [{ type:'image', url:'' }];
+}
+function stopGalleryVideo() {
+  const video = $('galleryVideo');
+  if (video) { video.pause(); video.removeAttribute('src'); video.load(); }
+}
+function renderGalleryItem(idx) {
+  if (!currentDetailVenue) return;
+  const items = getVenueGalleryItems(currentDetailVenue);
+  if (!items.length) return;
+  detailGalleryIdx = (idx + items.length) % items.length;
+  stopGalleryVideo();
+  const item = items[detailGalleryIdx];
+  const stage = $('galleryMediaStage');
+  if (!stage) return;
+  if (item.type === 'video') {
+    stage.innerHTML = '<video id="galleryVideo" class="gallery-video" src="' + escapeGalleryAttr(item.url) + '" autoplay muted loop playsinline webkit-playsinline preload="metadata" aria-label="Venue video"></video>' +
+      '<div class="gallery-video-controls">' +
+      '<div class="gallery-video-seek" id="galleryVideoSeek" role="slider" tabindex="0" aria-label="Video progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" onclick="seekGalleryVideo(event)"><div class="gallery-video-seek-fill" id="galleryVideoFill"></div></div>' +
+      '<div class="flex items-center gap-2 pt-1"><button type="button" onclick="toggleGalleryVideoPlay()" id="galleryVideoPlay" aria-label="Pause video" title="Pause / play"><svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button>' +
+      '<button type="button" onclick="toggleGalleryVideoMute()" id="galleryVideoMute" aria-label="Turn sound on" title="Volume on / off"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 00-2.5-4.03v8.05A4.5 4.5 0 0016.5 12z"/></svg></button>' +
+      '<span class="gallery-video-time" id="galleryVideoTime">0:00 / 0:00</span>' +
+      '<button type="button" class="ml-auto" onclick="toggleGalleryVideoFullscreen()" aria-label="Fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg></button></div></div>';
+    const video = $('galleryVideo');
+    video.addEventListener('timeupdate', updateGalleryVideoProgress);
+    video.addEventListener('loadedmetadata', updateGalleryVideoProgress);
+    video.addEventListener('play', updateGalleryVideoPlayButton);
+    video.addEventListener('pause', updateGalleryVideoPlayButton);
+    video.addEventListener('volumechange', updateGalleryVideoMuteButton);
+    const playAttempt = video.play();
+    if (playAttempt && playAttempt.catch) playAttempt.catch(() => updateGalleryVideoPlayButton());
+  } else {
+    stage.innerHTML = '<img src="' + escapeGalleryAttr(item.url) + '" alt="' + escapeGalleryAttr(currentDetailVenue.name || 'Venue') + '" onclick="zoomImage(this.src)">';
+  }
+  document.querySelectorAll('#galleryDots button').forEach((dot, i) => {
+    dot.className = 'h-1.5 rounded-full transition-all ' + (i === detailGalleryIdx ? 'w-5 bg-gold' : 'w-1.5 bg-white/50');
   });
 }
-function galleryNext() { galleryGo((detailGalleryIdx + 1) % currentDetailVenue.images.length); }
-function galleryPrev() { galleryGo((detailGalleryIdx - 1 + currentDetailVenue.images.length) % currentDetailVenue.images.length); }
+function escapeGalleryAttr(value) {
+  return String(value || '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function galleryGo(idx) { renderGalleryItem(idx); }
+function galleryNext() { const items = getVenueGalleryItems(currentDetailVenue); if (items.length > 1) galleryGo((detailGalleryIdx + 1) % items.length); }
+function galleryPrev() { const items = getVenueGalleryItems(currentDetailVenue); if (items.length > 1) galleryGo((detailGalleryIdx - 1 + items.length) % items.length); }
 function zoomImage(src) { $('zoomImg').src = src; $('zoomOverlay').classList.add('open'); }
 function closeZoom() { $('zoomOverlay').classList.remove('open'); }
 
@@ -1896,51 +2027,71 @@ function viewBookingDetail(bookingId, status, venueName) {
   openOverlay('bookingDetailModal');
 }
 
-/* ---------- video ---------- */
-function toggleVideoPlay() {
-  const v = $('detailVideo');
-  if (!v) return;
-  if (v.paused) v.play(); else v.pause();
+/* ---------- gallery video controls ---------- */
+function getGalleryVideo() { return $('galleryVideo'); }
+function toggleGalleryVideoPlay() {
+  const video = getGalleryVideo();
+  if (!video) return;
+  if (video.paused) { const p = video.play(); if (p && p.catch) p.catch(() => {}); }
+  else video.pause();
 }
-function toggleVideoMute() {
-  const v = $('detailVideo');
-  if (!v) return;
-  v.muted = !v.muted;
-  if ($('vMuteBtn')) $('vMuteBtn').style.color = v.muted ? 'rgba(255,255,255,.5)' : '';
+function updateGalleryVideoPlayButton() {
+  const video = getGalleryVideo(), button = $('galleryVideoPlay');
+  if (!video || !button) return;
+  button.setAttribute('aria-label', video.paused ? 'Play video' : 'Pause video');
+  button.innerHTML = video.paused
+    ? '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>'
+    : '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>';
 }
-function updateVideoProgress() {
-  const v = $('detailVideo');
-  if (!v || !$('vpFill')) return;
-  $('vpFill').style.width = (v.duration ? (v.currentTime / v.duration) * 100 : 0) + '%';
-  $('vTime').textContent = fmtTime(v.currentTime) + ' / ' + fmtTime(v.duration || 0);
+function toggleGalleryVideoMute() {
+  const video = getGalleryVideo();
+  if (!video) return;
+  video.muted = !video.muted;
+  updateGalleryVideoMuteButton();
 }
-function seekVideo(e) {
-  const v = $('detailVideo');
-  if (!v || !v.duration) return;
-  const rect = $('vpBar').getBoundingClientRect();
-  v.currentTime = ((e.clientX - rect.left) / rect.width) * v.duration;
+function updateGalleryVideoMuteButton() {
+  const video = getGalleryVideo(), button = $('galleryVideoMute');
+  if (!video || !button) return;
+  button.setAttribute('aria-label', video.muted ? 'Turn sound on' : 'Mute video');
+  button.innerHTML = video.muted
+    ? '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.6 1.2 2.1-2.1 1.4 1.4-2.1 2.1 2.1 2.1-1.4 1.4-2.1-2.1-2.1 2.1-1.4-1.4 2.1-2.1-2.1-2.1 1.4-1.4z"/></svg>'
+    : '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 00-2.5-4.03v8.05A4.5 4.5 0 0016.5 12z"/></svg>';
 }
-function toggleVideoFullscreen() {
-  const wrap = $('videoWrap');
-  if (!wrap) return;
-  if (!document.fullscreenElement) { if (wrap.requestFullscreen) wrap.requestFullscreen(); }
-  else if (document.exitFullscreen) document.exitFullscreen();
+function fmtGalleryTime(seconds) {
+  if (!Number.isFinite(seconds)) return '0:00';
+  const mins = Math.floor(seconds / 60), secs = Math.floor(seconds % 60);
+  return mins + ':' + String(secs).padStart(2,'0');
 }
-function fmtTime(s) {
-  if (isNaN(s)) return '0:00';
-  return Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+function updateGalleryVideoProgress() {
+  const video = getGalleryVideo(), fill = $('galleryVideoFill'), time = $('galleryVideoTime'), seek = $('galleryVideoSeek');
+  if (!video || !fill || !time) return;
+  const pct = video.duration ? (video.currentTime / video.duration) * 100 : 0;
+  fill.style.width = pct + '%';
+  time.textContent = fmtGalleryTime(video.currentTime) + ' / ' + fmtGalleryTime(video.duration || 0);
+  if (seek) seek.setAttribute('aria-valuenow', String(Math.round(pct)));
 }
-
-/* ---------- keyboard ---------- */
-document.addEventListener('keydown', (e) => {
-  if (currentStep !== 'venueDisplay') return;
-  if (e.key === 'ArrowRight' && currentVenueIdx < filteredVenues.length - 1) goToVenueSlide(currentVenueIdx + 1);
-  if (e.key === 'ArrowLeft' && currentVenueIdx > 0) goToVenueSlide(currentVenueIdx - 1);
-  if (e.key === 'Enter') {
-    const v = filteredVenues[currentVenueIdx];
-    if (!v) return;
-    if (isVenueBooked(v.id)) showVenueBookedPopup(currentVenueIdx); else openDetails(currentVenueIdx);
-  }
+function seekGalleryVideo(event) {
+  const video = getGalleryVideo(), bar = $('galleryVideoSeek');
+  if (!video || !video.duration || !bar) return;
+  const rect = bar.getBoundingClientRect();
+  const clientX = event.clientX ?? (event.touches && event.touches[0].clientX);
+  if (clientX == null) return;
+  video.currentTime = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width)) * video.duration;
+}
+function toggleGalleryVideoFullscreen() {
+  const gallery = $('detailGallery'), video = getGalleryVideo();
+  if (!gallery || !video) return;
+  const target = gallery;
+  const enter = target.requestFullscreen ? target.requestFullscreen() : (video.webkitEnterFullscreen ? video.webkitEnterFullscreen() : null);
+  Promise.resolve(enter).then(() => {
+    const landscape = video.videoWidth > video.videoHeight;
+    if (screen.orientation && screen.orientation.lock) {
+      screen.orientation.lock(landscape ? 'landscape' : 'portrait').catch(() => {});
+    }
+  }).catch(() => {});
+}
+document.addEventListener('fullscreenchange', () => {
+  if (!document.fullscreenElement && screen.orientation && screen.orientation.unlock) screen.orientation.unlock();
 });
 
 /* ---------- optional live data ---------- */
