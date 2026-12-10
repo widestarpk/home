@@ -132,10 +132,22 @@ tailwind.config = {
   .gallery:has(.gallery-video) .gallery-nav{z-index:12}
   @media (hover:hover){.gallery .gallery-video-controls{opacity:.0;transition:opacity .2s}.gallery:hover .gallery-video-controls,.gallery:focus-within .gallery-video-controls{opacity:1}}
   @media (hover:none){.gallery .gallery-video-controls{opacity:1}}
-  .gallery:fullscreen{width:100vw;height:100vh;max-height:none;max-width:none;aspect-ratio:auto;background:#000}
-  .gallery:fullscreen .gallery-media-stage video{object-fit:contain}
-  .gallery:fullscreen .gallery-media-stage{display:flex;align-items:center;justify-content:center}
-  .gallery:fullscreen .gallery-media-stage video{width:100%;height:100%}
+  .gallery:fullscreen,.gallery:-webkit-full-screen{width:100vw;height:100vh;max-height:none;max-width:none;aspect-ratio:auto;background:#000}
+  .gallery:fullscreen .gallery-media-stage,.gallery:-webkit-full-screen .gallery-media-stage{display:flex;align-items:center;justify-content:center}
+  .gallery:fullscreen .gallery-media-stage video,.gallery:-webkit-full-screen .gallery-media-stage video{width:100%;height:100%;object-fit:contain}
+  /* Fallback for browsers that cannot lock device orientation: rotate a landscape
+     video into a horizontal fullscreen canvas while the device is held upright. */
+  @media (orientation:portrait){
+    .gallery:fullscreen.is-landscape-video,.gallery:-webkit-full-screen.is-landscape-video{
+      position:fixed;left:50%;top:50%;width:100vh;height:100vw;max-width:none;max-height:none;
+      transform:translate(-50%,-50%) rotate(90deg);transform-origin:center center;
+    }
+  }
+  .gallery-media-stage .gallery-slide-enter{animation:gallerySlideIn .42s cubic-bezier(.22,1,.36,1) both}
+  .gallery-media-stage.slide-from-next .gallery-slide-enter{--gallery-slide-x:22px}
+  .gallery-media-stage.slide-from-prev .gallery-slide-enter{--gallery-slide-x:-22px}
+  @keyframes gallerySlideIn{from{opacity:0;transform:translate3d(var(--gallery-slide-x,0),0,0) scale(.985)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+  @media (prefers-reduced-motion:reduce){.gallery-media-stage .gallery-slide-enter{animation:none}}
   .zoom{position:absolute;inset:0;z-index:95;background:rgba(12,6,4,.95);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
   .zoom.open{opacity:1;pointer-events:auto}
   .zoom img{max-width:94%;max-height:92%;object-fit:contain}
@@ -1266,8 +1278,14 @@ function buildVenueSlides() {
   const wrap = $('venueSlides');
   wrap.innerHTML = filteredVenues.map((v, i) => {
     const booked = isVenueBooked(v.id);
+    // Discovery slides require a still image. Skip any MP4 entries and use
+    // the first image in the original gallery order.
+    const backgroundImage = getVenueBackgroundImage(v);
+    const backgroundMarkup = backgroundImage
+      ? '<img src="' + escapeGalleryAttr(backgroundImage) + '" alt="' + escapeGalleryAttr(v.name || 'Venue') + '" class="absolute inset-0 h-full w-full object-cover">'
+      : '<div class="absolute inset-0 bg-[#140E0A]"></div>';
     return '<div class="venue-slide absolute inset-0 transition-opacity duration-500 ' + (i === 0 ? 'opacity-100' : 'pointer-events-none opacity-0') + '" id="vslide-' + i + '">' +
-      '<img src="' + v.images[0] + '" alt="' + v.name + '" class="absolute inset-0 h-full w-full object-cover">' +
+      backgroundMarkup +
       '<div class="absolute inset-0" style="background:linear-gradient(to top,rgba(12,6,4,.97) 0%,rgba(23,12,6,.62) 42%,rgba(23,12,6,.28) 100%)"></div>' +
       '<div class="venue-content absolute inset-x-0 bottom-0 z-10 px-6 pb-[calc(env(safe-area-inset-bottom)+58px)]">' +
       '<div class="flex items-center gap-2"><span class="rounded-full border border-gold/60 px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.18em] text-gold-soft">' + v.tag + '</span>' +
@@ -1436,7 +1454,24 @@ function closeDetails() {
 
 /* ---------- mixed image / MP4 gallery ---------- */
 function isMp4Url(value) {
-  return typeof value === 'string' && /\\.mp4(?:$|[?#])/i.test(value.trim());
+  return typeof value === 'string' && /\.mp4(?:$|[?#])/i.test(value.trim());
+}
+// Return the first usable still image for the venue discovery background.
+// Video slides remain in the gallery but are never used as CSS/image backgrounds.
+function getVenueBackgroundImage(venue) {
+  if (!venue) return '';
+  const candidates = Array.isArray(venue.images) ? venue.images : [];
+  for (const item of candidates) {
+    const url = typeof item === 'string' ? item.trim() :
+      (item && typeof item === 'object'
+        ? String(item.url || item.src || item.imageUrl || item.fileUrl || '').trim()
+        : '');
+    if (url && !isMp4Url(url)) return url;
+  }
+  const fallback = venue.coverImage || venue.image || venue.imageUrl || '';
+  return typeof fallback === 'string' && fallback.trim() && !isMp4Url(fallback)
+    ? fallback.trim()
+    : '';
 }
 function getVenueGalleryItems(venue) {
   const items = [];
@@ -1474,7 +1509,7 @@ function stopGalleryVideo() {
   const video = $('galleryVideo');
   if (video) { video.pause(); video.removeAttribute('src'); video.load(); }
 }
-function renderGalleryItem(idx) {
+function renderGalleryItem(idx, direction) {
   if (!currentDetailVenue) return;
   const items = getVenueGalleryItems(currentDetailVenue);
   if (!items.length) return;
@@ -1482,9 +1517,14 @@ function renderGalleryItem(idx) {
   stopGalleryVideo();
   const item = items[detailGalleryIdx];
   const stage = $('galleryMediaStage');
+  const gallery = $('detailGallery');
   if (!stage) return;
+  stage.classList.remove('slide-from-next', 'slide-from-prev');
+  if (direction === 'next') stage.classList.add('slide-from-next');
+  else if (direction === 'prev') stage.classList.add('slide-from-prev');
+  if (gallery) gallery.classList.remove('is-landscape-video', 'is-portrait-video');
   if (item.type === 'video') {
-    stage.innerHTML = '<video id="galleryVideo" class="gallery-video" src="' + escapeGalleryAttr(item.url) + '" autoplay muted loop playsinline webkit-playsinline preload="metadata" aria-label="Venue video"></video>' +
+    stage.innerHTML = '<video id="galleryVideo" class="gallery-video gallery-slide-enter" src="' + escapeGalleryAttr(item.url) + '" autoplay muted loop playsinline webkit-playsinline preload="metadata" aria-label="Venue video"></video>' +
       '<div class="gallery-video-controls">' +
       '<div class="gallery-video-seek" id="galleryVideoSeek" role="slider" tabindex="0" aria-label="Video progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" onclick="seekGalleryVideo(event)"><div class="gallery-video-seek-fill" id="galleryVideoFill"></div></div>' +
       '<div class="flex items-center gap-2 pt-1"><button type="button" onclick="toggleGalleryVideoPlay()" id="galleryVideoPlay" aria-label="Pause video" title="Pause / play"><svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button>' +
@@ -1493,14 +1533,21 @@ function renderGalleryItem(idx) {
       '<button type="button" class="ml-auto" onclick="toggleGalleryVideoFullscreen()" aria-label="Fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg></button></div></div>';
     const video = $('galleryVideo');
     video.addEventListener('timeupdate', updateGalleryVideoProgress);
-    video.addEventListener('loadedmetadata', updateGalleryVideoProgress);
+    video.addEventListener('loadedmetadata', () => {
+      updateGalleryVideoProgress();
+      if (gallery) {
+        const landscape = video.videoWidth > video.videoHeight;
+        gallery.classList.toggle('is-landscape-video', landscape);
+        gallery.classList.toggle('is-portrait-video', !landscape);
+      }
+    });
     video.addEventListener('play', updateGalleryVideoPlayButton);
     video.addEventListener('pause', updateGalleryVideoPlayButton);
     video.addEventListener('volumechange', updateGalleryVideoMuteButton);
     const playAttempt = video.play();
     if (playAttempt && playAttempt.catch) playAttempt.catch(() => updateGalleryVideoPlayButton());
   } else {
-    stage.innerHTML = '<img src="' + escapeGalleryAttr(item.url) + '" alt="' + escapeGalleryAttr(currentDetailVenue.name || 'Venue') + '" onclick="zoomImage(this.src)">';
+    stage.innerHTML = '<img class="gallery-slide-enter" src="' + escapeGalleryAttr(item.url) + '" alt="' + escapeGalleryAttr(currentDetailVenue.name || 'Venue') + '" onclick="zoomImage(this.src)">';
   }
   document.querySelectorAll('#galleryDots button').forEach((dot, i) => {
     dot.className = 'h-1.5 rounded-full transition-all ' + (i === detailGalleryIdx ? 'w-5 bg-gold' : 'w-1.5 bg-white/50');
@@ -1509,7 +1556,16 @@ function renderGalleryItem(idx) {
 function escapeGalleryAttr(value) {
   return String(value || '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 }
-function galleryGo(idx) { renderGalleryItem(idx); }
+function galleryGo(idx) {
+  const items = getVenueGalleryItems(currentDetailVenue);
+  if (!items.length) return;
+  const nextIdx = (idx + items.length) % items.length;
+  const direction = nextIdx === detailGalleryIdx ? null :
+    (nextIdx === (detailGalleryIdx + 1) % items.length ? 'next' :
+    (nextIdx === (detailGalleryIdx - 1 + items.length) % items.length ? 'prev' :
+    (nextIdx > detailGalleryIdx ? 'next' : 'prev')));
+  renderGalleryItem(nextIdx, direction);
+}
 function galleryNext() { const items = getVenueGalleryItems(currentDetailVenue); if (items.length > 1) galleryGo((detailGalleryIdx + 1) % items.length); }
 function galleryPrev() { const items = getVenueGalleryItems(currentDetailVenue); if (items.length > 1) galleryGo((detailGalleryIdx - 1 + items.length) % items.length); }
 function zoomImage(src) { $('zoomImg').src = src; $('zoomOverlay').classList.add('open'); }
@@ -2078,21 +2134,75 @@ function seekGalleryVideo(event) {
   if (clientX == null) return;
   video.currentTime = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width)) * video.duration;
 }
-function toggleGalleryVideoFullscreen() {
+function syncGalleryFullscreenButton() {
+  const button = $('detailGallery')?.querySelector('.gallery-video-controls button[aria-label*="full"]');
+  if (!button) return;
+  const active = document.fullscreenElement === $('detailGallery') ||
+    document.webkitFullscreenElement === $('detailGallery');
+  button.setAttribute('aria-label', active ? 'Exit fullscreen' : 'Enter fullscreen');
+  button.title = active ? 'Exit fullscreen' : 'Fullscreen';
+}
+async function toggleGalleryVideoFullscreen() {
   const gallery = $('detailGallery'), video = getGalleryVideo();
   if (!gallery || !video) return;
-  const target = gallery;
-  const enter = target.requestFullscreen ? target.requestFullscreen() : (video.webkitEnterFullscreen ? video.webkitEnterFullscreen() : null);
-  Promise.resolve(enter).then(() => {
-    const landscape = video.videoWidth > video.videoHeight;
-    if (screen.orientation && screen.orientation.lock) {
-      screen.orientation.lock(landscape ? 'landscape' : 'portrait').catch(() => {});
+
+  const isFullscreen = document.fullscreenElement === gallery ||
+    document.webkitFullscreenElement === gallery ||
+    gallery.classList.contains('is-video-fullscreen');
+
+  // Explicitly exit when already fullscreen. Previously this handler always
+  // called requestFullscreen(), so the same button could not toggle back out.
+  if (isFullscreen) {
+    try {
+      if (document.exitFullscreen) await document.exitFullscreen();
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    } catch (e) {}
+    gallery.classList.remove('is-video-fullscreen');
+    if (screen.orientation && screen.orientation.unlock) {
+      try { screen.orientation.unlock(); } catch (e) {}
     }
-  }).catch(() => {});
+    syncGalleryFullscreenButton();
+    return;
+  }
+
+  const landscape = video.videoWidth > video.videoHeight;
+  gallery.classList.toggle('is-landscape-video', landscape);
+  gallery.classList.toggle('is-portrait-video', !landscape);
+  try {
+    if (gallery.requestFullscreen) {
+      await gallery.requestFullscreen();
+    } else if (gallery.webkitRequestFullscreen) {
+      gallery.webkitRequestFullscreen();
+    } else if (video.webkitEnterFullscreen) {
+      // Legacy iOS fallback uses the native video fullscreen player.
+      video.webkitEnterFullscreen();
+      return;
+    } else {
+      return;
+    }
+    gallery.classList.add('is-video-fullscreen');
+    if (screen.orientation && screen.orientation.lock) {
+      try { await screen.orientation.lock(landscape ? 'landscape' : 'portrait'); } catch (e) {
+        // CSS rotation/containment remains as a fallback where orientation lock is denied.
+      }
+    }
+  } catch (e) {
+    gallery.classList.remove('is-video-fullscreen');
+  }
+  syncGalleryFullscreenButton();
 }
-document.addEventListener('fullscreenchange', () => {
-  if (!document.fullscreenElement && screen.orientation && screen.orientation.unlock) screen.orientation.unlock();
-});
+function handleGalleryFullscreenChange() {
+  const gallery = $('detailGallery');
+  const active = !!gallery && (document.fullscreenElement === gallery ||
+    document.webkitFullscreenElement === gallery);
+  if (gallery) gallery.classList.toggle('is-video-fullscreen', active);
+  if (!active && screen.orientation && screen.orientation.unlock) {
+    try { screen.orientation.unlock(); } catch (e) {}
+  }
+  syncGalleryFullscreenButton();
+}
+document.addEventListener('fullscreenchange', handleGalleryFullscreenChange);
+document.addEventListener('webkitfullscreenchange', handleGalleryFullscreenChange);
 
 /* ---------- optional live data ---------- */
 async function fetchFromSheets() {
