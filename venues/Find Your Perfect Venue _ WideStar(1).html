@@ -1,0 +1,2996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Find Your Perfect Venue | WideStar</title>
+<meta name="description" content="Book premium Pakistani wedding venues — Shaadi, birthday and corporate events. Free venue concierge.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#C85A22">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mehfil">
+<meta property="og:title" content="Find Your Perfect Venue | WideStar">
+<meta property="og:description" content="Enter your preferences and let our smart system curate the perfect venue for your event.">
+<meta property="og:image" content="https://raw.githubusercontent.com/widestarpk/home/refs/heads/main/venues/OG.webp">
+<meta property="og:locale" content="en_PK">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Find Your Perfect Venue | WideStar">
+<meta name="twitter:description" content="Enter your preferences and let our smart system curate the perfect venue for your event.">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/widestarpk/home/refs/heads/main/venues/OG.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23171412'/%3E%3Cpath d='M16 6l2.9 7.1L26 16l-7.1 2.9L16 26l-2.9-7.1L6 16l7.1-2.9z' fill='%23F1824A'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Mehfil",
+  "description": "Free venue concierge for shaadi, birthday and corporate events across Islamabad and Rawalpindi.",
+  "telephone": "+92-334-5833757",
+  "priceRange": "PKR 1,500+ per head",
+  "currenciesAccepted": "PKR",
+  "areaServed": [
+    { "@type": "City", "name": "Islamabad" },
+    { "@type": "City", "name": "Rawalpindi" }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        ink: '#171412',
+        maroon: { DEFAULT: '#C85A22', deep: '#A8491A', light: '#F1824A' },
+        gold: { DEFAULT: '#F1824A', soft: '#F9A06C', deep: '#B4522A' },
+        ivory: '#FFFFFF',
+        blush: '#F6F2EE',
+        emerald: '#0E9F6E'
+      },
+      fontFamily: {
+        display: ['"Playfair Display"', 'Georgia', 'serif'],
+        body: ['Inter', 'system-ui', 'sans-serif']
+      }
+    }
+  }
+}
+</script>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  :root{--ink:#171412;--maroon:#C85A22;--maroon-deep:#A8491A;--gold:#F1824A;--gold-soft:#F9A06C;--gold-deep:#B4522A;--ivory:#FFFFFF;--blush:#F6F2EE}
+  html,body{height:100%}
+  body{margin:0;background:#F1ECE7;color:var(--ink);overflow:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+  ::selection{background:rgba(241,130,74,.28)}
+  .pattern-jali{background-image:radial-gradient(circle at 50% 0,rgba(241,130,74,.20) 0 1px,transparent 1.6px),radial-gradient(circle at 0 50%,rgba(241,130,74,.12) 0 1px,transparent 1.2px);background-size:26px 26px,26px 26px;background-position:0 0,13px 13px}
+  #shell{position:relative;height:100vh;height:100dvh;overflow:hidden;isolation:isolate}
+  .screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;opacity:0;pointer-events:none;z-index:-1;-webkit-overflow-scrolling:touch}
+  .screen.active{opacity:1;pointer-events:auto;z-index:20}
+  .screen::-webkit-scrollbar{width:0}
+  .pad-top{padding-top:calc(env(safe-area-inset-top) + 78px)}
+  .pad-bottom{padding-bottom:calc(env(safe-area-inset-bottom) + 28px)}
+  .hairline{background:linear-gradient(90deg,transparent,rgba(241,130,74,.7),transparent)}
+  .panels{display:flex;flex-direction:column;height:100%;width:100%}
+  .panel{position:relative;flex:1;min-height:96px;overflow:hidden;cursor:pointer;transition:flex .55s cubic-bezier(.22,1,.36,1)}
+  .panel-bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .9s cubic-bezier(.22,1,.36,1)}
+  .panel:hover .panel-bg{transform:scale(1.07)}
+  .panel-veil{position:absolute;inset:0;background:linear-gradient(to top,rgba(23,12,6,.94) 0%,rgba(23,12,6,.5) 55%,rgba(23,12,6,.22) 100%);transition:background .45s ease}
+  .panel:hover .panel-veil{background:linear-gradient(to top,rgba(40,18,6,.95),rgba(23,12,6,.45))}
+  .panel-chosen{position:absolute;inset:0;box-shadow:inset 0 0 0 2px rgba(249,160,108,.9);opacity:0;transition:opacity .35s}
+  .panel:hover .panel-chosen{opacity:1}
+  @media(min-width:768px){.panels{flex-direction:row}.panel{min-height:0;min-width:84px}.panel:hover{flex:2.2}}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+  .cal-dow{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-deep);padding:8px 0;text-align:center;font-weight:500}
+  .cal-day{height:40px;display:flex;align-items:center;justify-content:center;border-radius:999px;font-size:14px;cursor:pointer;position:relative;transition:background .25s,color .25s}
+  .cal-day:hover:not(.past):not(.blocked){background:var(--blush);color:var(--maroon)}
+  .cal-day.past{color:#C9C1B9;cursor:default}
+  .cal-day.blocked{color:#DC2626;text-decoration:line-through;background:rgba(220,38,38,.07)}
+  .cal-day.blocked::after{content:"";position:absolute;bottom:5px;width:3px;height:3px;border-radius:999px;background:#DC2626}
+  .cal-day.today{box-shadow:inset 0 0 0 1px var(--gold)}
+  .cal-day.selected{background:var(--maroon);color:#fff;box-shadow:0 10px 20px -10px rgba(200,90,34,.6)}
+  input[type=range].luxe{-webkit-appearance:none;appearance:none;width:100%;height:34px;background:transparent;cursor:pointer}
+  input[type=range].luxe::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:linear-gradient(90deg,#F1824A 0%,#C85A22 var(--pct,40%),#E7DFD7 var(--pct,40%),#E7DFD7 100%)}
+  input[type=range].luxe::-webkit-slider-thumb{-webkit-appearance:none;height:26px;width:26px;margin-top:-10px;border-radius:999px;background:#fff;border:2px solid var(--gold);box-shadow:0 8px 18px -8px rgba(200,90,34,.5);transition:transform .15s}
+  input[type=range].luxe:active::-webkit-slider-thumb{transform:scale(1.1)}
+  input[type=range].luxe::-moz-range-track{height:6px;border-radius:999px;background:#E7DFD7}
+  input[type=range].luxe::-moz-range-progress{height:6px;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--maroon))}
+  input[type=range].luxe::-moz-range-thumb{height:24px;width:24px;border-radius:999px;background:#fff;border:2px solid var(--gold)}
+  .sheet-screen{position:absolute;inset:0;z-index:60;background:var(--ivory);overflow:hidden;transform:translateY(100%);opacity:0;pointer-events:none;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .4s}
+  .sheet-screen.open{transform:translateY(0);opacity:1;pointer-events:auto}
+  .sheet-scroll{height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+  .sheet-scroll::-webkit-scrollbar{width:0}
+  .overlay{position:absolute;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(23,12,6,.55);backdrop-filter:blur(7px);opacity:0;pointer-events:none;transition:opacity .3s}
+  .overlay.open{opacity:1;pointer-events:auto}
+  .sheet-card{position:relative;width:100%;max-width:410px;max-height:84%;overflow-y:auto;background:var(--ivory);border-radius:26px;padding:26px;box-shadow:0 40px 90px -34px rgba(60,32,12,.55);transform:scale(.94) translateY(14px);transition:transform .4s cubic-bezier(.22,1,.36,1)}
+  .overlay.open .sheet-card{transform:none}
+  .sheet-card::-webkit-scrollbar{width:0}
+  .gallery{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;background:#EFE9E2}
+  .gallery img{width:100%;height:100%;object-fit:cover;display:block}
+  .zoom{position:absolute;inset:0;z-index:95;background:rgba(12,6,4,.95);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
+  .zoom.open{opacity:1;pointer-events:auto}
+  .zoom img{max-width:94%;max-height:92%;object-fit:contain}
+  .spin{animation:spin 1.1s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .kenburns{animation:kenburns 26s ease-in-out infinite alternate}
+  @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.12)}}
+  .float{animation:float 5s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .video-wrap video{width:100%;display:block}
+  .v-ctrl{position:absolute;left:0;right:0;bottom:0;padding:8px 12px;background:linear-gradient(to top,rgba(0,0,0,.85),transparent);opacity:0;transition:opacity .3s;z-index:5}
+  .video-wrap:hover .v-ctrl,.video-wrap:focus-within .v-ctrl{opacity:1}
+  .v-bar{width:100%;height:4px;border-radius:2px;background:rgba(255,255,255,.25);cursor:pointer;position:relative}
+  .v-fill{height:100%;border-radius:2px;background:var(--gold);pointer-events:none}
+  .v-ctrl button{background:none;border:0;color:#fff;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:color .2s,transform .15s}
+  .v-ctrl button:hover{color:var(--gold);transform:scale(1.12)}
+  .v-ctrl svg{width:19px;height:19px;fill:currentColor}
+  .summary-row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid rgba(23,20,18,.07);font-size:13.5px}
+  .summary-row:last-of-type{border-bottom:0}
+  .custom-item{font-size:12.5px;line-height:1.35;padding:9px 11px;border-radius:12px;border:1px solid rgba(23,20,18,.12);background:#fff;color:#4A423C;text-align:left;transition:all .2s}
+  .custom-item.picked{border-color:var(--gold);background:rgba(241,130,74,.12);color:var(--maroon-deep);font-weight:500}
+  .custom-item.locked{opacity:.4;cursor:not-allowed}
+  .no-scrollbar::-webkit-scrollbar{display:none}
+  .no-scrollbar{scrollbar-width:none}
+  a{color:inherit}
+
+  /* Responsive layout, step transitions, media and custom entry animation */
+  body{min-height:100vh;min-height:100dvh}
+  #shell{width:100%;max-width:1920px;min-height:100vh;min-height:100dvh;margin-inline:auto}
+  .screen{height:100%;min-height:100%;transform:scale(1.025);filter:blur(7px);transition:opacity .48s ease,transform .62s cubic-bezier(.22,1,.36,1),filter .52s ease}
+  .screen.active{transform:scale(1);filter:blur(0)}
+  .screen.is-exiting{z-index:19;opacity:0;transform:scale(.972);filter:blur(8px);pointer-events:none}
+  #screen-venueDisplay{inset:0;height:100%;min-height:100%;overflow:hidden;overscroll-behavior:none;background:#140E0A}
+  #screen-venueDisplay #venueSlides{height:100%;min-height:100%;overflow:hidden}
+  #screen-welcome>div{min-height:100%;min-height:100dvh}
+  .font-venue{font-family:'Great Vibes',cursive;font-weight:400;letter-spacing:.01em}
+  .welcome-video{z-index:0;object-fit:cover}
+  .welcome-video.is-playing{opacity:1}
+  .welcome-poster.is-hidden{opacity:0}
+  .modal-close-btn{position:absolute;right:14px;top:14px;z-index:20;display:flex;width:36px;height:36px;align-items:center;justify-content:center;border:1px solid rgba(23,20,18,.09);border-radius:999px;background:rgba(255,255,255,.92);color:rgba(23,20,18,.55);backdrop-filter:blur(8px);transition:background .2s,color .2s,transform .2s}
+  .modal-close-btn:hover{background:var(--maroon);color:#fff;transform:rotate(90deg)}
+  .overlay .sheet-card{padding-top:30px}
+  #screen-welcomeClient .sheet-card{padding-top:26px}
+  #screen-venueDetails>.modal-close-btn{position:fixed;right:18px;left:auto;top:max(14px,env(safe-area-inset-top));background:rgba(23,20,18,.72);border-color:rgba(255,255,255,.3);color:#fff}
+  .gallery{aspect-ratio:4/3;max-height:min(68vh,760px);touch-action:pan-y}
+  #detailMediaStage,#detailMediaStage>img,#detailMediaStage>.gallery-video-wrap{position:absolute;inset:0;width:100%;height:100%}
+  #detailMediaStage>img{object-fit:cover;user-select:none;-webkit-user-drag:none}
+  .gallery-video-wrap{position:relative;overflow:hidden;background:#080605}
+  .gallery-video-wrap video{width:100%;height:100%;display:block;object-fit:contain;background:#080605}
+  .gallery-video-wrap.portrait video{object-fit:contain}
+  .gallery-video-wrap.landscape video{object-fit:cover}
+  .v-ctrl{opacity:1}
+  .v-ctrl button{touch-action:manipulation}
+  .venue-bg-frame{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.15s ease;animation:venueSlowZoom 15s ease-in-out infinite alternate;will-change:opacity,transform}
+  .venue-bg-frame.visible{opacity:1}
+  .venue-bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  @keyframes venueSlowZoom{from{transform:scale(1)}to{transform:scale(1.13)}}
+  .preloader{position:absolute;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#392116 0%,#21130f 38%,#100b09 100%);color:#fff;opacity:1;visibility:visible;transition:opacity .9s cubic-bezier(.22,1,.36,1),visibility .9s}
+  .preloader.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+  .loader-grain{position:absolute;inset:0;opacity:.12;background-image:radial-gradient(rgba(255,255,255,.4) .55px,transparent .7px);background-size:5px 5px;mask-image:radial-gradient(ellipse at center,#000 0%,transparent 78%)}
+  .loader-stage{position:relative;display:flex;flex-direction:column;align-items:center;width:min(88vw,480px);text-align:center}
+  .loader-emblem{position:relative;display:grid;width:146px;height:146px;place-items:center;margin-bottom:31px}
+  .loader-ring{position:absolute;inset:0;border:1px solid rgba(241,130,74,.32);border-radius:50%;animation:loaderOrbit 8s linear infinite}
+  .loader-ring:before,.loader-ring:after{content:"";position:absolute;left:50%;top:-4px;width:8px;height:8px;border-radius:50%;background:#F9A06C;box-shadow:0 0 18px rgba(241,130,74,.95);transform:translateX(-50%)}
+  .loader-ring:after{top:auto;bottom:-3px;width:5px;height:5px;background:#fff;opacity:.75}
+  .loader-ring.inner{inset:13px;border-style:dashed;border-color:rgba(249,160,108,.36);animation-direction:reverse;animation-duration:13s}
+  .loader-ornament{position:absolute;inset:25px;border:1px solid rgba(249,160,108,.25);transform:rotate(45deg);animation:loaderBreath 3s ease-in-out infinite}
+  .loader-ornament:before,.loader-ornament:after{content:"";position:absolute;inset:12px;border:1px solid rgba(249,160,108,.35);border-radius:50% 0 50% 0}
+  .loader-ornament:after{transform:rotate(90deg)}
+  .loader-star{position:relative;color:#F9A06C;font-family:Georgia,serif;font-size:51px;line-height:1;text-shadow:0 0 30px rgba(241,130,74,.4);animation:loaderBreath 2.5s ease-in-out infinite}
+  .loader-kicker{font-size:9px;letter-spacing:.38em;text-transform:uppercase;color:rgba(249,160,108,.72)}
+  .loader-title{margin-top:12px;font-family:'Great Vibes',cursive;font-size:clamp(48px,10vw,66px);line-height:.95;font-weight:400;color:#fff}
+  .loader-subtitle{margin-top:13px;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.43)}
+  .loader-progress{width:min(220px,64vw);height:1px;margin-top:34px;overflow:hidden;background:rgba(255,255,255,.16)}
+  .loader-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#A8491A,#F9A06C,#fff);box-shadow:0 0 12px rgba(241,130,74,.8);animation:loaderProgress 5s linear forwards}
+  .loader-foot{margin-top:13px;font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.28)}
+  @keyframes loaderOrbit{to{transform:rotate(360deg)}}
+  @keyframes loaderBreath{0%,100%{opacity:.72;transform:scale(.96) rotate(0)}50%{opacity:1;transform:scale(1.04) rotate(8deg)}}
+  @keyframes loaderProgress{to{width:100%}}
+  #screen-myBookings>.pad-top{width:100%;max-width:1120px;margin-inline:auto;padding-left:clamp(22px,5vw,64px);padding-right:clamp(22px,5vw,64px)}
+  #screen-myBookings .dashboard-stat{min-width:0;border:1px solid rgba(23,20,18,.08);border-radius:20px;background:linear-gradient(145deg,#fff,#fbf7f3);padding:15px 16px;box-shadow:0 14px 36px -30px rgba(65,39,20,.28)}
+  #screen-myBookings .booking-card{border:1px solid rgba(23,20,18,.09);border-radius:22px;background:#fff;padding:18px;box-shadow:0 18px 42px -34px rgba(65,39,20,.25);transition:border-color .22s,transform .22s,box-shadow .22s}
+  #screen-myBookings .booking-card:hover{border-color:rgba(241,130,74,.55);transform:translateY(-2px);box-shadow:0 20px 42px -30px rgba(65,39,20,.35)}
+  #screen-myBookings .booking-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}
+  #screen-myBookings .booking-detail-cell{min-width:0;border-radius:13px;background:#F8F4F0;padding:10px 12px}
+  #screen-myBookings .booking-detail-cell small{display:block;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:rgba(23,20,18,.4)}
+  #screen-myBookings .booking-detail-cell strong{display:block;margin-top:4px;overflow-wrap:anywhere;font-size:12px;font-weight:500;color:#4A3327}
+  #screen-myBookings .booking-proposal-note{margin-top:12px;border-left:2px solid var(--gold);border-radius:0 12px 12px 0;background:#FBF6F2;padding:10px 12px;font-size:11.5px;line-height:1.55;color:#775D4E}
+  .no-download{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+  #screen-verification button[disabled]{opacity:.65;cursor:wait}
+  #screen-welcome .relative.z-10{width:100%;max-width:720px;margin-inline:auto}
+  #screen-venueDisplay .venue-bg-video,#screen-venueDisplay .venue-bg-frame{pointer-events:none}
+
+  @media(min-width:640px){
+    #screen-myBookings .booking-detail-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .sheet-card{max-width:560px}
+  }
+  @media(min-width:768px){
+    body{overflow:hidden}
+    #shell{box-shadow:0 0 100px rgba(80,45,20,.14)}
+    .panels{flex-direction:row}
+    .panel{min-height:0;min-width:80px}
+    .panel:hover{flex:2.2}
+    #screen-eventDate>.pad-top,#screen-guests>.pad-top,#screen-location>.pad-top,#screen-distance>.pad-top,#screen-confirmation>.pad-top{max-width:820px;margin-inline:auto;padding-left:48px;padding-right:48px}
+    #screen-venueDetails .sheet-scroll{max-width:1240px;margin-inline:auto}
+    #screen-venueDetails #detailsContent{padding-bottom:140px}
+    #screen-venueDetails .gallery{aspect-ratio:21/9;max-height:64vh}
+    #screen-venueDetails #bookBar>div{max-width:1160px;margin-inline:auto}
+    #screen-venueDisplay .venue-copy{max-width:980px;margin-inline:auto;padding-left:clamp(48px,8vw,130px);padding-right:clamp(48px,8vw,130px)}
+    #screen-venueDisplay #venuePrevBtn{left:28px}
+    #screen-venueDisplay #venueNextBtn{right:28px}
+  }
+  @media(min-width:1200px){
+    #screen-myBookings .booking-detail-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+    #screen-venueDisplay .venue-copy{padding-bottom:calc(env(safe-area-inset-bottom) + 70px)}
+  }
+  @media(max-width:767px){
+    #shell{max-width:none}
+    #screen-venueDisplay .venue-copy{padding-left:24px;padding-right:24px}
+  }
+  @media(hover:none){.v-ctrl{opacity:1}}
+  @media(prefers-reduced-motion:reduce){.screen,.screen.active,.screen.is-exiting,.preloader{transition-duration:.01ms}.loader-ring,.loader-ornament,.loader-star,.loader-progress span{animation-duration:5s}}
+</style>
+<script>if (window.self !== window.top) window.parent.postMessage({ type: 'SANDBOX_DOCUMENT_START' }, '*');</script><script>
+        (function() {
+            if (window.self === window.top) return;
+            var original = console.error;
+            console.error = function(format, error, where) {
+                if (error && typeof where === 'string' && where.indexOf('The above error occurred in') === 0) {
+                    window.parent.postMessage({ type: 'app_caught_error', error: { title: String(error), stack: error.stack || null } }, '*');
+                }
+                return original.apply(this, arguments);
+            };
+        })();
+        </script><script>
+    (function() {
+        var buffer = window.__base44_preview_native_failures;
+        if (!buffer || buffer.version !== 1 || !Array.isArray(buffer.entries)) {
+            buffer = { version: 1, entries: [], listenersInstalled: false };
+            window.__base44_preview_native_failures = buffer;
+        }
+        if (buffer.listenersInstalled) return;
+        function value(object, key) {
+            return object && typeof object[key] === 'string' ? object[key] : '';
+        }
+        function append(message) {
+            if (!message) return;
+            var normalizedMessage = String(message).slice(0, 5000);
+            for (var index = buffer.entries.length - 1; index >= 0; index--) {
+                var existing = buffer.entries[index];
+                if (existing && existing.level === 'error' && existing.message === normalizedMessage) {
+                    buffer.entries.splice(index, 1);
+                }
+            }
+            buffer.entries.push({
+                level: 'error',
+                message: normalizedMessage,
+                timestamp: Date.now()
+            });
+            if (buffer.entries.length > 100) {
+                buffer.entries.splice(0, buffer.entries.length - 100);
+            }
+        }
+        buffer.append = append;
+        function handleError(event) {
+            var target = event && event.target;
+            var tagName = value(target, 'tagName').toLowerCase() || 'window';
+            var isModule = tagName === 'script' && value(target, 'type').toLowerCase() === 'module';
+            var resourceType = isModule ? 'module' : tagName;
+            var url = value(target, 'src') || value(target, 'href') || value(event, 'filename');
+            var detail = value(event, 'message') || value(event && event.error, 'message');
+            var prefix = tagName === 'window' ? 'Native browser error' : 'Failed to load ' + resourceType;
+            append(prefix + (url ? ' ' + url : '') + (detail ? ': ' + detail : ''));
+        }
+        function rejectionReason(reason) {
+            if (typeof reason === 'string') return reason;
+            var message = value(reason, 'message');
+            if (message) return message;
+            try { return JSON.stringify(reason) || String(reason); }
+            catch (e) { return String(reason); }
+        }
+        function handleRejection(event) {
+            append('Unhandled promise rejection: ' + rejectionReason(event && event.reason));
+        }
+        function handleCspViolation(event) {
+            var blockedUri = value(event, 'blockedURI') || 'resource';
+            var directive = value(event, 'violatedDirective');
+            append('Content Security Policy blocked ' + blockedUri + (directive ? ' (' + directive + ')' : ''));
+        }
+        function overlayText(root, selector) {
+            var element = root && root.querySelector(selector);
+            return value(element, 'textContent').trim();
+        }
+        function captureViteOverlay(overlay) {
+            var root = overlay && overlay.shadowRoot;
+            var message = overlayText(root, '.message-body');
+            if (!message) return;
+            var plugin = overlayText(root, '.plugin');
+            var details = ['Vite build error: ' + (plugin ? plugin + ' ' : '') + message];
+            var file = overlayText(root, '.file');
+            var frame = overlayText(root, '.frame');
+            var stack = overlayText(root, '.stack');
+            if (file) details.push('File: ' + file);
+            if (frame) details.push(frame);
+            if (stack) details.push(stack);
+            append(details.join(String.fromCharCode(10)));
+        }
+        function captureViteOverlays(node) {
+            if (!node || node.nodeType !== 1) return;
+            if (node.matches && node.matches('vite-error-overlay')) captureViteOverlay(node);
+            if (!node.querySelectorAll) return;
+            var overlays = node.querySelectorAll('vite-error-overlay');
+            for (var index = 0; index < overlays.length; index++) captureViteOverlay(overlays[index]);
+        }
+        window.addEventListener('error', handleError, true);
+        window.addEventListener('unhandledrejection', handleRejection);
+        window.addEventListener('securitypolicyviolation', handleCspViolation);
+        if (typeof MutationObserver !== 'undefined' && document.documentElement) {
+            captureViteOverlays(document.documentElement);
+            new MutationObserver(function(records) {
+                for (var recordIndex = 0; recordIndex < records.length; recordIndex++) {
+                    var nodes = records[recordIndex].addedNodes;
+                    for (var nodeIndex = 0; nodeIndex < nodes.length; nodeIndex++) {
+                        captureViteOverlays(nodes[nodeIndex]);
+                    }
+                }
+            }).observe(document.documentElement, { childList: true, subtree: true });
+        }
+        buffer.listenersInstalled = true;
+    })();
+    </script><script data-preview-data-env-pin="true">
+    (function() {
+        var KEY = 'base44_data_env';
+        var APP_API_PATH = "/api/apps/6b19cc2f26b98efc0f344674/";
+        var STORAGE_KEY = KEY + ':' + APP_API_PATH;
+        var API_ORIGINS = ["https://app.base44.com", "https://base44.app"].map(function(u) { return new URL(u).origin; });
+        var REQUEST_INIT_KEYS = [
+            'method', 'headers', 'credentials', 'mode', 'cache', 'redirect',
+            'referrer', 'referrerPolicy', 'integrity', 'keepalive', 'signal', 'priority',
+        ];
+        var env = new URLSearchParams(window.location.search).get(KEY);
+        try {
+            if (env === 'dev' || env === 'prod') sessionStorage.setItem(STORAGE_KEY, env);
+            else env = sessionStorage.getItem(STORAGE_KEY);
+        } catch (e) {}
+        if (env !== 'dev' && env !== 'prod') return;
+        function pin(url) {
+            try {
+                var u = new URL(url, window.location.href);
+                var sameOrigin = u.origin === window.location.origin;
+                if (!sameOrigin && API_ORIGINS.indexOf(u.origin) === -1) return url;
+                // The app's own server routes and TanStack server functions build
+                // their SDK client from this request, so they need the selection too.
+                var appServerPath = sameOrigin && (
+                    u.pathname.startsWith('/api/') || u.pathname.startsWith('/_serverFn/')
+                );
+                if (!appServerPath && !u.pathname.startsWith(APP_API_PATH)) return url;
+                // Privileged function/agent routes trust this app's Preview host,
+                // not a dev parameter sent to the generic SDK API origin.
+                if (u.origin !== window.location.origin && (
+                    u.pathname.startsWith(APP_API_PATH + 'functions/') ||
+                    u.pathname.startsWith(APP_API_PATH + 'agents/')
+                )) {
+                    u = new URL(u.pathname + u.search + u.hash, window.location.origin);
+                }
+                u.searchParams.set(KEY, env);
+                return u.toString();
+            } catch (e) { return url; }
+        }
+        var origFetch = window.fetch;
+        window.fetch = function(input, init) {
+            if (typeof input === 'string' || input instanceof URL) {
+                return origFetch.call(this, pin(String(input)), init);
+            }
+            if (!input || !input.url) return origFetch.call(this, input, init);
+            var pinned = pin(input.url);
+            if (pinned === input.url) return origFetch.call(this, input, init);
+            try {
+                input = new Request(input, init);
+                if (!input.keepalive || !input.body) {
+                    return origFetch.call(this, new Request(pinned, input));
+                }
+                // RequestInit exposes an existing body as a stream, which Fetch
+                // forbids with keepalive. Buffer only that case, after init overrides.
+                var self = this;
+                return input.blob().then(function(body) {
+                    var rebuilt = { body: body };
+                    REQUEST_INIT_KEYS.forEach(function(key) {
+                        if (input[key] !== undefined) rebuilt[key] = input[key];
+                    });
+                    return origFetch.call(self, new Request(pinned, rebuilt));
+                });
+            } catch (error) { return Promise.reject(error); }
+        };
+        var origOpen = XMLHttpRequest.prototype.open;
+        XMLHttpRequest.prototype.open = function(method, url) {
+            arguments[1] = pin(String(url));
+            return origOpen.apply(this, arguments);
+        };
+    })();
+    </script><script defer data-preview-inject="true" data-parent-origins="https://app.base44.com https://superagent.base44.com" data-app-id="6b19cc2f26b98efc0f344674" data-preview-type="sandbox" data-rum-app-id="db50c921-10c3-4f12-bccb-950fa174b708" data-rum-client-token="pubfe8a4f2972b412b4556fd67e77f82cb4" data-dd-site="datadoghq.com" src="https://app.base44.com/builder-bridge.js?t=1796853595"></script><script>
+    (function() {
+        var IGNORE = { SCRIPT: 1, STYLE: 1, LINK: 1, META: 1, NOSCRIPT: 1, TEMPLATE: 1 };
+        const fire = () => window.parent.postMessage({ type: 'IFRAME_CONTENT_READY' }, '*');
+        function check() {
+            var body = document.body;
+            if (!body) return false;
+            for (var idx = 0; idx < body.children.length; idx++) {
+                if (!IGNORE[body.children[idx].tagName]) return true;
+            }
+            return false;
+        }
+        function start() {
+            if (check()) { fire(); return; }
+            var observer = new MutationObserver(function() {
+                if (check()) { fire(); observer.disconnect(); }
+            });
+            observer.observe(document.documentElement, { childList: true, subtree: true });
+        }
+        if (document.body) { start(); }
+        else { document.addEventListener('DOMContentLoaded', start, { once: true }); }
+    })();
+    </script><script>
+    (function() {
+        if (window.self === window.top) return;
+        var APP_ID = "6b19cc2f26b98efc0f344674";
+        var PREVIEW_TYPE = "sandbox";
+        var on404 = false;
+        var booted = false;
+        function detect() { return !!document.querySelector('[data-source-location^="PageNotFound:"]'); }
+        function payload() { return { app_id: APP_ID, preview_type: PREVIEW_TYPE, url_path: window.location.pathname }; }
+        function tick() {
+            var now = detect();
+            if (now && !on404) {
+                on404 = true;
+                window.parent.postMessage({ type: 'PREVIEW_PAGE_NOT_FOUND', payload: payload() }, '*');
+            } else if (!now && (on404 || !booted)) {
+                // On first tick of a fresh document, emit a cleared signal even when
+                // not currently on a 404 — the parent may have latched is404=true from
+                // a previous document at the same URL (e.g. after an iframe reload).
+                on404 = false;
+                window.parent.postMessage({ type: 'PREVIEW_PAGE_NOT_FOUND_CLEARED', payload: payload() }, '*');
+            }
+            booted = true;
+        }
+        function start() {
+            tick();
+            new MutationObserver(tick).observe(document.body, { childList: true, subtree: true });
+        }
+        if (document.body) { start(); }
+        else { document.addEventListener('DOMContentLoaded', start, { once: true }); }
+    })();
+    </script><script>
+    (function() {
+        if (window.self === window.top) return;
+        var HEADINGS = ["Your app will appear here", "Your app starts here"];
+        var shown = false;
+        var booted = false;
+        var documentId = Math.random().toString(36).slice(2);
+        function detect() {
+            var hs = document.getElementsByTagName('h1');
+            for (var i = 0; i < hs.length; i++) {
+                if (HEADINGS.indexOf((hs[i].textContent || '').trim()) !== -1) return true;
+            }
+            return false;
+        }
+        function payload() { return { app_id: "6b19cc2f26b98efc0f344674", preview_type: "sandbox", url_path: window.location.pathname, document_id: documentId }; }
+        function tick() {
+            var now = detect();
+            if (now && !shown) {
+                shown = true;
+                window.parent.postMessage({ type: 'PREVIEW_TEMPLATE_HOME_SHOWN', payload: payload() }, '*');
+            } else if (!now && (shown || !booted)) {
+                shown = false;
+                window.parent.postMessage({ type: 'PREVIEW_TEMPLATE_HOME_CLEARED', payload: payload() }, '*');
+            }
+            booted = true;
+        }
+        function start() {
+            tick();
+            new MutationObserver(tick).observe(document.body, { childList: true, subtree: true, characterData: true });
+        }
+        if (document.body) { start(); }
+        else { document.addEventListener('DOMContentLoaded', start, { once: true }); }
+    })();
+    </script><script>
+    (function() {
+        if (window.self === window.top) return;
+        function fire() { window.parent.postMessage({ type: 'REACT_ROOT_HAS_CHILDREN' }, '*'); }
+        function findRoot() {
+            return document.getElementById('root')
+                || document.getElementById('app')
+                || document.querySelector('[data-react-root]');
+        }
+        // One-shot: wait for DOMContentLoaded (static HTML parsed by then, so the
+        // Base44 convention <div id="root"> is either present or not coming),
+        // observe the root's childList until the first element child appears,
+        // then fire and disconnect. No tree-wide subtree observer.
+        function start() {
+            var root = findRoot();
+            if (!root) return;
+            if (root.childElementCount > 0) { fire(); return; }
+            var obs = new MutationObserver(function() {
+                if (root.childElementCount > 0) { fire(); obs.disconnect(); }
+            });
+            obs.observe(root, { childList: true });
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', start, { once: true });
+        } else { start(); }
+    })();
+    </script><script>
+    (function() {
+        if (window.self === window.top) return;
+        function postUnsupported(reason) {
+            window.parent.postMessage({
+                type: 'IFRAME_FIRST_CONTENTFUL_PAINT_UNSUPPORTED',
+                payload: { reason: reason, userAgent: navigator.userAgent }
+            }, '*');
+        }
+        if (typeof PerformanceObserver === 'undefined') {
+            postUnsupported('no_performance_observer');
+            return;
+        }
+        try {
+            var obs = new PerformanceObserver(function(list) {
+                var entries = list.getEntries();
+                for (var i = 0; i < entries.length; i++) {
+                    if (entries[i].name === 'first-contentful-paint') {
+                        obs.disconnect();
+                        window.parent.postMessage({ type: 'IFRAME_FIRST_CONTENTFUL_PAINT' }, '*');
+                        return;
+                    }
+                }
+            });
+            obs.observe({ type: 'paint', buffered: true });
+        } catch (e) {
+            postUnsupported('observe_threw:' + (e && e.name ? e.name : 'Error'));
+        }
+    })();
+    </script><script>
+    (function() {
+        if (window.self === window.top) return;
+        var APP_ID = "6b19cc2f26b98efc0f344674";
+        var PREVIEW_TYPE = "sandbox";
+        var DEPS_PATH = '/node_modules/.vite/deps/';
+        var fired = false;
+        function isViteDep(url) {
+            return typeof url === 'string' && url.indexOf(DEPS_PATH) !== -1;
+        }
+        var confirmed = {};
+        function looksFailed(entry) {
+            // HTTP failure status (Chrome 109+).
+            if (entry.responseStatus && entry.responseStatus >= 400) return true;
+            // Aborted / blocked / network-error: request ran, nothing decoded.
+            // decodedBodySize === 0 distinguishes from cache hits (Safari has no
+            // deliveryType, so we can't rely on it to exclude cached responses).
+            return entry.transferSize === 0
+                && entry.decodedBodySize === 0
+                && entry.duration > 0
+                && entry.responseEnd > 0;
+        }
+        // WebKit has no responseStatus and zeroes every size on a cache hit, so the
+        // size heuristic alone flags every cached dep. Re-ask the server instead; a
+        // rejected HEAD proves nothing, WebKit aborts it when the frame navigates away.
+        function confirmThenReport(entry) {
+            if (confirmed[entry.name]) return;
+            confirmed[entry.name] = true;
+            fetch(entry.name, { method: 'HEAD', cache: 'no-store' }).then(function(res) {
+                var type = res.headers.get('content-type') || '';
+                if (res.status >= 400 || type.indexOf('text/html') !== -1) report(entry, res.status);
+            }, function() {});
+        }
+        function report(entry, confirmedStatus) {
+            if (fired) return;
+            fired = true;
+            var nativeBuffer = window.__base44_preview_native_failures;
+            if (nativeBuffer && typeof nativeBuffer.append === 'function') {
+                nativeBuffer.append('Failed to load module ' + entry.name);
+            }
+            window.parent.postMessage({
+                type: 'SANDBOX_VITE_DEPS_404',
+                payload: {
+                    app_id: APP_ID,
+                    preview_type: PREVIEW_TYPE,
+                    url: entry.name,
+                    initiator_type: entry.initiatorType,
+                    response_status: entry.responseStatus || confirmedStatus
+                }
+            }, '*');
+        }
+        new PerformanceObserver(function(list) {
+            if (fired) return;
+            var entries = list.getEntries();
+            for (var i = 0; i < entries.length; i++) {
+                if (isViteDep(entries[i].name) && looksFailed(entries[i])) {
+                    if ('responseStatus' in entries[i]) {
+                        report(entries[i]);
+                        return;
+                    }
+                    confirmThenReport(entries[i]);
+                }
+            }
+        }).observe({ type: 'resource', buffered: true });
+    })();
+    </script><script>
+    (function() {
+        if (typeof PerformanceObserver === 'undefined') return;
+        var reported = {};
+        // Only the app's own module trees may put an error over the preview. A page
+        // can load an optional classic script (analytics, a widget) that fails while
+        // the app renders perfectly well; that must not read as broken app code.
+        // Recording is deliberately wider than reporting — the console buffer keeps
+        // every failed module for diagnostics.
+        function isAppModule(path) {
+            return path.indexOf('/src/') === 0 || path.indexOf('/base44/') === 0;
+        }
+        function modulePath(url) {
+            try {
+                var path = new URL(url, window.location.href).pathname;
+                // The bridge probes this standard SDK path opportunistically;
+                // legacy/custom apps are allowed not to provide it.
+                if (path === '/src/api/base44Client.js') return '';
+                if (path.indexOf('/node_modules/.vite/deps/') !== -1) return '';
+                return /[.](?:[cm]?[jt]sx?)$/i.test(path) ? path : '';
+            } catch (e) {
+                return '';
+            }
+        }
+        new PerformanceObserver(function(list) {
+            var entries = list.getEntries();
+            for (var index = 0; index < entries.length; index++) {
+                var entry = entries[index];
+                if (entry.initiatorType !== 'script') continue;
+                var status = entry.responseStatus;
+                if (!status) continue;
+                var path = modulePath(entry.name);
+                if (!path) continue;
+                if (status < 400) {
+                    // Recovered (an HMR fix re-requests it). Forget it, or breaking the
+                    // same path again later this document would be silently suppressed.
+                    delete reported[path];
+                    continue;
+                }
+                var message = status === 404
+                    ? 'Module not found: ' + path
+                    : 'Module failed to load (' + status + '): ' + path;
+                var buffer = window.__base44_preview_native_failures;
+                if (buffer && typeof buffer.append === 'function') buffer.append(message);
+                if (!isAppModule(path) || reported[path] || window.self === window.top) continue;
+                reported[path] = true;
+                window.parent.postMessage({
+                    type: 'SANDBOX_MODULE_LOAD_FAILED',
+                    payload: { path: path, status: status, message: message }
+                }, '*');
+            }
+        }).observe({ type: 'resource', buffered: true });
+    })();
+    </script><script>
+    (function() {
+        if (window.self === window.top) return;
+        if (typeof performance === 'undefined' || typeof performance.getEntriesByType !== 'function') return;
+        var DEPS_PATH = '/node_modules/.vite/deps/';
+        var QUIESCENCE_MS = 1500;
+        var POLL_MS = 500;
+        var fired = false;
+        var intervalId = setInterval(function() {
+            if (fired) return;
+            var entries = performance.getEntriesByType('resource');
+            var lastDepEnd = 0;
+            for (var i = 0; i < entries.length; i++) {
+                if (entries[i].name.indexOf(DEPS_PATH) === -1) continue;
+                if (entries[i].responseEnd > lastDepEnd) lastDepEnd = entries[i].responseEnd;
+            }
+            if (lastDepEnd === 0) return;
+            if (performance.now() - lastDepEnd >= QUIESCENCE_MS) {
+                fired = true;
+                clearInterval(intervalId);
+                window.parent.postMessage({ type: 'IFRAME_VITE_DEPS_SETTLED' }, '*');
+            }
+        }, POLL_MS);
+    })();
+    </script><script>
+        window.__base44_sdk_attach = import("/src/api/base44Client.js").then(({ base44 }) => {
+            if (base44) {
+                Object.defineProperty(window, "base44_sdk", {
+                    value: base44,
+                    writable: false,
+                    configurable: true
+                });
+            }
+        }).catch((e) => {
+            // Some legacy/custom apps may not have the standard client module.
+            // Leave window.base44_sdk undefined; PreviewLens can fall back to UI/network checks.
+            window.parent.postMessage({ type: "PREVIEW_LENS_SDK_ATTACH_FAILED", error: String(e) }, "*");
+        });
+        </script><script type="module">
+        try {
+            const { createHotContext } = await import("/@vite/client");
+            const hot = createHotContext("/__builder-bridge-hmr");
+            const previewFEVersion = Number(new URLSearchParams(window.location.search).get("previewFE_version")) || 0;
+        
+            let wsOpenedAt = 0;
+            hot.on("vite:ws:connect", () => {
+                wsOpenedAt = Date.now();
+                window.parent.postMessage({ type: "SANDBOX_WS_CONNECT" }, "*");
+            });
+            hot.on("vite:ws:disconnect", () => {
+                let sw = null;
+                try { sw = navigator.serviceWorker; } catch (e) {}  // SecurityError where storage is denied
+                const staleClient = Date.now() - wsOpenedAt < 1000 && !!(sw && sw.controller);
+                window.parent.postMessage({ type: "SANDBOX_WS_DISCONNECT", payload: { stale_client: staleClient } }, "*");
+                if (!staleClient) return;
+                // Vite awaits this before it reloads, so the reload fetches fresh modules.
+                return Promise.race([
+                    Promise.all([
+                        sw.getRegistrations().then((regs) => Promise.all(regs.map((reg) => reg.unregister()))),
+                        caches.keys().then((keys) => Promise.all(keys.map((key) => caches.delete(key)))),
+                    ]),
+                    new Promise((resolve) => setTimeout(resolve, 2000)),
+                ]).catch(() => {});
+            });
+    
+            hot.on("vite:error", (payload) => {
+                const err = payload && payload.err && typeof payload.err === "object" ? payload.err : {};
+                const message = typeof err.message === "string" ? err.message : "Unknown build error";
+                const plugin = typeof err.plugin === "string" ? `[plugin:${err.plugin}] ` : "";
+                const details = [`Vite build error: ${plugin}${message}`];
+                const loc = err.loc && typeof err.loc === "object" ? err.loc : null;
+                let file = loc && typeof loc.file === "string"
+                    ? loc.file
+                    : (typeof err.id === "string" ? err.id : "");
+                if (file) {
+                    file = file.split("?")[0];
+                    if (loc && Number.isFinite(loc.line) && Number.isFinite(loc.column)) {
+                        file += `:${loc.line}:${loc.column}`;
+                    }
+                    details.push(`File: ${file}`);
+                }
+                if (typeof err.frame === "string" && err.frame.trim()) details.push(err.frame.trim());
+                if (typeof err.stack === "string" && err.stack.trim()) details.push(err.stack.trim());
+
+                const nativeBuffer = window.__base44_preview_native_failures;
+                if (!nativeBuffer || typeof nativeBuffer.append !== "function") return;
+                nativeBuffer.append(details.join(String.fromCharCode(10)));
+            });
+    
+            let hotUpdateStartedAt = 0;
+            hot.on("vite:beforeUpdate", () => { hotUpdateStartedAt = performance.now(); });
+            hot.on("vite:afterUpdate", () => {
+                const startedAt = hotUpdateStartedAt;
+                requestAnimationFrame(() => {
+                    window.parent.postMessage({ type: "SANDBOX_HOT_UPDATE_PAINTED", duration_ms: performance.now() - startedAt }, "*");
+                });
+            });
+    
+            hot.on("vite:beforeFullReload", (reload) => {
+                window.parent.postMessage({ type: "sandbox:beforeFullReload", payload: {
+                    path: reload?.path ?? null,
+                    triggered_by: reload?.triggeredBy ?? null,
+                    ms_since_ws_connect: wsOpenedAt ? Date.now() - wsOpenedAt : null,  // ~0 = Vite's reload held while no page was connected
+                    page_age_ms: Math.round(performance.now()),
+                } }, "*");
+                if (previewFEVersion > 0) return new Promise(() => {});
+            });
+    
+        } catch (e) {
+            window.parent.postMessage({ type: "SANDBOX_WS_ATTACH_FAILED", error: String(e) }, "*");
+        }
+        </script><script>
+        (function() {
+            var INTERVAL_MS = 30 * 60 * 1000;
+            var PROBE_MS = 15 * 1000;
+            var last = Date.now();
+            function renew() {
+                last = Date.now();
+                fetch("/base44-preview-session", {
+                    credentials: 'same-origin', cache: 'no-store', headers: {"x-base44-preview-keepalive": "1"}
+                }).then(function(r) {
+                    if ((r.status === 401 || r.status === 403) && window.self !== window.top) window.parent.postMessage({ type: "preview:requestRefresh" }, '*');
+                }).catch(function() {});
+            }
+            setInterval(renew, INTERVAL_MS);
+            document.addEventListener('visibilitychange', function() {
+                if (document.visibilityState === 'visible' && Date.now() - last >= INTERVAL_MS) renew();
+            });
+            // A refused module is an opaque load error (WebKit has no responseStatus), and a grant keyed on IP+UA
+            // ends mid-page when the client's IP changes, so ask whether the session is still there.
+            var pending = 0;
+            function probe() {
+                var wait = last + PROBE_MS - Date.now();
+                if (wait <= 0) renew();
+                else if (!pending) pending = setTimeout(function() { pending = 0; renew(); }, wait);
+            }
+            window.addEventListener('error', probe, true);
+            window.addEventListener('unhandledrejection', probe);
+        })();
+        </script><script>
+    (function() {
+        if (window.self === window.top) return;
+        var lastUrl = window.location.href;
+        function notify() {
+            var url = window.location.href;
+            if (url === lastUrl) return;
+            lastUrl = url;
+            window.parent.postMessage({ type: 'APP_CHANGED_URL', url: url }, '*');
+        }
+        var origPush = history.pushState.bind(history);
+        history.pushState = function() { origPush.apply(history, arguments); notify(); };
+        var origReplace = history.replaceState.bind(history);
+        history.replaceState = function() { origReplace.apply(history, arguments); notify(); };
+        window.addEventListener('popstate', notify);
+        window.parent.postMessage({ type: 'APP_CHANGED_URL', url: window.location.href }, '*');
+    })();
+    </script></head>
+<body class="font-body">
+
+<div class="pattern-jali fixed inset-0 -z-10"></div>
+
+<div id="shell" class="mx-auto w-full bg-ivory shadow-[0_0_100px_rgba(80,45,20,0.18)]">
+
+  <div id="preloader" class="preloader" role="status" aria-live="polite" aria-label="Preparing your venue experience">
+    <div class="loader-grain"></div>
+    <div class="loader-stage">
+      <div class="loader-emblem" aria-hidden="true">
+        <div class="loader-ring"></div><div class="loader-ring inner"></div><div class="loader-ornament"></div>
+        <div class="loader-star">✧</div>
+      </div>
+      <p class="loader-kicker">WideStar presents</p>
+      <div class="loader-title">Mehfil</div>
+      <p class="loader-subtitle">A celebration begins with the perfect place</p>
+      <div class="loader-progress"><span></span></div>
+      <p class="loader-foot">Curating your experience</p>
+    </div>
+  </div>
+
+  <div class="pointer-events-none absolute inset-x-0 top-0 z-50 flex items-start justify-between px-4 pt-[max(14px,env(safe-area-inset-top))]">
+    <button id="backBtn" onclick="goBack()" style="display:none"
+      class="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full border border-ink/10 bg-ivory/90 text-ink shadow-sm backdrop-blur-md transition hover:bg-maroon hover:text-ivory">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <div id="stepPill" style="display:none"
+      class="pointer-events-auto rounded-full border border-gold/40 bg-ivory/90 px-3.5 py-1.5 text-[10.5px] font-medium uppercase tracking-[0.16em] text-maroon-deep shadow-sm backdrop-blur-md">
+      <span id="stepNum">1</span> / <span id="stepTotal">7</span>
+    </div>
+  </div>
+
+  <!-- WELCOME -->
+  <section class="screen" id="screen-welcome">
+    <div class="relative flex min-h-full flex-col justify-end">
+      <img id="welcomePoster" class="welcome-poster kenburns absolute inset-0 h-full w-full object-cover transition-opacity duration-1000"
+        src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1600&q=85" alt="" draggable="false">
+      <video id="welcomeVideo" class="welcome-video absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-1000" muted loop playsinline preload="none" aria-hidden="true"></video>
+      <div class="absolute inset-0" style="background:linear-gradient(to bottom,rgba(23,12,6,.35) 0%,rgba(23,12,6,.45) 40%,rgba(23,12,6,.92) 82%,rgba(12,6,4,1) 100%)"></div>
+      <div class="relative z-10 px-7 pb-[max(36px,env(safe-area-inset-bottom))] text-center">
+        <p class="font-display text-[22px] tracking-[0.3em] text-gold-soft">شادی مبارک</p>
+        <div class="mt-4 flex items-center justify-center gap-3">
+          <span class="h-px w-12 bg-gradient-to-r from-transparent to-gold"></span>
+          <svg width="13" height="13" viewBox="0 0 24 24" class="text-gold"><path d="M12 1.5l2.5 8 8 2.5-8 2.5L12 22.5 9.5 14.5 1.5 12 9.5 9.5z" fill="currentColor"/></svg>
+          <span class="h-px w-12 bg-gradient-to-l from-transparent to-gold"></span>
+        </div>
+        <h1 class="mt-6 font-display text-[clamp(42px,12vw,56px)] font-light leading-[0.94] text-white">
+          Find your<br><span class="italic text-gold-soft">perfect venue</span>
+        </h1>
+        <p class="mx-auto mt-5 max-w-[19rem] text-[13.5px] font-light leading-relaxed text-white/70">
+          Tell us the date, the guests and the mood. We curate shaadi halls, marquees and lawns around Islamabad &amp; Rawalpindi — at no cost to you.
+        </p>
+        <div class="mt-9 space-y-3">
+          <button onclick="goToStep('eventType')"
+            class="w-full rounded-full bg-gradient-to-r from-[#F1824A] to-[#C85A22] py-4 text-[14px] font-medium tracking-[0.04em] text-white shadow-[0_18px_40px_-18px_rgba(200,90,34,.55)] transition active:scale-[.98]">
+            Let's begin
+          </button>
+          <button onclick="startMyBookings()"
+            class="w-full rounded-full border border-white/40 bg-white/10 py-3.5 text-[13.5px] font-medium tracking-[0.04em] text-white backdrop-blur-md transition active:scale-[.98]">
+            Client dashboard
+          </button>
+        </div>
+        <p class="mt-7 flex items-center justify-center gap-2 text-[10px] uppercase tracking-[0.2em] text-white/40">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" class="text-gold-soft"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg>
+          100% free concierge
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-eventType"><div class="panels" id="eventPanels"></div></section>
+  <section class="screen" id="screen-shaadiSubType"><div class="panels" id="shaadiPanels"></div></section>
+
+  <!-- DATE -->
+  <section class="screen" id="screen-eventDate">
+    <div class="pad-top pad-bottom px-6">
+      <p class="js-step-label text-[10px] font-medium uppercase tracking-[0.22em] text-gold-deep" data-step="eventDate">Step 3 of 8 — Date</p>
+      <h2 class="mt-2 font-display text-[34px] font-light leading-tight text-ink">When is the <span class="italic text-maroon">big day?</span></h2>
+      <p class="mt-1 text-[13px] text-ink/50">Choose an available date, or tell us it's flexible.</p>
+      <div class="mt-6 rounded-[26px] border border-ink/10 bg-white p-4 shadow-[0_20px_50px_-32px_rgba(200,90,34,.45)]" id="calendarWrap">
+        <div id="calendar"></div>
+        <p id="dateNote" class="mt-2 hidden rounded-xl bg-blush px-3 py-2 text-[11.5px] text-maroon-deep"></p>
+      </div>
+      <label class="mt-4 flex cursor-pointer items-center gap-3 rounded-2xl border border-ink/10 bg-white px-4 py-3.5">
+        <input type="checkbox" id="dateNotDecided" onchange="toggleDateNotDecided(this.checked)" class="h-4 w-4 accent-[#C85A22]">
+        <span class="text-[13px] font-medium text-maroon">Date not decided yet</span>
+      </label>
+      <button id="dateNextBtn" disabled onclick="finishPreferenceStep('eventDate')"
+        class="mt-6 w-full rounded-full bg-maroon py-4 text-[14px] font-medium tracking-[0.04em] text-ivory shadow-[0_18px_40px_-20px_rgba(200,90,34,.6)] transition disabled:opacity-30">Continue</button>
+    </div>
+  </section>
+
+  <!-- GUESTS -->
+  <section class="screen" id="screen-guests">
+    <div class="pad-top pad-bottom flex min-h-full flex-col justify-center px-7 text-center">
+      <p class="js-step-label text-[10px] font-medium uppercase tracking-[0.22em] text-gold-deep" data-step="guests">Step 4 of 8 — Guests</p>
+      <h2 class="mt-2 font-display text-[32px] font-light text-ink">How many <span class="italic text-maroon">guests?</span></h2>
+      <div class="mt-9">
+        <div id="guestValue" class="font-display text-[68px] font-light leading-none text-maroon">200</div>
+        <p class="mt-1 text-[11px] uppercase tracking-[0.2em] text-ink/40">guests</p>
+      </div>
+      <div class="mt-8 px-2">
+        <input type="range" class="luxe" id="guestTrack" min="20" max="1000" step="10" value="200" oninput="onGuests(this.value)">
+        <div class="mt-1 flex justify-between text-[10.5px] uppercase tracking-[0.12em] text-ink/40">
+          <span>20</span><span class="text-gold-deep">300</span><span>1,000</span>
+        </div>
+      </div>
+      <button onclick="confirmGuests()" class="mt-10 w-full rounded-full bg-maroon py-4 text-[14px] font-medium tracking-[0.04em] text-ivory shadow-[0_18px_40px_-20px_rgba(200,90,34,.6)]">Continue</button>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-budget"><div class="panels" id="budgetPanels"></div></section>
+  <section class="screen" id="screen-venueType"><div class="panels" id="venueTypePanels"></div></section>
+
+  <!-- LOCATION -->
+  <section class="screen" id="screen-location">
+    <div class="pad-top pad-bottom flex min-h-full flex-col justify-center px-6">
+      <p class="js-step-label text-[10px] font-medium uppercase tracking-[0.22em] text-gold-deep" data-step="location">Step 7 of 8 — Location</p>
+      <h2 class="mt-2 font-display text-[32px] font-light text-ink">Where are you <span class="italic text-maroon">based?</span></h2>
+      <p class="mt-1 text-[13px] text-ink/50">We'll only show venues inside your travel radius.</p>
+      <div class="mt-7 space-y-3">
+        <button onclick="usePreciseLocation()" class="flex w-full items-center justify-center gap-2.5 rounded-full bg-maroon py-4 text-[13.5px] font-medium text-ivory shadow-[0_18px_40px_-20px_rgba(200,90,34,.6)] transition active:scale-[.98]">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 1114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          Use precise location
+        </button>
+        <button onclick="showManualLocation()" class="w-full rounded-full border border-gold/70 py-3.5 text-[13.5px] font-medium text-maroon transition active:scale-[.98]">Select manually</button>
+      </div>
+      <div id="manualLocSection" class="mt-6 hidden">
+        <div class="rounded-[24px] border border-ink/10 bg-white p-4">
+          <p class="text-[10px] uppercase tracking-[0.18em] text-ink/40">City</p>
+          <div class="mt-2.5 flex gap-2">
+            <button onclick="selectCity('Islamabad')" data-city="Islamabad" class="city-chip flex-1 rounded-full border border-ink/10 py-2.5 text-[13px] text-ink/60 transition">Islamabad</button>
+            <button onclick="selectCity('Rawalpindi')" data-city="Rawalpindi" class="city-chip flex-1 rounded-full border border-ink/10 py-2.5 text-[13px] text-ink/60 transition">Rawalpindi</button>
+          </div>
+          <button onclick="openAreaSheet()" class="mt-3 flex w-full items-center justify-between rounded-2xl bg-blush px-4 py-3 text-[13px] text-maroon-deep">
+            <span id="areaLabel">Choose your area</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+      <p id="locStatus" class="mt-4 hidden rounded-2xl bg-blush px-4 py-3 text-[12.5px] leading-relaxed text-maroon-deep"></p>
+      <button id="locNextBtn" disabled onclick="finishPreferenceStep('location')"
+        class="mt-7 w-full rounded-full bg-maroon py-4 text-[14px] font-medium tracking-[0.04em] text-ivory shadow-[0_18px_40px_-20px_rgba(200,90,34,.6)] transition disabled:opacity-30">Continue</button>
+    </div>
+  </section>
+
+  <!-- DISTANCE -->
+  <section class="screen" id="screen-distance">
+    <div class="pad-top pad-bottom flex min-h-full flex-col justify-center px-7 text-center">
+      <p class="js-step-label text-[10px] font-medium uppercase tracking-[0.22em] text-gold-deep" data-step="distance">Step 8 of 8 — Distance</p>
+      <h2 class="mt-2 font-display text-[32px] font-light text-ink">How far will you <span class="italic text-maroon">travel?</span></h2>
+      <div class="mt-9">
+        <div id="distValue" class="font-display text-[64px] font-light leading-none text-maroon">15</div>
+        <p class="mt-1 text-[11px] uppercase tracking-[0.2em] text-ink/40">kilometres</p>
+      </div>
+      <div class="mt-8 px-2">
+        <input type="range" class="luxe" id="distTrack" min="1" max="50" step="1" value="15" oninput="onDistance(this.value)">
+        <div class="mt-1 flex justify-between text-[10.5px] uppercase tracking-[0.12em] text-ink/40"><span>1 km</span><span>50 km</span></div>
+      </div>
+      <button onclick="prefs.maxDistance=currentDistance;finishPreferenceStep('distance')"
+        class="mt-10 w-full rounded-full bg-maroon py-4 text-[14px] font-medium tracking-[0.04em] text-ivory shadow-[0_18px_40px_-20px_rgba(200,90,34,.6)]">Continue</button>
+    </div>
+  </section>
+
+  <!-- CONFIRMATION -->
+  <section class="screen" id="screen-confirmation">
+    <div class="pad-top pad-bottom px-6">
+      <p class="text-[10px] font-medium uppercase tracking-[0.22em] text-gold-deep">Almost there</p>
+      <h2 class="mt-2 font-display text-[34px] font-light leading-tight text-ink">Your <span class="italic text-maroon">preferences</span></h2>
+      <p class="mt-1 text-[13px] text-ink/50">Tap any line to change it.</p>
+      <div id="prefsSummary" class="mt-6 space-y-2.5"></div>
+      <button onclick="goToStep('loading')" class="mt-7 w-full rounded-full bg-gradient-to-r from-[#F1824A] to-[#C85A22] py-4 text-[14px] font-medium text-white shadow-[0_18px_40px_-18px_rgba(200,90,34,.5)]">See matching venues</button>
+      <button onclick="startOver()" class="mt-3 w-full py-2 text-[11.5px] uppercase tracking-[0.16em] text-ink/40">Start over</button>
+    </div>
+  </section>
+
+  <!-- LOADING -->
+  <section class="screen" id="screen-loading">
+    <div class="flex min-h-full flex-col items-center justify-center px-8 text-center">
+      <div class="relative flex h-20 w-20 items-center justify-center">
+        <div class="spin absolute inset-0 rounded-full border border-gold/30 border-t-gold"></div>
+        <svg width="20" height="20" viewBox="0 0 24 24" class="text-maroon"><path d="M12 1.5l2.5 8 8 2.5-8 2.5L12 22.5 9.5 14.5 1.5 12 9.5 9.5z" fill="currentColor"/></svg>
+      </div>
+      <h2 class="mt-7 font-display text-[28px] font-light text-ink">Curating your venues</h2>
+      <p class="mt-2 text-[12.5px] text-ink/50">Matching date, guests, budget and distance…</p>
+    </div>
+  </section>
+
+  <!-- VENUE DISPLAY -->
+  <section class="screen" id="screen-venueDisplay" style="background:#140E0A">
+    <div id="venueSlides" class="absolute inset-0"></div>
+    <button onclick="goToConfirmFromVenueDisplay()" id="venueUpdateBtn" style="display:none"
+      class="absolute right-4 top-[max(14px,env(safe-area-inset-top))] z-40 rounded-full border border-white/30 bg-black/40 px-3.5 py-1.5 text-[10.5px] font-medium uppercase tracking-[0.14em] text-white backdrop-blur-md">
+      Preferences
+    </button>
+    <button onclick="goToVenueSlide(currentVenueIdx-1)" id="venuePrevBtn" style="display:none"
+      class="absolute left-3 top-1/2 z-40 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/30 text-white backdrop-blur-md transition hover:bg-gold hover:text-[#3A1C0C]">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <button onclick="goToVenueSlide(currentVenueIdx+1)" id="venueNextBtn" style="display:none"
+      class="absolute right-3 top-1/2 z-40 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/30 text-white backdrop-blur-md transition hover:bg-gold hover:text-[#3A1C0C]">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+    <div id="venueDots" class="absolute bottom-[calc(env(safe-area-inset-bottom)+18px)] left-1/2 z-40 flex -translate-x-1/2 gap-1.5"></div>
+  </section>
+
+  <!-- NO VENUES -->
+  <section class="screen" id="screen-noVenues">
+    <div class="pad-top pad-bottom flex min-h-full flex-col items-center justify-center px-8 text-center">
+      <div class="float flex h-20 w-20 items-center justify-center rounded-full border border-gold/40 bg-blush">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C85A22" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4" stroke-linecap="round"/></svg>
+      </div>
+      <h2 class="mt-6 font-display text-[30px] font-light text-ink">No venues match <span class="italic text-maroon">yet</span></h2>
+      <p class="mt-2 max-w-[18rem] text-[13px] leading-relaxed text-ink/50">Your date, budget or distance is a little too tight. Widen one preference and we'll look again.</p>
+      <div class="mt-8 w-full space-y-3">
+        <button onclick="goToConfirmFromVenueDisplay()" class="w-full rounded-full border border-gold/70 py-3.5 text-[13.5px] font-medium text-maroon">Update preferences</button>
+        <button onclick="startOver()" class="w-full rounded-full bg-maroon py-3.5 text-[13.5px] font-medium text-ivory">Start over</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUCCESS -->
+  <section class="screen" id="screen-bookingSuccess">
+    <div class="pad-top pad-bottom flex min-h-full flex-col items-center justify-center px-8 text-center">
+      <div class="flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-[#F1824A] to-[#C85A22] shadow-[0_24px_50px_-24px_rgba(200,90,34,.5)]">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      </div>
+      <h2 class="mt-7 font-display text-[34px] font-light leading-tight text-ink">Request <span class="italic text-maroon">sent</span></h2>
+      <p class="mt-2 max-w-[19rem] text-[13px] leading-relaxed text-ink/50">Our team reviews every proposal before it reaches the venue. We'll be in touch shortly.</p>
+      <div class="mt-5 rounded-full border border-gold/50 bg-blush px-4 py-2 text-[12px] tracking-[0.08em] text-maroon-deep">
+        Booking <span id="successCode" class="font-medium">—</span>
+      </div>
+      <p id="redirectTimer" class="mt-6 text-[11.5px] uppercase tracking-[0.16em] text-ink/40">Back to venues in 8s</p>
+      <button onclick="redirectToVenueDisplay()" class="mt-6 w-full rounded-full bg-maroon py-3.5 text-[13.5px] font-medium text-ivory">Back to venues</button>
+    </div>
+  </section>
+
+  <!-- CLIENT DASHBOARD -->
+  <section class="screen" id="screen-myBookings">
+    <div class="pad-top pad-bottom px-6">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex min-w-0 items-center gap-4">
+          <div id="dashAvatar" class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-maroon to-maroon-light font-display text-2xl text-white shadow-[0_12px_28px_-14px_rgba(200,90,34,.6)]">A</div>
+          <div class="min-w-0">
+            <p class="text-[10px] font-medium uppercase tracking-[0.2em] text-gold-deep">Client dashboard</p>
+            <h2 id="dashboardClientName" class="truncate font-display text-[27px] font-light leading-tight text-ink">Welcome</h2>
+            <p class="mt-1 text-[11.5px] text-ink/40">Your proposals, all in one place.</p>
+          </div>
+        </div>
+        <button onclick="refreshClientBookings()" class="flex h-10 items-center gap-2 rounded-full border border-ink/10 bg-white px-4 text-[11.5px] font-medium text-ink/60 transition hover:border-gold hover:text-maroon" aria-label="Refresh booking requests">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0111.9-2L20 12M4 12l2.5 5a7 7 0 0011.9-2"/></svg>Refresh
+        </button>
+      </div>
+      <div class="mt-7 grid grid-cols-3 gap-2.5 sm:gap-3">
+        <div class="dashboard-stat"><p class="text-[9px] font-medium uppercase tracking-[0.14em] text-ink/40">All requests</p><p id="dashTotal" class="mt-2 font-display text-[27px] leading-none text-ink">—</p><p class="mt-1 text-[10px] text-ink/35">Submitted</p></div>
+        <div class="dashboard-stat"><p class="text-[9px] font-medium uppercase tracking-[0.14em] text-ink/40">In review</p><p id="dashActive" class="mt-2 font-display text-[27px] leading-none text-maroon">—</p><p class="mt-1 text-[10px] text-ink/35">Awaiting an update</p></div>
+        <div class="dashboard-stat"><p class="text-[9px] font-medium uppercase tracking-[0.14em] text-ink/40">Confirmed</p><p id="dashConfirmed" class="mt-2 font-display text-[27px] leading-none text-emerald">—</p><p class="mt-1 text-[10px] text-ink/35">Approved requests</p></div>
+      </div>
+      <div id="bookingsListContainer" class="mt-9">
+        <div class="flex items-end justify-between gap-3">
+          <div><p class="text-[10px] font-medium uppercase tracking-[0.2em] text-gold-deep">Your activity</p><h3 class="mt-1 font-display text-[23px] font-light text-ink">Booking requests</h3></div>
+          <span id="bookingCountLabel" class="pb-1 text-[10.5px] text-ink/40">Loading requests…</span>
+        </div>
+        <div id="bookingsList" class="mt-4 space-y-3">
+          <div class="rounded-[22px] border border-ink/10 bg-white px-5 py-7 text-center"><div class="spin mx-auto h-8 w-8 rounded-full border border-gold/30 border-t-gold"></div><p class="mt-3 text-[12px] text-ink/45">Loading your booking requests…</p></div>
+        </div>
+      </div>
+      <div class="mt-8 flex flex-col gap-3 rounded-[24px] border border-gold/25 bg-gradient-to-br from-[#FFF9F4] to-white p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div><p class="font-display text-[20px] text-ink">Planning another celebration?</p><p class="mt-1 text-[11.5px] text-ink/45">Explore venues and send a new proposal.</p></div>
+        <button onclick="startNewBooking()" class="shrink-0 rounded-full bg-gradient-to-r from-[#F1824A] to-[#C85A22] px-6 py-3 text-[12.5px] font-medium text-white shadow-[0_14px_28px_-16px_rgba(200,90,34,.6)]">Find a venue <span aria-hidden="true">→</span></button>
+      </div>
+      <button onclick="startOver()" class="mt-7 w-full py-2 text-[10.5px] uppercase tracking-[0.16em] text-ink/35 transition hover:text-maroon">Back to home</button>
+    </div>
+  </section>
+
+  <!-- DETAILS -->
+  <div class="sheet-screen" id="screen-venueDetails">
+    <button onclick="closeDetails()" class="absolute left-4 top-[max(14px,env(safe-area-inset-top))] z-30 flex h-10 w-10 items-center justify-center rounded-full border border-white/40 bg-black/30 text-white backdrop-blur-md" aria-label="Back to venues">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <button type="button" class="modal-close-btn" onclick="closeDetails()" aria-label="Close venue details"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    <div class="sheet-scroll">
+      <div id="detailsContent" class="pb-[calc(env(safe-area-inset-bottom)+104px)]"></div>
+    </div>
+    <div id="bookBar" style="display:none"
+      class="absolute inset-x-0 bottom-0 z-30 border-t border-ink/10 bg-ivory/95 px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 backdrop-blur-md">
+      <div class="flex items-center gap-3">
+        <div class="min-w-0">
+          <p class="text-[9.5px] uppercase tracking-[0.16em] text-ink/40">Estimated total</p>
+          <p id="barTotal" class="font-display text-[20px] leading-tight text-maroon-deep">—</p>
+        </div>
+        <button onclick="attemptBooking()" class="ml-auto shrink-0 rounded-full bg-maroon px-6 py-3 text-[13px] font-medium text-ivory shadow-[0_16px_34px_-18px_rgba(200,90,34,.6)]">
+          Book this venue
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERLAYS -->
+  <div class="overlay" id="screen-verification">
+    <div class="sheet-card">
+      <div class="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-blush">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C85A22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
+      </div>
+      <h3 id="verifyTitle" class="text-center font-display text-[24px] font-light text-ink">Client verification</h3>
+      <p id="verifySubtitle" class="mt-1 text-center text-[12.5px] text-ink/50">Enter your Client ID to continue</p>
+      <input id="clientIdInput" type="text" placeholder="CLI001" autocomplete="off"
+        class="mt-5 w-full rounded-2xl border border-ink/10 bg-white px-4 py-3.5 text-center text-[15px] uppercase tracking-[0.18em] text-ink placeholder:text-ink/20 focus:border-gold focus:outline-none">
+      <p id="verifyError" class="mt-2 hidden text-center text-[12px] text-[#DC2626]"></p>
+      <button onclick="verifyClient()" class="mt-4 w-full rounded-full bg-maroon py-3.5 text-[13.5px] font-medium text-ivory">Verify</button>
+      <p class="mt-4 text-center text-[12px] text-ink/40">
+        New here?
+        <a id="whatsappLink" href="#" target="_blank" class="font-medium text-maroon underline underline-offset-4">Request a Client ID</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="overlay" id="screen-welcomeClient">
+    <div class="sheet-card text-center">
+      <div id="clientAvatar" class="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-maroon to-maroon-light font-display text-3xl text-white">A</div>
+      <p class="mt-5 text-[10px] uppercase tracking-[0.22em] text-ink/40">Welcome back</p>
+      <h3 id="clientWelcomeName" class="mt-1 font-display text-[30px] font-light italic text-maroon">Ahmed Khan</h3>
+      <p class="mx-auto mt-2 max-w-[16rem] text-[12.5px] leading-relaxed text-ink/50">Lovely to see you again. Let's find the perfect venue.</p>
+      <div class="spin mx-auto mt-6 h-9 w-9 rounded-full border border-gold/30 border-t-gold"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="updateModal">
+    <div class="sheet-card">
+      <button onclick="closeUpdateModal()" class="absolute right-4 top-4 text-ink/30 hover:text-maroon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <h3 class="font-display text-[22px] font-light text-ink">What would you like to change?</h3>
+      <div id="updateOptions" class="mt-4 space-y-2"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="guestUpdateModal">
+    <div class="sheet-card text-center">
+      <button onclick="closeGuestUpdateModal()" class="absolute right-4 top-4 text-ink/30 hover:text-maroon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <h3 class="font-display text-[22px] font-light text-ink">Update guests</h3>
+      <div id="guestUpdateValue" class="mt-3 font-display text-[46px] font-light leading-none text-maroon">200</div>
+      <input type="range" class="luxe mt-4" id="guestUpdateTrack" min="20" max="1000" step="10" value="200" oninput="onGuestUpdate(this.value)">
+      <div class="mt-1 flex justify-between px-1 text-[10.5px] uppercase tracking-[0.12em] text-ink/40"><span>20</span><span>1,000</span></div>
+      <button onclick="saveGuestUpdate()" class="mt-5 w-full rounded-full bg-maroon py-3.5 text-[13.5px] font-medium text-ivory">Save</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="warningModal">
+    <div class="sheet-card text-center"><div id="warningContent"></div></div>
+  </div>
+
+  <div class="overlay" id="finalConfirmModal">
+    <div class="sheet-card text-center">
+      <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-blush">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C85A22" stroke-width="1.6" stroke-linecap="round"><path d="M12 8v5"/><circle cx="12" cy="16.5" r=".8" fill="#C85A22"/><circle cx="12" cy="12" r="9"/></svg>
+      </div>
+      <h3 class="font-display text-[22px] font-light text-ink">Please note</h3>
+      <p class="mt-2 text-[13px] leading-relaxed text-ink/60">This is <span class="font-medium text-maroon">not a booking confirmation</span>. We review your preferences before sending them to the venue — please avoid duplicate requests for the same venue.</p>
+      <button onclick="submitBooking()" class="mt-5 w-full rounded-full bg-maroon py-3.5 text-[13.5px] font-medium text-ivory">I understand</button>
+      <button onclick="closeOverlay('finalConfirmModal')" class="mt-2 w-full py-2 text-[11.5px] uppercase tracking-[0.14em] text-ink/40">Cancel</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="sendingModal">
+    <div class="text-center">
+      <div class="mx-auto flex items-center justify-center gap-1.5">
+        <span class="h-2.5 w-2.5 animate-bounce rounded-full bg-gold [animation-delay:0ms]"></span>
+        <span class="h-2.5 w-2.5 animate-bounce rounded-full bg-gold [animation-delay:150ms]"></span>
+        <span class="h-2.5 w-2.5 animate-bounce rounded-full bg-gold [animation-delay:300ms]"></span>
+      </div>
+      <h3 class="mt-5 font-display text-[24px] font-light text-white">Sending your proposal…</h3>
+      <p class="mt-1 text-[12.5px] text-white/60">One moment while we process it.</p>
+    </div>
+  </div>
+
+  <div class="overlay" id="venueBookedModal">
+    <div class="sheet-card text-center">
+      <button onclick="closeVenueBookedModal()" class="absolute right-4 top-4 text-ink/30 hover:text-maroon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <h3 class="font-display text-[22px] font-light text-ink">Request already sent</h3>
+      <p id="venueBookedMsg" class="mt-2 text-[13px] leading-relaxed text-ink/60"></p>
+      <div class="mt-5 space-y-2">
+        <button id="venueBookedUpdateBtn" onclick="handleVenueBookedUpdate()" class="w-full rounded-full border border-gold/70 py-3 text-[13px] font-medium text-maroon">Update preferences</button>
+        <button onclick="handleVenueBookedCancel()" class="w-full rounded-full border border-[#DC2626]/40 py-3 text-[13px] font-medium text-[#DC2626]">Cancel request</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="premadeUnavailableModal">
+    <div class="sheet-card text-center">
+      <button onclick="closeOverlay('premadeUnavailableModal')" class="absolute right-4 top-4 text-ink/30 hover:text-maroon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <h3 class="font-display text-[22px] font-light text-ink">Pre-made menus unavailable</h3>
+      <p id="premadeUnavailableMsg" class="mt-2 text-[13px] leading-relaxed text-ink/60"></p>
+      <button onclick="closeOverlay('premadeUnavailableModal')" class="mt-5 w-full rounded-full bg-maroon py-3.5 text-[13.5px] font-medium text-ivory">Got it</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="customMenuTypeModal">
+    <div class="sheet-card text-center">
+      <button onclick="closeOverlay('customMenuTypeModal')" class="absolute right-4 top-4 text-ink/30 hover:text-maroon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <h3 class="font-display text-[22px] font-light text-ink">What kind of menu?</h3>
+      <p class="mt-1 text-[12.5px] text-ink/50">Choose how you'd like to build it.</p>
+      <div class="mt-5 space-y-2.5">
+        <button onclick="selectCustomMenuType('single')" class="w-full rounded-2xl border border-ink/10 bg-white px-4 py-4 text-left transition hover:border-gold">
+          <span class="font-display text-[17px] text-ink">Single dish menu</span>
+          <span class="mt-0.5 block text-[11.5px] text-ink/40">A curated set with a few choices</span>
+        </button>
+        <button onclick="selectCustomMenuType('multiple')" class="w-full rounded-2xl border border-ink/10 bg-white px-4 py-4 text-left transition hover:border-gold">
+          <span class="font-display text-[17px] text-ink">Multiple dish menu</span>
+          <span class="mt-0.5 block text-[11.5px] text-ink/40">Build a full dastarkhan course by course</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="slashChoiceModal">
+    <div class="sheet-card">
+      <button onclick="closeOverlay('slashChoiceModal')" class="absolute right-4 top-4 text-ink/30 hover:text-maroon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <p id="slashChoiceCategory" class="text-[10px] uppercase tracking-[0.2em] text-gold-deep"></p>
+      <h3 class="mt-1 font-display text-[22px] font-light text-ink">Pick one</h3>
+      <div id="slashChoiceOptions" class="mt-4 space-y-2"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="areaModal">
+    <div class="sheet-card">
+      <button onclick="closeAreaSheet()" class="absolute right-4 top-4 text-ink/30 hover:text-maroon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <h3 id="areaSheetTitle" class="font-display text-[22px] font-light text-ink">Select your area</h3>
+      <input id="areaSearch" type="text" placeholder="Search area…" oninput="filterAreas(this.value)"
+        class="mt-3 w-full rounded-2xl border border-ink/10 bg-white px-4 py-2.5 text-[13px] text-ink focus:border-gold focus:outline-none">
+      <div id="areaList" class="no-scrollbar mt-3 max-h-[52vh] space-y-1.5 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="bookingDetailModal">
+    <div class="sheet-card">
+      <button onclick="closeOverlay(&quot;bookingDetailModal&quot;)" class="absolute right-4 top-4 text-ink/30 hover:text-maroon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <div id="bookingDetailContent"></div>
+    </div>
+  </div>
+
+  <div class="zoom" id="zoomOverlay" onclick="closeZoom()" role="dialog" aria-modal="true" aria-label="Enlarged venue photograph">
+    <button class="modal-close-btn" type="button" onclick="event.stopPropagation();closeZoom()" aria-label="Close enlarged image"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    <img id="zoomImg" class="no-download" src="" alt="" draggable="false" oncontextmenu="return false" onclick="event.stopPropagation()">
+  </div>
+
+  <canvas id="confetti" class="pointer-events-none absolute inset-0 z-[120]"></canvas>
+</div>
+
+<script>
+/* Mehfil — venue concierge. Single file, no build step. */
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxtftATf40YGf4w1wrmaQSL-90aIrB_wqu_EgRE83qyYXJYU5zeEzCuZe_F7KniHtQMDA/exec';
+const WHATSAPP_URL = 'https://wa.me/923345833757?text=Hi%2C%20I%20would%20like%20to%20request%20a%20Client%20ID%20for%20venue%20booking.';
+const CANCEL_WHATSAPP_NUM = '923345833757';
+
+let prefs = {}, selections = {};
+let currentStep = 'welcome';
+let filteredVenues = [], currentVenueIdx = 0;
+let currentGuests = 200, currentDistance = 15;
+let calMonth = new Date().getMonth(), calYear = new Date().getFullYear();
+let detailGalleryIdx = 0, currentDetailVenue = null;
+let clientInfo = null, verifyCallback = null;
+let bookedVenuesInSession = [], currentBookedPopupVenue = null;
+let guestUpdateValue = 200, updatingSinglePref = null;
+let verifyingClient = false, welcomeClientTimer = null, welcomeClientCallback = null;
+let dataLoadPromise = Promise.resolve(), venueAssetsPromise = Promise.resolve(), bookingsLoadPromise = null;
+let clientBookings = [], venueBgTimer = null, welcomeVideoConfigured = false;
+let initialPreloaderTimer = null;
+
+const $ = (id) => document.getElementById(id);
+const pkr = (n) => 'PKR ' + Number(n || 0).toLocaleString('en-PK');
+const CITY_COORDS = { Islamabad:{lat:33.6844,lng:73.0479}, Rawalpindi:{lat:33.5651,lng:73.0169} };
+
+const CITY_AREAS = {
+  Islamabad: [
+    {name:'AGOCHS',lat:33.5604,lng:73.1448},{name:'Airport Green Garden',lat:33.5625,lng:72.8746},{name:'Alipur Farash',lat:33.6484,lng:73.1831},{name:'B-17 (Multi Gardens)',lat:33.6883,lng:72.8010},
+    {name:'Bahria Enclave',lat:33.6959,lng:73.2046},{name:'Bahria Garden City',lat:33.5285,lng:73.0991},{name:'Bahria Town Phase 2',lat:33.5592,lng:73.1087},{name:'Bahria Town Phase 3',lat:33.5533,lng:73.1040},
+    {name:'Bahria Town Phase 5',lat:33.5554,lng:73.1254},{name:'Bahria Town Phase 6',lat:33.5558,lng:73.1323},{name:'Bahria Town Phase 7',lat:33.5295,lng:73.1054},{name:'Bani Gala',lat:33.7105,lng:73.1420},
+    {name:'Bhara Kahu',lat:33.7404,lng:73.1588},{name:'Blue Area',lat:33.7180,lng:73.0609},{name:'CBR Town',lat:33.5575,lng:73.1408},{name:'Chak Shahzad',lat:33.6621,lng:73.1334},
+    {name:'D-12',lat:33.7006,lng:72.9385},{name:'D-17',lat:33.6573,lng:72.8489},{name:'DHA Phase 1',lat:33.5275,lng:73.0777},{name:'DHA Phase 2',lat:33.5277,lng:73.1321},
+    {name:'DHA Phase 3',lat:33.5281,lng:73.1115},{name:'DHA Phase 5',lat:33.5263,lng:73.1875},{name:'Diplomatic Enclave',lat:33.7272,lng:73.1068},{name:'E-7',lat:33.7328,lng:73.0108},
+    {name:'E-8',lat:33.7225,lng:73.0217},{name:'E-9',lat:33.7168,lng:73.0061},{name:'E-11',lat:33.6975,lng:72.9667},{name:'F-5',lat:33.7361,lng:73.0774},
+    {name:'F-6',lat:33.7310,lng:73.0642},{name:'F-7',lat:33.7311,lng:73.0642},{name:'F-8',lat:33.7109,lng:73.0298},{name:'F-10',lat:33.6924,lng:72.9948},
+    {name:'F-11',lat:33.6834,lng:72.9779},{name:'Faisal Town',lat:33.6090,lng:72.8623},{name:'G-5',lat:33.7206,lng:73.0778},{name:'G-6',lat:33.7144,lng:73.0756},
+    {name:'G-7',lat:33.7054,lng:73.0294},{name:'G-8',lat:33.6967,lng:73.0117},{name:'G-9 (Karachi Company)',lat:33.6873,lng:73.0226},{name:'G-10',lat:33.6783,lng:73.0055},
+    {name:'G-11',lat:33.6693,lng:72.9884},{name:'G-12',lat:33.6588,lng:72.9707},{name:'G-13',lat:33.6504,lng:72.9529},{name:'G-14',lat:33.6422,lng:72.9353},
+    {name:'G-15',lat:33.6322,lng:72.9172},{name:'G-16',lat:33.6238,lng:72.9013},{name:'Ghouri Town',lat:33.6219,lng:73.1196},{name:'Golra Sharif',lat:33.6928,lng:72.9690},
+    {name:'Gulberg Greens',lat:33.6088,lng:73.1461},{name:'Gulberg Residencia',lat:33.5996,lng:73.2097},{name:'H-8',lat:33.6814,lng:73.0520},{name:'H-9',lat:33.6719,lng:73.0341},
+    {name:'H-10 (IIUI)',lat:33.6629,lng:73.0169},{name:'H-12 (NUST)',lat:33.6449,lng:72.9820},{name:'H-13',lat:33.6359,lng:72.9668},{name:'Humak',lat:33.5438,lng:73.1239},
+    {name:'I-8',lat:33.6665,lng:73.0629},{name:'I-9',lat:33.6665,lng:73.0629},{name:'I-10',lat:33.6481,lng:72.9993},{name:'I-11',lat:33.6390,lng:73.0108},
+    {name:'I-12',lat:33.6300,lng:72.9901},{name:'I-14',lat:33.6115,lng:72.9578},{name:'I-16',lat:33.5863,lng:72.9206},{name:'Jinnah Gardens',lat:33.5749,lng:73.1665},
+    {name:'Korang Town',lat:33.5784,lng:73.1343},{name:'Lohi Bhair',lat:33.5819,lng:73.1579},{name:'Margalla Town',lat:33.6699,lng:73.1016},{name:'Model Town Humak',lat:33.5391,lng:73.1351},
+    {name:'Mumtaz City',lat:33.5850,lng:72.8465},{name:'Naval Anchorage',lat:33.5800,lng:73.1801},{name:'Nilore',lat:33.6541,lng:73.2292},{name:'Park Enclave',lat:33.6724,lng:73.1583},
+    {name:'Park View City',lat:33.7197,lng:73.2011},{name:'PWD Housing Society',lat:33.5716,lng:73.1406},{name:'Rawal Town',lat:33.6852,lng:73.1140},{name:'Saidpur Village',lat:33.7437,lng:73.0640},
+    {name:'Shah Allah Ditta',lat:33.7131,lng:72.9136},{name:'Sihala',lat:33.5448,lng:73.1843},{name:'Soan Gardens',lat:33.5620,lng:73.1445},{name:'Tarnol',lat:33.6539,lng:72.8998},
+    {name:'Top City-1',lat:33.5698,lng:72.8493},{name:'University Town',lat:33.5843,lng:72.8753},{name:'Zaraj Housing Scheme',lat:33.5147,lng:73.1480}
+  ],
+  Rawalpindi: [
+    {name:'Adiala Road',lat:33.5300,lng:73.0400},{name:'Bahria Town Phase 8',lat:33.5200,lng:73.0900},{name:'Chaklala Scheme 3',lat:33.5900,lng:73.0700},{name:'Committee Chowk',lat:33.6000,lng:73.0600},
+    {name:'DHA Phase 1',lat:33.5400,lng:73.1200},{name:'Dhoke Kala Khan',lat:33.6100,lng:73.0300},{name:'Gulraiz Housing Scheme',lat:33.6100,lng:73.1000},{name:'Gulzar-e-Quaid',lat:33.5900,lng:73.0900},
+    {name:'Khayaban-e-Sir Syed',lat:33.6200,lng:73.0400},{name:'Misrial Road',lat:33.5700,lng:72.9900},{name:'Peshawar Road',lat:33.6000,lng:72.9800},{name:'Satellite Town',lat:33.6300,lng:73.0700},
+    {name:'Shamsabad',lat:33.6200,lng:73.0600},{name:'Tench Bhata',lat:33.6000,lng:73.0500},{name:'Westridge',lat:33.6100,lng:72.9900}
+  ]
+};
+
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const STEP_LABELS = { eventType:'Event', shaadiSubType:'Occasion', eventDate:'Date', guests:'Guests', budget:'Budget', venueType:'Venue type', location:'Location', distance:'Distance' };
+
+/* The steps a visitor actually walks: a shaadi adds the occasion step, every
+   other event type skips it, so the counter and every label are derived from
+   this one list instead of a fixed 1–8 table. */
+function stepFlow() {
+  return ['eventType', prefs.eventType === 'Shaadi' ? 'shaadiSubType' : null, 'eventDate', 'guests', 'budget', 'venueType', 'location', 'distance'].filter(Boolean);
+}
+function stepIndex(step) {
+  const i = stepFlow().indexOf(step);
+  return i >= 0 ? i + 1 : 0;
+}
+function stepTotal() { return stepFlow().length; }
+
+let unavailableDates = [
+  { date:'2026-03-23', reason:'Pakistan Day — national holiday' },
+  { date:'2026-05-01', reason:'Labour Day — national holiday' },
+  { date:'2026-08-14', reason:'Independence Day — national holiday' },
+  { date:'2026-12-25', reason:'Quaid-e-Azam Day' },
+  { date:'2026-03-14', reason:'Shab-e-Meraj — venue closed' },
+  { date:'2026-04-15', reason:'Fully booked' },
+  { date:'2026-04-16', reason:'Fully booked' }
+];
+
+let mockClients = [
+  { clientId:'CLI001', name:'Ahmed Khan', email:'ahmed@example.com', phone:'+923001234567' },
+  { clientId:'CLI002', name:'Sara Ali', email:'sara@example.com', phone:'+923009876543' },
+  { clientId:'CLI003', name:'Usman Tariq', email:'usman@example.com', phone:'+923005551234' }
+];
+
+let venues = [
+  { id:'V001', name:'Royal Orchid Banquet', tag:'Premium', budgetCategory:'Premium',
+    description:'An exquisite banquet hall with grand chandeliers, marble floors and a regal, softly lit ambience — the classic shaadi backdrop.',
+    location:'F-7 Markaz, Islamabad', city:'Islamabad', coordinates:{lat:33.7215,lng:73.058}, venueType:'Banquet Hall',
+    eventTypes:['Shaadi','Birthday','Corporate'], startingPrice:2500,
+    images:['https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=80','https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1200&q=80','https://images.unsplash.com/photo-1478146059778-26028b07395a?auto=format&fit=crop&w=1200&q=80','https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=1200&q=80'],
+    videoUrl:'https://www.w3schools.com/html/mov_bbb.mp4',
+    amenities:['Valet parking','Bridal suite','Stage setup','Sound system','Photography area','Prayer room'],
+    halls:[ {id:'H1',name:'Grand Ballroom',hallCharges:150000,acCharges:50000,heatingCharges:40000,capacity:800,minGuestsToWaive:400}, {id:'H2',name:'Crystal Hall',hallCharges:80000,acCharges:30000,heatingCharges:25000,capacity:400,minGuestsToWaive:200} ],
+    menus:[
+      {id:'M1',name:'Royal Feast',pricePerHead:3500,starters:['Chicken Malai Boti','Seekh Kebab','Spring Rolls'],mainCourse:['Chicken Biryani','Mutton Karahi','Butter Naan','Dal Makhni'],desserts:['Gulab Jamun','Kheer','Jalebi'],drinks:['Soft drinks','Fresh juice','Kashmiri chai']},
+      {id:'M2',name:'Classic Dinner',pricePerHead:2500,starters:['Chicken Tikka','Fish Fry'],mainCourse:['Chicken Pulao','Beef Qorma','Tandoori Roti'],desserts:['Kheer','Fruit Chaat'],drinks:['Soft drinks','Water']}
+    ],
+    timeSlots:['Afternoon','Evening'] },
+  { id:'V002', name:'Emerald Marquee', tag:'Luxury', budgetCategory:'Luxury',
+    description:'A sprawling open-air marquee framed by gardens and fairy lights — made for celebrations that run late under the stars.',
+    location:'GT Road, Rawalpindi', city:'Rawalpindi', coordinates:{lat:33.581,lng:73.0482}, venueType:'Marquee',
+    eventTypes:['Shaadi','Birthday'], startingPrice:1800,
+    images:['https://images.unsplash.com/photo-1530023367847-a683933f4172?auto=format&fit=crop&w=1200&q=80','https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=80','https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=1200&q=80'],
+    amenities:['Parking','Stage setup','Lighting','Generator backup','Catering kitchen'],
+    halls:[ {id:'H3',name:'Main Marquee',hallCharges:100000,acCharges:60000,heatingCharges:45000,capacity:1000,minGuestsToWaive:500}, {id:'H4',name:'Side Hall',hallCharges:50000,acCharges:20000,heatingCharges:15000,capacity:300,minGuestsToWaive:150} ],
+    menus:[
+      {id:'M3',name:'Grand Dastarkhan',pricePerHead:2800,starters:['Chapli Kebab','Chicken Wings','Samosa'],mainCourse:['Kabuli Pulao','Nihari','Chicken Handi','Garlic Naan'],desserts:['Ras Malai','Gajar ka Halwa'],drinks:['Lassi','Rooh Afza','Soft drinks']},
+      {id:'M4',name:'Budget Feast',pricePerHead:1800,starters:['Pakora','Chana Chaat'],mainCourse:['Chicken Biryani','Mixed Vegetable','Roti'],desserts:['Seasonal fruit'],drinks:['Soft drinks']}
+    ],
+    timeSlots:['Afternoon','Evening'] },
+  { id:'V003', name:'Jasmine Garden Lawn', tag:'Elegant', budgetCategory:'Standard',
+    description:'A manicured garden lawn with fountains and fairy lights — intimate mehndi evenings and family gatherings.',
+    location:'Bahria Town, Rawalpindi', city:'Rawalpindi', coordinates:{lat:33.526,lng:73.089}, venueType:'Lawn',
+    eventTypes:['Shaadi','Birthday','Corporate'], startingPrice:1500,
+    images:['https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=1200&q=80','https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1200&q=80','https://images.unsplash.com/photo-1478146059778-26028b07395a?auto=format&fit=crop&w=1200&q=80'],
+    amenities:['Open parking','Fairy lights','Sound system','Food stalls area','Kids play area'],
+    halls:[ {id:'H5',name:'Garden Pavilion',hallCharges:60000,acCharges:0,heatingCharges:30000,capacity:500,minGuestsToWaive:250} ],
+    menus:[
+      {id:'M5',name:'Garden Special',pricePerHead:2200,starters:['BBQ Platter','Dahi Baray'],mainCourse:['Chicken Biryani','Seekh Kebab','Naan'],desserts:['Kulfi','Kheer'],drinks:['Lemon water','Soft drinks','Doodh patti']}
+    ],
+    timeSlots:['Evening'] }
+];
+
+const SINGLE_DISH_MENU = {
+  starters:{ limit:3, items:[{name:'Fresh Green Salad',type:'select'},{name:'Chana Salad',type:'select'},{name:'Russian Salad',type:'select'},{name:'Red Beans Salad',type:'select'}] },
+  mainCourse:{ items:[
+    {name:'Chicken Qorma / Chicken Karahi / Beef Qorma / Mutton Qorma / Mutton Qunna',type:'slash'},
+    {name:'Chicken Pulao / Chicken Biryani / Beef Yakhni Pulao / Beef Kabuli Pulao / Mutton Biryani',type:'slash'},
+    {name:'Assorted Naan',type:'fixed'} ] },
+  desserts:{ items:[{name:'Kheer / Zarda / Custard',type:'slash'}] },
+  drinks:{ items:[{name:'Mineral Water',type:'fixed'},{name:'Cold Drinks / Kehwa / Green Tea',type:'slash'}] },
+  sides:{ limit:3, items:[{name:'Chutney',type:'select'},{name:'Raita',type:'select'},{name:'Sauces',type:'select'}] }
+};
+
+const MULTIPLE_DISH_MENU = {
+  'Starters & Appetizers': { _totalLimit:3,
+    'BBQ (Live Station)':{limit:2,items:['Chicken Malai Boti','Chicken Tikka Boti','Chicken Rashmi Kabab','Beef Seekh Kabab','Mutton Chops','Chicken Angara Boti','Turkish Kabab']},
+    'Crunchy / Fried':{limit:2,items:['Finger Fish with Tartar Sauce','Chicken Tempura','Crispy Chicken Strips','Chicken Cheese Balls','Peri Bites','Spring Rolls','Mini Samosas']},
+    'Soups (Seasonal)':{limit:1,items:['Hot & Sour Soup','Chicken Corn Soup','Cream of Mushroom']},
+    'Street Food (Live)':{limit:1,items:['Gol Gappay','Dahi Bhallay','Chana Chaat']} },
+  'Main Course': {
+    'Rice Dishes':{limit:2,items:['Chicken Sindhi Biryani','Mutton Yakhni Pulao','Beef Kabuli Pulao','Egg Fried Rice','Mutton Dehli Biryani','Afghani Pulao']},
+    'Traditional Gravies':{limit:3,items:['Chicken Qorma (Badami)','Mutton Kunna','Chicken White Karahi','Beef Nihari','Chicken Makhani Handi','Mutton Shahi Qorma','Chicken Ginger']},
+    'Continental / Asian Fusion':{limit:2,items:['Chicken Manchurian','Chicken Chow Mein','Alfredo Pasta (Live Station)','Chicken Cashew Nut','Beef Chilli Dry']},
+    'Vegetables & Lentils':{limit:1,items:['Palak Paneer','Mix Vegetable Saute','Daal Makhani (Mian Ji Style)','Lahori Channay','Aloo Achari']},
+    'Live Tandoor (Assorted Naan)':{limit:3,items:['Roghni Naan','Garlic Naan','Kalonji Naan','Kandhari Naan','Live Paratha / Puri']} },
+  'Salads & Accompaniments': {
+    'Salad Bar':{limit:4,items:['Russian Salad','Apple Cabbage Salad','Macaroni Salad','Pasta Salad','Fresh Green Salad','Red Beans Salad','Kachumar Salad']},
+    'Sauces & Raita':{limit:3,items:['Mint Raita','Zeera Raita','Plum Chutney (Aloo Bukhara)','BBQ Sauce','Tamarind (Imli) Chutney']} },
+  'Desserts': {
+    'Hot Desserts':{limit:1,items:['Gulab Jamun','Gajar ka Halwa (Seasonal)','Shahi Tukray','Live Jalebi','Suji ka Halwa']},
+    'Cold Desserts':{limit:2,items:['Shahi Kheer','Thooti (Pot Kheer)','Ras Malai','Lab-e-Shireen','Fruit Trifle','Caramel Crunch Ice Cream','Kulfa Falooda']} },
+  'Drinks': {
+    'Cold':{limit:2,items:['Mineral Water','Assorted Soft Drinks','Mint Margarita','Fresh Lime','Seasonal Juices']},
+    'Hot (Post-Meal)':{limit:1,items:['Kashmiri Tea (Pink Tea)','Peshawari Kehwa','Mixed Tea','Coffee Station']} }
+};
+
+/* ---------- navigation ---------- */
+function showScreen(id) {
+  const next = $('screen-' + id);
+  if (!next) return;
+  const current = document.querySelector('.screen.active');
+  if (current === next) { next.scrollTop = 0; return; }
+  if (current) {
+    current.classList.remove('active');
+    current.classList.add('is-exiting');
+    clearTimeout(current._exitTimer);
+    current._exitTimer = setTimeout(() => current.classList.remove('is-exiting'), 700);
+  }
+  next.classList.remove('is-exiting');
+  next.scrollTop = 0;
+  requestAnimationFrame(() => next.classList.add('active'));
+  if (id !== 'welcome') pauseWelcomeVideo();
+  if (id !== 'venueDisplay') stopVenueBackground();
+  animateIn(next);
+}
+
+function goToStep(step) {
+  if (currentStep === 'venueDisplay' && step !== 'venueDisplay') closeDetails();
+  currentStep = step;
+  showScreen(step);
+  updateChrome();
+  history.pushState({ step }, '', '');
+  if (step === 'confirmation') buildConfirmation();
+  if (step === 'loading') startLoading();
+}
+
+function goBack() {
+  const details = $('screen-venueDetails');
+  if (details && details.classList.contains('open')) { closeDetails(); return; }
+  const open = document.querySelector('.overlay.open');
+  if (open) { open.classList.remove('open'); return; }
+  if (updatingSinglePref) { updatingSinglePref = null; goToStep('confirmation'); return; }
+  if (currentStep === 'myBookings' || currentStep === 'noVenues') { startOver(); return; }
+  if (currentStep === 'confirmation') { const f = stepFlow(); goToStep(f[f.length - 1]); return; }
+  const flow = stepFlow();
+  const i = flow.indexOf(currentStep);
+  if (i > 0) { goToStep(flow[i - 1]); return; }
+  if (i === 0) startOver();
+}
+
+window.addEventListener('popstate', () => {
+  if (currentStep === 'welcome') return;
+  const details = $('screen-venueDetails');
+  if (details && details.classList.contains('open')) { closeDetails(); return; }
+  const open = document.querySelector('.overlay.open');
+  if (open) { open.classList.remove('open'); return; }
+  goBack();
+});
+
+function updateChrome() {
+  const showBack = currentStep !== 'welcome' && currentStep !== 'loading' && currentStep !== 'bookingSuccess' && currentStep !== 'venueDisplay' && currentStep !== 'welcomeClient';
+  $('backBtn').style.display = showBack ? 'flex' : 'none';
+  const num = stepIndex(currentStep);
+  if (num && !updatingSinglePref) {
+    $('stepPill').style.display = 'block';
+    $('stepNum').textContent = num;
+    $('stepTotal').textContent = stepTotal();
+  } else $('stepPill').style.display = 'none';
+  document.querySelectorAll('.js-step-label').forEach((el) => {
+    const step = el.dataset.step;
+    const i = stepIndex(step);
+    if (i) el.textContent = 'Step ' + i + ' of ' + stepTotal() + ' — ' + STEP_LABELS[step];
+  });
+}
+
+function finishPreferenceStep(step) {
+  if (updatingSinglePref) { updatingSinglePref = null; goToStep('confirmation'); return; }
+  const flow = stepFlow().concat(['confirmation']);
+  const idx = flow.indexOf(step);
+  if (idx >= 0 && idx < flow.length - 1) goToStep(flow[idx + 1]);
+}
+
+function startOver() {
+  prefs = {}; selections = {}; currentStep = 'welcome'; updatingSinglePref = null;
+  currentGuests = 200; currentDistance = 15; filteredVenues = []; currentVenueIdx = 0;
+  bookedVenuesInSession = []; clientInfo = null;
+  $('guestTrack').value = 200; onGuests(200);
+  $('distTrack').value = 15; onDistance(15);
+  $('dateNotDecided').checked = false;
+  $('locNextBtn').disabled = true;
+  $('dateNextBtn').disabled = true;
+  $('locStatus').classList.add('hidden');
+  $('manualLocSection').classList.add('hidden');
+  document.querySelectorAll('.city-chip').forEach((c) => c.classList.remove('bg-maroon','text-ivory','border-maroon'));
+  closeDetails();
+  showScreen('welcome');
+  updateChrome();
+}
+
+/* ---------- choice panels ---------- */
+const EVENT_TYPES = [
+  { name:'Shaadi', sub:'Wedding celebrations', bg:'https://raw.githubusercontent.com/widestarpk/home/refs/heads/main/venues/images/shaadi.webp' },
+  { name:'Birthday', sub:'Birthday parties', bg:'https://raw.githubusercontent.com/widestarpk/home/refs/heads/main/venues/images/birthday.webp' },
+  { name:'Corporate', sub:'Corporate events', bg:'https://raw.githubusercontent.com/widestarpk/home/refs/heads/main/venues/images/corporate.webp' }
+];
+const SHAADI_SUBS = [
+  { name:'Engagement', sub:'The beginning', bg:'https://raw.githubusercontent.com/widestarpk/home/refs/heads/main/venues/images/engagement.webp' },
+  { name:'Mehndi', sub:'Colour & dhol', bg:'https://raw.githubusercontent.com/widestarpk/home/refs/heads/main/venues/images/mehndi.webp' },
+  { name:'Baraat', sub:'The procession', bg:'https://raw.githubusercontent.com/widestarpk/home/refs/heads/main/venues/images/baraat.webp' },
+  { name:'Walima', sub:'The reception', bg:'https://raw.githubusercontent.com/widestarpk/home/refs/heads/main/venues/images/walima.webp' }
+];
+const VENUE_TYPES = [
+  { name:'Banquet Hall', sub:'Indoor elegance', bg:'https://raw.githubusercontent.com/widestarpk/home/refs/heads/main/venues/images/hall.webp' },
+  { name:'Marquee', sub:'Grand open-air', bg:'https://raw.githubusercontent.com/widestarpk/home/refs/heads/main/venues/images/marquee.webp' },
+  { name:'Lawn', sub:'Garden serenity', bg:'https://raw.githubusercontent.com/widestarpk/home/refs/heads/main/venues/images/lawn.webp' }
+];
+const BUDGETS = [
+  { name:'Economy', sub:'Below PKR 100,000', bg:'https://raw.githubusercontent.com/widestarpk/home/refs/heads/main/venues/images/economy.webp' },
+  { name:'Standard', sub:'PKR 100,000 – 250,000', bg:'https://raw.githubusercontent.com/widestarpk/home/refs/heads/main/venues/images/standard.webp' },
+  { name:'Premium', sub:'PKR 250,000 – 500,000', bg:'https://raw.githubusercontent.com/widestarpk/home/refs/heads/main/venues/images/premium.webp' },
+  { name:'Luxury', sub:'Above PKR 500,000', bg:'https://raw.githubusercontent.com/widestarpk/home/refs/heads/main/venues/images/luxury.webp' }
+];
+
+function panelHTML(item, index, action) {
+  return '<div class="panel" onclick="' + action + '"><div class="panel-bg" style="background-image:url(\'' + item.bg + '\')"></div>' +
+    '<div class="panel-veil"></div><div class="panel-chosen"></div>' +
+    '<div class="relative z-10 flex h-full flex-col justify-end px-6 pb-6 pt-10">' +
+    '<p class="text-[9.5px] font-medium uppercase tracking-[0.24em] text-gold-soft/80">0' + (index + 1) + '</p>' +
+    '<h3 class="mt-1 font-display text-[30px] font-light leading-tight text-white">' + item.name + '</h3>' +
+    '<p class="mt-0.5 text-[11.5px] tracking-[0.06em] text-white/60">' + (item.sub || '') + '</p></div></div>';
+}
+
+function buildPanels() {
+  $('eventPanels').innerHTML = EVENT_TYPES.map((t, i) => panelHTML(t, i, "selectEventType('" + t.name + "')")).join('');
+  $('shaadiPanels').innerHTML = SHAADI_SUBS.map((t, i) => panelHTML(t, i, "selectShaadiSub('" + t.name + "')")).join('');
+  $('venueTypePanels').innerHTML = VENUE_TYPES.map((t, i) => panelHTML(t, i, "selectVenueType('" + t.name + "')")).join('');
+  $('budgetPanels').innerHTML = BUDGETS.map((t, i) => panelHTML(t, i, "selectBudgetPanel('" + t.name + "')")).join('');
+  ['#eventPanels', '#shaadiPanels', '#venueTypePanels', '#budgetPanels'].forEach((sel) => staggerIn(document.querySelectorAll(sel + ' .panel')));
+}
+
+function selectEventType(type) {
+  prefs.eventType = type;
+  if (type !== 'Shaadi') prefs.shaadiSubType = null;
+  if (updatingSinglePref) {
+    if (type === 'Shaadi') { updatingSinglePref = 'shaadiSubType'; goToStep('shaadiSubType'); }
+    else { updatingSinglePref = null; goToStep('confirmation'); }
+    return;
+  }
+  goToStep(type === 'Shaadi' ? 'shaadiSubType' : 'eventDate');
+}
+function selectShaadiSub(sub) {
+  prefs.shaadiSubType = sub;
+  if (updatingSinglePref) { updatingSinglePref = null; goToStep('confirmation'); return; }
+  goToStep('eventDate');
+}
+function selectVenueType(type) {
+  prefs.venueType = type;
+  if (updatingSinglePref) { updatingSinglePref = null; goToStep('confirmation'); return; }
+  goToStep('location');
+}
+function selectBudgetPanel(cat) {
+  prefs.budgetCategory = cat;
+  if (updatingSinglePref) { updatingSinglePref = null; goToStep('confirmation'); return; }
+  finishPreferenceStep('budget');
+}
+
+/* ---------- calendar ---------- */
+function renderCalendar() {
+  const firstDay = new Date(calYear, calMonth, 1).getDay();
+  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+  const today = new Date();
+  const arrow = (dir, path) => '<button onclick="shiftMonth(' + dir + ')" class="flex h-9 w-9 items-center justify-center rounded-full border border-ink/10 text-ink/50 transition hover:border-gold hover:text-maroon">' +
+    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="' + path + '"/></svg></button>';
+  let html = '<div class="flex items-center justify-between">' + arrow(-1, 'M15 18l-6-6 6-6') +
+    '<p class="font-display text-[18px] text-ink">' + MONTHS[calMonth] + ' ' + calYear + '</p>' + arrow(1, 'M9 6l6 6-6 6') + '</div><div class="cal-grid mt-3">';
+
+  ['S','M','T','W','T','F','S'].forEach((d) => { html += '<div class="cal-dow">' + d + '</div>'; });
+  for (let i = 0; i < firstDay; i++) html += '<div></div>';
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dateStr = calYear + '-' + String(calMonth + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+    const isPast = new Date(calYear, calMonth, d) < new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    const blocked = unavailableDates.find((u) => u.date === dateStr);
+    const isToday = today.getDate() === d && today.getMonth() === calMonth && today.getFullYear() === calYear;
+    let cls = 'cal-day';
+    if (isPast) cls += ' past';
+    else if (blocked) cls += ' blocked';
+    if (isToday) cls += ' today';
+    if (prefs.eventDate === dateStr) cls += ' selected';
+    if (isPast) html += '<div class="' + cls + '">' + d + '</div>';
+    else if (blocked) html += '<div class="' + cls + '" onclick="showDateNote(\'' + dateStr + '\',\'' + blocked.reason.replace(/'/g, "\\'") + '\')">' + d + '</div>';
+    else html += '<div class="' + cls + '" onclick="selectDate(\'' + dateStr + '\')">' + d + '</div>';
+  }
+  $('calendar').innerHTML = html + '</div>';
+}
+
+function shiftMonth(delta) {
+  calMonth += delta;
+  if (calMonth < 0) { calMonth = 11; calYear--; }
+  if (calMonth > 11) { calMonth = 0; calYear++; }
+  renderCalendar();
+}
+function showDateNote(date, reason) {
+  const note = $('dateNote');
+  note.textContent = date + ' — ' + reason;
+  note.classList.remove('hidden');
+  animateIn(note);
+}
+function selectDate(dateStr) {
+  prefs.eventDate = dateStr; prefs.dateNotDecided = false;
+  $('dateNotDecided').checked = false;
+  $('calendarWrap').style.opacity = '1';
+  $('calendarWrap').style.pointerEvents = 'auto';
+  $('dateNote').classList.add('hidden');
+  renderCalendar();
+  $('dateNextBtn').disabled = false;
+}
+function toggleDateNotDecided(checked) {
+  if (checked) {
+    prefs.eventDate = 'Not decided yet'; prefs.dateNotDecided = true;
+    $('calendarWrap').style.opacity = '.35';
+    $('calendarWrap').style.pointerEvents = 'none';
+    $('dateNextBtn').disabled = false;
+  } else {
+    prefs.eventDate = null; prefs.dateNotDecided = false;
+    $('calendarWrap').style.opacity = '1';
+    $('calendarWrap').style.pointerEvents = 'auto';
+    $('dateNextBtn').disabled = true;
+  }
+}
+
+/* ---------- sliders ---------- */
+function paintRange(input) {
+  const pct = ((input.value - input.min) / (input.max - input.min)) * 100;
+  input.style.setProperty('--pct', pct + '%');
+}
+function onGuests(value) {
+  currentGuests = Number(value);
+  $('guestValue').textContent = currentGuests.toLocaleString();
+  paintRange($('guestTrack'));
+}
+function onDistance(value) {
+  currentDistance = Number(value);
+  $('distValue').textContent = currentDistance;
+  paintRange($('distTrack'));
+}
+function onGuestUpdate(value) {
+  guestUpdateValue = Math.round(Number(value) / 10) * 10;
+  $('guestUpdateValue').textContent = guestUpdateValue.toLocaleString();
+  paintRange($('guestUpdateTrack'));
+}
+function confirmGuests() {
+  prefs.guests = currentGuests;
+  if (currentGuests < 300) {
+    showWarning('<h3 class="font-display text-[22px] font-light text-ink">A small gathering</h3>' +
+      '<p class="mt-2 text-[13px] leading-relaxed text-ink/60">Under 300 guests, some venues add hall charges on top. Keep <span class="font-medium text-maroon">' + currentGuests + '</span> guests?</p>' +
+      '<div class="mt-5 space-y-2"><button onclick="closeOverlay(\'warningModal\');finishPreferenceStep(\'guests\')" class="w-full rounded-full bg-maroon py-3.5 text-[13.5px] font-medium text-ivory">Proceed with ' + currentGuests + '</button>' +
+      '<button onclick="closeOverlay(\'warningModal\')" class="w-full rounded-full border border-gold/70 py-3 text-[13px] font-medium text-maroon">Change guests</button></div>');
+  } else finishPreferenceStep('guests');
+}
+
+/* ---------- location ---------- */
+function usePreciseLocation() {
+  const status = $('locStatus');
+  status.classList.remove('hidden');
+  status.textContent = 'Locating you…';
+  if (!navigator.geolocation) { status.textContent = 'Location is not supported on this device — please select manually.'; return; }
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      prefs.coordinates = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+      prefs.locationMethod = 'precise'; prefs.city = null;
+      status.textContent = 'Location captured — ' + pos.coords.latitude.toFixed(4) + ', ' + pos.coords.longitude.toFixed(4);
+      $('locNextBtn').disabled = false;
+    },
+    () => { status.textContent = 'We could not get your location. Please select manually.'; },
+    { timeout: 10000 }
+  );
+}
+function showManualLocation() {
+  $('manualLocSection').classList.remove('hidden');
+  animateIn($('manualLocSection'));
+}
+function selectCity(city) {
+  prefs.city = city; prefs.locationMethod = 'manual'; prefs.coordinates = CITY_COORDS[city];
+  document.querySelectorAll('.city-chip').forEach((chip) => {
+    const active = chip.dataset.city === city;
+    chip.classList.toggle('bg-maroon', active);
+    chip.classList.toggle('text-ivory', active);
+    chip.classList.toggle('border-maroon', active);
+  });
+  $('areaLabel').textContent = 'Choose your area';
+  prefs.area = null;
+  $('locNextBtn').disabled = true;
+  openAreaSheet();
+}
+function openAreaSheet() {
+  if (!prefs.city) { $('locStatus').classList.remove('hidden'); $('locStatus').textContent = 'Pick a city first.'; return; }
+  $('areaSheetTitle').textContent = 'Select area in ' + prefs.city;
+  $('areaSearch').value = '';
+  renderAreas('');
+  $('areaModal').classList.add('open');
+}
+function closeAreaSheet() { $('areaModal').classList.remove('open'); }
+function renderAreas(query) {
+  const areas = (CITY_AREAS[prefs.city] || []).filter((a) => a.name.toLowerCase().includes(query.toLowerCase()));
+  $('areaList').innerHTML = areas.length
+    ? areas.map((a) => '<button onclick="selectArea(\'' + a.name.replace(/'/g, "\\'") + '\',' + a.lat + ',' + a.lng + ')" class="flex w-full items-center justify-between rounded-xl border border-ink/10 bg-white px-4 py-2.5 text-left text-[13px] text-ink/70 transition hover:border-gold hover:text-maroon">' + a.name + '</button>').join('')
+    : '<p class="py-6 text-center text-[12.5px] text-ink/40">No matching area.</p>';
+}
+function filterAreas(q) { renderAreas(q); }
+function selectArea(name, lat, lng) {
+  prefs.coordinates = { lat, lng }; prefs.area = name;
+  $('areaLabel').textContent = name;
+  closeAreaSheet();
+  const status = $('locStatus');
+  status.classList.remove('hidden');
+  status.textContent = 'Selected — ' + prefs.city + ' · ' + name;
+  $('locNextBtn').disabled = false;
+}
+
+/* ---------- confirmation ---------- */
+function buildConfirmation() {
+  const rows = [
+    { label:'Event', value: prefs.eventType ? prefs.eventType + (prefs.shaadiSubType ? ' · ' + prefs.shaadiSubType : '') : 'Not set', step:'eventType' },
+    { label:'Date', value: prefs.eventDate || 'Not selected', step:'eventDate' },
+    { label:'Guests', value: prefs.guests ? prefs.guests.toLocaleString() : 'Not set', step:'guests' },
+    { label:'Budget', value: prefs.budgetCategory || 'Not set', step:'budget' },
+    { label:'Venue type', value: prefs.venueType || 'Not selected', step:'venueType' },
+    { label:'Location', value: prefs.city ? (prefs.area ? prefs.city + ' · ' + prefs.area : prefs.city) : (prefs.locationMethod === 'precise' ? 'Current location' : 'Not set'), step:'location' },
+    { label:'Max distance', value: prefs.maxDistance ? prefs.maxDistance + ' km' : 'Not set', step:'distance' }
+  ];
+  $('prefsSummary').innerHTML = rows.map((r) =>
+    '<button onclick="updateSinglePref(\'' + r.step + '\')" class="flex w-full items-center justify-between gap-4 rounded-2xl border border-ink/10 bg-white px-4 py-3.5 text-left transition hover:border-gold/70">' +
+    '<span class="text-[10px] uppercase tracking-[0.16em] text-ink/40">' + r.label + '</span>' +
+    '<span class="flex items-center gap-2"><span class="max-w-[11rem] truncate font-display text-[16px] text-maroon-deep">' + r.value + '</span>' +
+    '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F1824A" stroke-width="1.9"><path d="M9 6l6 6-6 6"/></svg></span></button>').join('');
+  staggerIn(Array.from($('prefsSummary').children));
+}
+
+function updateSinglePref(step) {
+  updatingSinglePref = step;
+  currentStep = step;
+  showScreen(step);
+  updateChrome();
+  history.pushState({ step }, '', '');
+  if (step === 'guests') { $('guestTrack').value = prefs.guests || 200; onGuests(prefs.guests || 200); }
+  if (step === 'distance') { $('distTrack').value = prefs.maxDistance || 15; onDistance(prefs.maxDistance || 15); }
+}
+
+function showUpdateModal() {
+  const options = [['Event type','eventType'],['Event date','eventDate'],['Number of guests','guests'],['Budget','budget'],['Venue type','venueType'],['Location','location'],['Max distance','distance']];
+  $('updateOptions').innerHTML = options.map(([label, step]) =>
+    '<button onclick="closeUpdateModal();updateSinglePref(\'' + step + '\')" class="w-full rounded-xl border border-ink/10 bg-white px-4 py-3 text-left text-[13.5px] text-ink/70 transition hover:border-gold hover:text-maroon">' + label + '</button>').join('');
+  openOverlay('updateModal');
+}
+function closeUpdateModal() { closeOverlay('updateModal'); }
+function goToConfirmFromVenueDisplay() {
+  ['venueUpdateBtn','venuePrevBtn','venueNextBtn'].forEach((id) => { $(id).style.display = 'none'; });
+  goToStep('confirmation');
+}
+
+/* ---------- overlays ---------- */
+function openOverlay(id) {
+  const target = $(id);
+  if (!target || target.classList.contains('open')) return;
+  document.querySelectorAll('.overlay.open').forEach((overlay) => {
+    if (overlay !== target) overlay.classList.remove('open');
+  });
+  target.classList.add('open');
+}
+function closeOverlay(id) {
+  if (id === 'screen-welcomeClient') { finishWelcomeClient(); return; }
+  const target = $(id);
+  if (target) target.classList.remove('open');
+}
+function ensureModalCloseButtons() {
+  document.querySelectorAll('.overlay').forEach((overlay) => {
+    const existingClose = overlay.querySelector('button.absolute.right-4.top-4, button.modal-close-btn');
+    if (existingClose) {
+      existingClose.classList.add('modal-close-btn');
+      if (!existingClose.getAttribute('aria-label')) existingClose.setAttribute('aria-label', 'Close dialog');
+      return;
+    }
+    const card = overlay.id === 'sendingModal' ? overlay : (overlay.querySelector('.sheet-card') || overlay);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'modal-close-btn';
+    button.setAttribute('aria-label', 'Close dialog');
+    button.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>';
+    button.addEventListener('click', () => {
+      if (overlay.id === 'screen-welcomeClient') { finishWelcomeClient(); return; }
+      if (overlay.id === 'screen-verification') {
+        const action = verifyCallback;
+        closeOverlay(overlay.id);
+        verifyCallback = null;
+        if (action === 'showVenues') goToStep('confirmation');
+        else { currentStep = 'welcome'; showScreen('welcome'); updateChrome(); startWelcomeVideo(); }
+        return;
+      }
+      closeOverlay(overlay.id);
+    });
+    card.appendChild(button);
+  });
+}
+function showWarning(html) { $('warningContent').innerHTML = html; openOverlay('warningModal'); }
+
+/* ---------- loading + verification ---------- */
+function startLoading() {
+  setTimeout(() => {
+    if (clientInfo) filterAndShowVenues();
+    else {
+      verifyCallback = 'showVenues';
+      $('verifyTitle').textContent = 'Client verification';
+      $('verifySubtitle').textContent = 'Enter your Client ID to see your matched venues.';
+      $('whatsappLink').href = WHATSAPP_URL;
+      openOverlay('screen-verification');
+    }
+  }, 1500);
+}
+
+async function verifyClient() {
+  if (verifyingClient) return;
+  verifyingClient = true;
+  const verifyButton = document.querySelector('#screen-verification button[onclick="verifyClient()"]');
+  if (verifyButton) { verifyButton.disabled = true; verifyButton.textContent = 'Verifying…'; }
+  $('verifyError').classList.add('hidden');
+  try {
+    // Wait for live client records to arrive before checking the entered ID.
+    await dataLoadPromise;
+    const id = $('clientIdInput').value.trim().toUpperCase();
+    const client = mockClients.find((c) => String(c.clientId || '').toUpperCase() === id);
+    if (!client) {
+      $('verifyError').textContent = 'That Client ID is not recognised. Try again.';
+      $('verifyError').classList.remove('hidden');
+      return;
+    }
+    clientInfo = client;
+    const nextAction = verifyCallback;
+    closeOverlay('screen-verification');
+
+    // Warm all matching media immediately while the welcome confirmation is shown.
+    if (nextAction === 'showVenues') venueAssetsPromise = preloadVenueAssets(venues);
+    // Start the booking request as soon as the Client ID is accepted, not after another click.
+    if (nextAction === 'myBookings') loadClientBookings(true);
+
+    showWelcomeClient(async () => {
+      if (nextAction === 'showVenues') await filterAndShowVenues(true);
+      else if (nextAction === 'myBookings') showMyBookingsDashboard(true);
+      verifyCallback = null;
+    });
+  } catch (error) {
+    $('verifyError').textContent = 'We could not complete verification. Please try again.';
+    $('verifyError').classList.remove('hidden');
+  } finally {
+    verifyingClient = false;
+    if (verifyButton) { verifyButton.disabled = false; verifyButton.textContent = 'Verify'; }
+  }
+}
+function finishWelcomeClient() {
+  if (welcomeClientTimer) { clearTimeout(welcomeClientTimer); welcomeClientTimer = null; }
+  const overlay = $('screen-welcomeClient');
+  if (overlay) overlay.classList.remove('open');
+  const callback = welcomeClientCallback;
+  welcomeClientCallback = null;
+  if (callback) callback();
+}
+
+function showWelcomeClient(callback) {
+  if (welcomeClientTimer) clearTimeout(welcomeClientTimer);
+  welcomeClientCallback = callback || null;
+  $('clientAvatar').textContent = clientInfo.name.charAt(0).toUpperCase();
+  $('clientWelcomeName').textContent = clientInfo.name;
+  openOverlay('screen-welcomeClient');
+  currentStep = 'welcomeClient';
+  welcomeClientTimer = setTimeout(finishWelcomeClient, 1500);
+}
+/* ---------- venue deck ---------- */
+async function filterAndShowVenues(assetsStarted = false) {
+  filteredVenues = venues.filter((v) => {
+    if (prefs.venueType && v.venueType !== prefs.venueType) return false;
+    if (prefs.eventType && Array.isArray(v.eventTypes) && !v.eventTypes.includes(prefs.eventType)) return false;
+    if (prefs.budgetCategory && v.budgetCategory && v.budgetCategory !== prefs.budgetCategory) return false;
+    if (prefs.coordinates && prefs.maxDistance && v.coordinates && haversine(prefs.coordinates, v.coordinates) > prefs.maxDistance) return false;
+    return true;
+  });
+  filteredVenues.forEach((v) => { v._distance = prefs.coordinates && v.coordinates ? haversine(prefs.coordinates, v.coordinates) : 0; });
+  if (!filteredVenues.length) {
+    showScreen('noVenues');
+    currentStep = 'noVenues';
+    updateChrome();
+    return;
+  }
+  if (!assetsStarted) venueAssetsPromise = preloadVenueAssets(filteredVenues);
+  try { await venueAssetsPromise; } catch (e) {}
+  currentVenueIdx = 0;
+  buildVenueSlides();
+  showScreen('venueDisplay');
+  currentStep = 'venueDisplay';
+  $('venueUpdateBtn').style.display = 'block';
+  updateVenueNav();
+  updateChrome();
+  requestAnimationFrame(() => startVenueBackground(0));
+}
+
+function isVenueBooked(venueId) { return bookedVenuesInSession.find((b) => b.venueId === venueId); }
+
+function venueMediaUrl(item) {
+  if (typeof item === 'string') return item.trim();
+  if (!item || typeof item !== 'object') return '';
+  return String(item.url || item.src || item.fileUrl || item.imageUrl || item.videoUrl || item.mediaUrl || '').trim();
+}
+function isVideoMedia(item, url) {
+  const type = item && typeof item === 'object' ? String(item.type || item.mediaType || item.mimeType || '') : '';
+  return /video/i.test(type) || /\.(mp4|webm|ogg)(?:[?#].*)?$/i.test(url || '');
+}
+function getVenueMedia(venue) {
+  const result = [], seen = new Set();
+  const add = (item, forcedType) => {
+    const url = venueMediaUrl(item);
+    if (!url || seen.has(url)) return;
+    seen.add(url);
+    result.push({ url, type: forcedType || (isVideoMedia(item, url) ? 'video' : 'image'), alt: item && typeof item === 'object' ? item.alt || venue.name : venue.name });
+  };
+  const gallery = Array.isArray(venue.gallery) ? venue.gallery : (Array.isArray(venue.media) ? venue.media : null);
+  if (gallery) gallery.forEach((item) => add(item));
+  (Array.isArray(venue.images) ? venue.images : (typeof venue.images === 'string' ? venue.images.split('|') : [])).forEach((item) => add(item));
+  (Array.isArray(venue.videos) ? venue.videos : (venue.videos ? [venue.videos] : [])).forEach((item) => add(item, 'video'));
+  [venue.videoUrl, venue.backgroundVideoUrl, venue.coverVideoUrl, venue.galleryVideoUrl].forEach((url) => add(url, 'video'));
+  return result;
+}
+function escapeHTML(value) {
+  return String(value == null ? '' : value).replace(/[&<>"']/g, (ch) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function preloadVenueAssets(list) {
+  const urls = new Set();
+  (list || []).forEach((venue) => getVenueMedia(venue).forEach((item) => urls.add(item.url)));
+  const tasks = Array.from(urls).map((url) => new Promise((resolve) => {
+    if (window.__venuePreloadCache && window.__venuePreloadCache.has(url)) { resolve(); return; }
+    if (!window.__venuePreloadCache) window.__venuePreloadCache = new Map();
+    const done = () => { window.__venuePreloadCache.set(url, true); resolve(); };
+    if (isVideoMedia(null, url)) {
+      const video = document.createElement('video');
+      video.preload = 'auto'; video.muted = true; video.playsInline = true;
+      video.onloadedmetadata = done; video.onerror = done;
+      video.src = url; video.load();
+      setTimeout(done, 6500);
+    } else {
+      const img = new Image(); img.decoding = 'async';
+      img.onload = done; img.onerror = done; img.src = url;
+      setTimeout(done, 9000);
+    }
+  }));
+  return Promise.all(tasks);
+}
+function buildVenueBackground(venue) {
+  const media = getVenueMedia(venue);
+  const video = media.find((item) => item.type === 'video');
+  if (video) return '<video class="venue-bg-video" data-venue-bg-video="true" src="' + escapeHTML(video.url) + '" muted loop playsinline preload="auto" aria-hidden="true"></video>';
+  const images = media.filter((item) => item.type === 'image');
+  if (!images.length) return '<div class="absolute inset-0 bg-gradient-to-br from-[#28170F] to-[#080605]"></div>';
+  return images.map((item, i) => '<img class="venue-bg-frame no-download ' + (i === 0 ? 'visible' : '') + '" src="' + escapeHTML(item.url) + '" alt="" draggable="false" loading="eager" decoding="async" oncontextmenu="return false">').join('');
+}
+
+function buildVenueSlides() {
+  const wrap = $('venueSlides');
+  wrap.innerHTML = filteredVenues.map((v, i) => {
+    const booked = isVenueBooked(v.id);
+    return '<div class="venue-slide absolute inset-0 overflow-hidden transition-opacity duration-700 ' + (i === 0 ? 'opacity-100' : 'pointer-events-none opacity-0') + '" id="vslide-' + i + '">' +
+      '<div class="absolute inset-0" data-venue-background="true">' + buildVenueBackground(v) + '</div>' +
+      '<div class="absolute inset-0" style="background:linear-gradient(to top,rgba(12,6,4,.97) 0%,rgba(23,12,6,.62) 42%,rgba(23,12,6,.28) 100%)"></div>' +
+      '<div class="venue-copy absolute inset-x-0 bottom-0 z-10 px-6 pb-[calc(env(safe-area-inset-bottom)+58px)]">' +
+      '<div class="flex items-center gap-2"><span class="rounded-full border border-gold/60 px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.18em] text-gold-soft">' + escapeHTML(v.tag || 'Venue') + '</span>' +
+      (booked ? '<span class="rounded-full bg-emerald px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.16em] text-white">Request sent</span>' : '') + '</div>' +
+      '<h2 class="font-venue mt-3 text-[clamp(42px,5vw,68px)] leading-[1.02] text-white">' + escapeHTML(v.name) + '</h2>' +
+      '<p class="mt-1 text-[13px] text-gold-soft">From ' + pkr(v.startingPrice) + ' <span class="text-white/40">/ head</span></p>' +
+      '<p class="mt-1 flex items-center gap-1.5 text-[11.5px] text-white/50"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 1114 0c0 4.8-7 11-7 11z"/></svg>' +
+      Number(v._distance || 0).toFixed(1) + ' km away · ' + escapeHTML(v.location || '') + '</p>' +
+      '<p class="mt-3 line-clamp-2 max-w-[40rem] text-[12.5px] leading-relaxed text-white/60">' + escapeHTML(v.description || '') + '</p>' +
+      '<button onclick="' + (booked ? 'showVenueBookedPopup(' + i + ')' : 'openDetails(' + i + ')') + '" class="mt-5 w-full max-w-[520px] rounded-full py-3.5 text-[13.5px] font-medium ' +
+      (booked ? 'border border-white/20 bg-white/10 text-white/70' : 'bg-gradient-to-r from-[#F1824A] to-[#C85A22] text-white shadow-[0_18px_40px_-18px_rgba(200,90,34,.6)]') + '">' +
+      (booked ? 'Request sent — view' : 'See details') + '</button></div></div>';
+  }).join('');
+
+  $('venueDots').innerHTML = filteredVenues.map((_, i) =>
+    '<button onclick="goToVenueSlide(' + i + ')" aria-label="Show venue ' + (i + 1) + '" class="h-1.5 rounded-full transition-all ' + (i === 0 ? 'w-6 bg-gold' : 'w-1.5 bg-white/30') + '"></button>').join('');
+
+  let startX = 0;
+  wrap.ontouchstart = (e) => { startX = e.touches[0].clientX; };
+  wrap.ontouchend = (e) => {
+    const diff = startX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) {
+      if (diff > 0 && currentVenueIdx < filteredVenues.length - 1) goToVenueSlide(currentVenueIdx + 1);
+      else if (diff < 0 && currentVenueIdx > 0) goToVenueSlide(currentVenueIdx - 1);
+    }
+  };
+}
+function stopVenueBackground() {
+  if (venueBgTimer) { clearInterval(venueBgTimer); venueBgTimer = null; }
+  document.querySelectorAll('.venue-bg-video').forEach((video) => video.pause());
+}
+function startVenueBackground(idx) {
+  stopVenueBackground();
+  const slide = $('vslide-' + idx);
+  if (!slide) return;
+  const video = slide.querySelector('[data-venue-bg-video]');
+  if (video) {
+    video.muted = true; video.loop = true; video.playsInline = true;
+    const play = () => { if ($('screen-venueDisplay').classList.contains('active')) video.play().catch(() => {}); };
+    if (video.readyState >= 2) play(); else video.addEventListener('canplay', play, { once: true });
+    return;
+  }
+  const frames = Array.from(slide.querySelectorAll('.venue-bg-frame'));
+  if (frames.length < 2) return;
+  let active = 0;
+  venueBgTimer = setInterval(() => {
+    frames[active].classList.remove('visible');
+    active = (active + 1) % frames.length;
+    frames[active].classList.add('visible');
+  }, 6500);
+}
+
+function updateVenueNav() {
+  const prev = $('venuePrevBtn'), next = $('venueNextBtn');
+  if (filteredVenues.length > 1) {
+    prev.style.display = 'flex'; next.style.display = 'flex';
+    prev.disabled = currentVenueIdx <= 0;
+    next.disabled = currentVenueIdx >= filteredVenues.length - 1;
+    prev.style.opacity = currentVenueIdx <= 0 ? '.3' : '1';
+    next.style.opacity = currentVenueIdx >= filteredVenues.length - 1 ? '.3' : '1';
+  } else { prev.style.display = 'none'; next.style.display = 'none'; }
+}
+
+function goToVenueSlide(idx) {
+  if (idx < 0 || idx >= filteredVenues.length) return;
+  document.querySelectorAll('.venue-slide').forEach((s, i) => {
+    s.classList.toggle('opacity-100', i === idx);
+    s.classList.toggle('opacity-0', i !== idx);
+    s.classList.toggle('pointer-events-none', i !== idx);
+  });
+  document.querySelectorAll('#venueDots button').forEach((d, i) => {
+    d.className = 'h-1.5 rounded-full transition-all ' + (i === idx ? 'w-6 bg-gold' : 'w-1.5 bg-white/30');
+  });
+  currentVenueIdx = idx;
+  updateVenueNav();
+  requestAnimationFrame(() => startVenueBackground(idx));
+}
+
+function showVenueBookedPopup(idx) {
+  const v = filteredVenues[idx];
+  const booked = isVenueBooked(v.id);
+  currentBookedPopupVenue = { venue: v, booking: booked, idx };
+  $('venueBookedMsg').innerHTML = 'A request for <span class="font-medium text-maroon">' + v.name + '</span> is already with our team' +
+    (booked && booked.bookingId ? ' (' + booked.bookingId + ')' : '') + '.';
+  $('venueBookedUpdateBtn').style.display = booked && booked.status === 'New Request' ? 'block' : 'none';
+  openOverlay('venueBookedModal');
+}
+function closeVenueBookedModal() { closeOverlay('venueBookedModal'); currentBookedPopupVenue = null; }
+function handleVenueBookedUpdate() {
+  const popup = currentBookedPopupVenue;
+  closeVenueBookedModal();
+  if (popup && popup.booking && popup.booking.status === 'New Request') openDetails(popup.idx);
+}
+function handleVenueBookedCancel() {
+  const popup = currentBookedPopupVenue;
+  closeVenueBookedModal();
+  if (!popup) return;
+  const clientId = clientInfo ? clientInfo.clientId : 'N/A';
+  const bookingId = popup.booking ? popup.booking.bookingId : 'N/A';
+  window.open('https://wa.me/' + CANCEL_WHATSAPP_NUM + '?text=' + encodeURIComponent('Hello! My Client ID is ' + clientId + '. I would like to cancel the booking request ' + bookingId + '.'), '_blank');
+}
+
+/* ---------- details ---------- */
+function openDetails(idx) {
+  const v = filteredVenues[idx];
+  if (!v) return;
+  const detailsSheet = $('screen-venueDetails');
+  if (detailsSheet.classList.contains('open') && currentDetailVenue && currentDetailVenue.id === v.id) return;
+  currentDetailVenue = v;
+  selections = { venueId: v.id, menuType: v.menus && v.menus.length ? 'premade' : 'custom', acHeating:'none', customMenuItems: [], customMenuSubType: null, selectedMenuId: null };
+  detailGalleryIdx = 0;
+  const hasPremade = v.menus && v.menus.length > 0;
+  const galleryMedia = getVenueMedia(v);
+  if (!galleryMedia.length) galleryMedia.push({ url: '', type: 'image', alt: v.name });
+  const rule = (label) => '<div class="mt-7 flex items-center gap-3"><p class="text-[10px] font-medium uppercase tracking-[0.2em] text-gold-deep">' + label + '</p><span class="h-px flex-1 hairline"></span></div>';
+
+  let html = '<div class="gallery" id="detailGallery"><div id="detailMediaStage">' + galleryMediaMarkup(galleryMedia[0]) + '</div>' +
+    '<div class="absolute left-0 top-0 z-10 flex h-full w-full items-center justify-between px-3">' +
+    '<button onclick="galleryPrev()" aria-label="Previous gallery item" class="flex h-9 w-9 items-center justify-center rounded-full bg-black/30 text-white backdrop-blur-md"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>' +
+    '<button onclick="galleryNext()" aria-label="Next gallery item" class="flex h-9 w-9 items-center justify-center rounded-full bg-black/30 text-white backdrop-blur-md"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div>' +
+    '<div class="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 gap-1.5" id="galleryDots">' +
+    galleryMedia.map((_, i) => '<button onclick="galleryGo(' + i + ')" aria-label="Go to gallery item ' + (i + 1) + '" class="h-1.5 rounded-full transition-all ' + (i === 0 ? 'w-5 bg-gold' : 'w-1.5 bg-white/50') + '"></button>').join('') +
+    '</div></div><div class="px-5 pt-6">' +
+    '<div class="flex items-center gap-2"><span class="rounded-full border border-gold/50 px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.18em] text-gold-deep">' + escapeHTML(v.tag || 'Venue') + '</span>' +
+    '<span class="text-[10.5px] uppercase tracking-[0.14em] text-ink/40">' + escapeHTML(v.venueType || '') + '</span></div>' +
+    '<h1 class="font-venue mt-2.5 text-[42px] leading-[1.05] text-ink">' + escapeHTML(v.name) + '</h1>' +
+    '<p class="mt-1.5 flex items-center gap-1.5 text-[12px] text-ink/50"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 1114 0c0 4.8-7 11-7 11z"/></svg>' + v.location + '</p>' +
+    '<p class="mt-3 text-[13px] leading-relaxed text-ink/60">' + v.description + '</p>';
+
+  html += rule('Amenities') + '<div class="mt-3 grid grid-cols-2 gap-2">' +
+    v.amenities.map((a) => '<div class="flex items-center gap-2 rounded-xl border border-ink/10 bg-white px-3 py-2.5 text-[11.5px] text-ink/70"><span class="h-1.5 w-1.5 rotate-45 bg-gold"></span>' + a + '</div>').join('') + '</div>' +
+    rule('Time slot') + '<div class="mt-3 grid grid-cols-2 gap-2" id="timeSlotsGrid">' +
+    v.timeSlots.map((t) => '<button data-slot="' + t + '" onclick="selectTimeSlot(\'' + t + '\',this)" class="select-slot rounded-2xl border border-ink/10 bg-white px-4 py-3.5 text-left transition">' +
+      '<span class="block font-display text-[17px] text-ink">' + t + '</span>' +
+      '<span class="mt-0.5 block text-[11px] text-ink/40">' + (t === 'Afternoon' ? '12:00 – 5:00 pm' : '6:00 – 11:00 pm') + '</span></button>').join('') + '</div>' +
+    rule('Hall <span class="normal-case tracking-normal text-ink/30">(optional)</span>') + '<div class="mt-3 space-y-2" id="hallsGrid">';
+
+  if (v.halls && v.halls.length) {
+    v.halls.forEach((h) => {
+      html += '<button data-hall="' + h.id + '" onclick="selectHall(\'' + h.id + '\')" class="select-hall w-full rounded-2xl border border-ink/10 bg-white px-4 py-3.5 text-left transition">' +
+        '<span class="block font-display text-[18px] text-ink">' + h.name + '</span>' +
+        '<span class="mt-1 block text-[11.5px] text-ink/50">Capacity ' + h.capacity + ' guests · hall ' + pkr(h.hallCharges) + '</span>' +
+        '<span class="mt-0.5 block text-[11.5px] text-ink/40">AC ' + (h.acCharges ? pkr(h.acCharges) : 'n/a') + ' · Heating ' + (h.heatingCharges ? pkr(h.heatingCharges) : 'n/a') + '</span>' +
+        '<span class="mt-1.5 block text-[10.5px] text-gold-deep">Min ' + h.minGuestsToWaive + ' guests to waive hall charges</span></button>';
+    });
+  } else {
+    html += '<p class="rounded-2xl border border-ink/10 bg-white px-4 py-5 text-center text-[12px] italic text-ink/40">Hall details for ' + v.name + ' are unavailable right now.</p>';
+  }
+
+  html += '</div>' + rule('Climate') + '<div class="mt-3 flex gap-2" id="acGroup">' +
+    ['none','ac','heating'].map((k) => '<button data-ac="' + k + '" onclick="selectAcHeating(\'' + k + '\',this)" class="ac-btn flex-1 rounded-full border px-3 py-2.5 text-[12px] transition ' + (k === 'none' ? 'border-gold bg-gold/10 text-maroon-deep' : 'border-ink/10 bg-white text-ink/50') + '">' + (k === 'none' ? 'None' : k === 'ac' ? 'AC' : 'Heating') + '</button>').join('') + '</div>' +
+    rule('Menu') + '<div class="mt-3 flex rounded-full border border-ink/10 bg-white p-1" id="menuTabs">' +
+    '<button data-tab="premade" onclick="showMenuTab(\'premade\',this)" class="menu-tab flex-1 rounded-full py-2 text-[12px] font-medium transition ' + (hasPremade ? 'bg-maroon text-ivory' : 'text-ink/30') + '">Pre-made</button>' +
+    '<button data-tab="custom" onclick="showMenuTab(\'custom\',this)" class="menu-tab flex-1 rounded-full py-2 text-[12px] font-medium transition ' + (hasPremade ? 'text-ink/50' : 'bg-maroon text-ivory') + '">Custom</button></div>' +
+    '<div id="menuContent" class="mt-3"></div>' + rule('Your proposal') +
+    '<div id="bookingSummary" class="mt-3 rounded-[22px] border border-ink/10 bg-white px-4 py-3"></div>' +
+    '<label class="mt-4 flex cursor-pointer items-start gap-3 rounded-2xl border border-ink/10 bg-white px-4 py-3.5">' +
+    '<input type="checkbox" id="understandCheck" onchange="selections.understood=this.checked" class="mt-0.5 h-4 w-4 accent-[#C85A22]">' +
+    '<span class="text-[11.5px] leading-relaxed text-ink/50">I understand this is a booking proposal, not a confirmed reservation, and our team will review it before contacting the venue.</span></label></div>';
+
+  $('detailsContent').innerHTML = html;
+  const scroller = $('screen-venueDetails').querySelector('.sheet-scroll');
+  if (scroller) scroller.scrollTop = 0;
+  $('screen-venueDetails').classList.add('open');
+  $('bookBar').style.display = 'block';
+  history.pushState({ step: 'venueDetails' }, '', '');
+  if (hasPremade) renderPremadeMenus(); else renderCustomPrompt(true);
+  updateSummary();
+
+  const gallery = $('detailGallery');
+  let gsx = 0;
+  gallery.ontouchstart = (e) => { gsx = e.touches[0].clientX; };
+  gallery.ontouchend = (e) => {
+    const diff = gsx - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 40) { if (diff > 0) galleryNext(); else galleryPrev(); }
+  };
+  bindDetailVideo();
+  staggerIn(Array.from($('detailsContent').children));
+}
+
+function closeDetails() {
+  $('screen-venueDetails').classList.remove('open');
+  $('bookBar').style.display = 'none';
+}
+
+/* ---------- gallery ---------- */
+function galleryMediaMarkup(item) {
+  if (!item || !item.url) return '<div class="absolute inset-0 grid place-items-center bg-blush text-[12px] text-ink/40">Image unavailable</div>';
+  if (item.type === 'video') {
+    return '<div class="gallery-video-wrap video-wrap" id="videoWrap">' +
+      '<video id="detailVideo" src="' + escapeHTML(item.url) + '" muted loop playsinline preload="auto" onclick="toggleVideoPlay()" oncontextmenu="return false"></video>' +
+      '<div class="v-ctrl"><div class="v-bar" id="vpBar" onclick="seekVideo(event)"><div class="v-fill" id="vpFill" style="width:0%"></div></div>' +
+      '<div class="mt-1 flex items-center gap-2"><button id="vPlayBtn" onclick="toggleVideoPlay()" aria-label="Pause video" title="Play / pause"><svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>' +
+      '<button onclick="toggleVideoMute()" title="Mute / unmute" aria-label="Toggle volume" id="vMuteBtn"><svg viewBox="0 0 24 24"><path d="M5 9v6h4l5 5V4L9 9H5zm11.5 3a4.5 4.5 0 00-2.5-4.03v8.05A4.5 4.5 0 0016.5 12z"/></svg></button>' +
+      '<span class="text-[10.5px] text-white/70" id="vTime">0:00 / 0:00</span>' +
+      '<button onclick="toggleVideoFullscreen()" class="ml-auto" title="Fullscreen" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg></button></div></div></div>';
+  }
+  return '<img class="no-download" src="' + escapeHTML(item.url) + '" alt="' + escapeHTML(item.alt || currentDetailVenue.name) + '" draggable="false" loading="eager" decoding="async" oncontextmenu="return false" onclick="zoomImage(this.src)">';
+}
+function bindDetailVideo() {
+  const video = $('detailVideo');
+  if (!video) return;
+  const updateOrientation = () => {
+    const wrap = $('videoWrap');
+    if (wrap) {
+      const portrait = video.videoHeight > video.videoWidth;
+      wrap.classList.toggle('portrait', portrait);
+      wrap.classList.toggle('landscape', !portrait);
+    }
+    updateVideoProgress();
+  };
+  video.ontimeupdate = updateVideoProgress;
+  video.onloadedmetadata = updateOrientation;
+  video.onplay = updateVideoPlayButton;
+  video.onpause = updateVideoPlayButton;
+  video.play().catch(() => {});
+}
+function galleryGo(idx) {
+  const media = getVenueMedia(currentDetailVenue || {});
+  if (!media.length) return;
+  detailGalleryIdx = (idx + media.length) % media.length;
+  const stage = $('detailMediaStage');
+  if (stage) stage.innerHTML = galleryMediaMarkup(media[detailGalleryIdx]);
+  document.querySelectorAll('#galleryDots button').forEach((d, i) => {
+    d.className = 'h-1.5 rounded-full transition-all ' + (i === detailGalleryIdx ? 'w-5 bg-gold' : 'w-1.5 bg-white/50');
+  });
+  bindDetailVideo();
+}
+function galleryNext() { galleryGo(detailGalleryIdx + 1); }
+function galleryPrev() { galleryGo(detailGalleryIdx - 1); }
+function zoomImage(src) {
+  if (!src) return;
+  $('zoomImg').src = src;
+  $('zoomOverlay').classList.add('open');
+}
+function closeZoom() { $('zoomOverlay').classList.remove('open'); }
+
+/* ---------- selections ---------- */
+function selectTimeSlot(slot, el) {
+  selections.timeSlot = slot;
+  document.querySelectorAll('#timeSlotsGrid .select-slot').forEach((c) => c.classList.remove('border-gold', 'bg-gold/10'));
+  el.classList.add('border-gold', 'bg-gold/10');
+  updateSummary();
+}
+
+function selectHall(hallId) {
+  const hall = currentDetailVenue.halls.find((h) => h.id === hallId);
+  if (hall && (prefs.guests || 0) < hall.minGuestsToWaive) {
+    showWarning('<h3 class="font-display text-[22px] font-light text-ink">Hall charges apply</h3>' +
+      '<p class="mt-2 text-[13px] leading-relaxed text-ink/60">With ' + prefs.guests + ' guests you are below the ' + hall.minGuestsToWaive + ' needed to waive this hall\'s ' + pkr(hall.hallCharges) + ' charge.</p>' +
+      '<div class="mt-5 space-y-2"><button onclick="closeOverlay(\'warningModal\');doSelectHall(\'' + hallId + '\')" class="w-full rounded-full bg-maroon py-3.5 text-[13.5px] font-medium text-ivory">Keep ' + prefs.guests + ' guests</button>' +
+      '<button onclick="closeOverlay(\'warningModal\');openGuestUpdateModal()" class="w-full rounded-full border border-gold/70 py-3 text-[13px] font-medium text-maroon">Update guests</button></div>');
+  } else doSelectHall(hallId);
+}
+
+function doSelectHall(hallId) {
+  selections.hallId = hallId;
+  document.querySelectorAll('#hallsGrid .select-hall').forEach((c) => c.classList.remove('border-gold', 'bg-gold/10'));
+  const target = document.querySelector('[data-hall="' + hallId + '"]');
+  if (target) target.classList.add('border-gold', 'bg-gold/10');
+  updateSummary();
+}
+
+function selectAcHeating(val, el) {
+  selections.acHeating = val;
+  document.querySelectorAll('.ac-btn').forEach((b) => { b.className = 'ac-btn flex-1 rounded-full border px-3 py-2.5 text-[12px] transition border-ink/10 bg-white text-ink/50'; });
+  el.className = 'ac-btn flex-1 rounded-full border px-3 py-2.5 text-[12px] transition border-gold bg-gold/10 text-maroon-deep';
+  updateSummary();
+}
+
+function openGuestUpdateModal() {
+  guestUpdateValue = prefs.guests || 200;
+  $('guestUpdateTrack').value = guestUpdateValue;
+  onGuestUpdate(guestUpdateValue);
+  openOverlay('guestUpdateModal');
+}
+function closeGuestUpdateModal() { closeOverlay('guestUpdateModal'); }
+function saveGuestUpdate() {
+  prefs.guests = guestUpdateValue;
+  currentGuests = guestUpdateValue;
+  $('guestTrack').value = guestUpdateValue;
+  onGuests(guestUpdateValue);
+  closeGuestUpdateModal();
+  updateSummary();
+}
+
+/* ---------- menus ---------- */
+function showMenuTab(type, el) {
+  const hasPremade = currentDetailVenue.menus && currentDetailVenue.menus.length > 0;
+  if (type === 'premade' && !hasPremade) { showPremadeUnavailablePopup(); return; }
+  selections.menuType = type;
+  selections.selectedMenuId = null;
+  selections.customMenuItems = [];
+  selections.customMenuSubType = null;
+  document.querySelectorAll('.menu-tab').forEach((t) => { t.className = 'menu-tab flex-1 rounded-full py-2 text-[12px] font-medium transition text-ink/50'; });
+  el.className = 'menu-tab flex-1 rounded-full py-2 text-[12px] font-medium transition bg-maroon text-ivory';
+  if (type === 'premade') renderPremadeMenus();
+  else { renderCustomPrompt(false); openOverlay('customMenuTypeModal'); }
+  updateSummary();
+}
+
+function renderPremadeMenus() {
+  const v = currentDetailVenue;
+  if (!v.menus || !v.menus.length) {
+    $('menuContent').innerHTML = '<p class="rounded-2xl border border-ink/10 bg-white px-4 py-5 text-center text-[12px] italic text-ink/40">No pre-made menus at the moment.</p>';
+    return;
+  }
+  $('menuContent').innerHTML = v.menus.map((m) =>
+    '<button data-menu="' + m.id + '" onclick="selectPremadeMenu(\'' + m.id + '\',this)" class="menu-card mb-2 w-full rounded-[22px] border border-ink/10 bg-white p-4 text-left transition hover:border-gold/60">' +
+    '<div class="flex items-baseline justify-between gap-2"><span class="font-display text-[19px] text-ink">' + m.name + '</span>' +
+    '<span class="shrink-0 text-[12.5px] font-medium text-maroon">' + pkr(m.pricePerHead) + '<span class="text-[10px] font-normal text-ink/40"> /head</span></span></div>' +
+    '<div class="mt-2.5 grid grid-cols-2 gap-x-3 gap-y-1.5">' +
+    [['Starters', m.starters],['Main', m.mainCourse],['Dessert', m.desserts],['Drinks', m.drinks]].map(([label, list]) =>
+      '<div><p class="text-[8.5px] uppercase tracking-[0.14em] text-gold-deep">' + label + '</p><p class="text-[11px] leading-snug text-ink/50">' + list.join(', ') + '</p></div>').join('') +
+    '</div></button>').join('');
+}
+
+function selectPremadeMenu(menuId, el) {
+  selections.selectedMenuId = menuId;
+  document.querySelectorAll('.menu-card').forEach((c) => c.classList.remove('border-gold', 'bg-gold/10'));
+  el.classList.add('border-gold', 'bg-gold/10');
+  updateSummary();
+}
+
+function renderCustomPrompt(noPremade) {
+  $('menuContent').innerHTML = '<div class="rounded-2xl border border-dashed border-gold/50 bg-white px-4 py-5 text-center">' +
+    '<p class="font-display text-[17px] text-ink">' + (noPremade ? 'Pre-made menus unavailable' : 'Build your own menu') + '</p>' +
+    '<p class="mt-1 text-[11.5px] leading-relaxed text-ink/50">' + (noPremade ? 'This venue quotes custom menus directly. Final pricing follows their review.' : 'Choose single or multiple dishes and pick exactly what you want.') + '</p>' +
+    '<button onclick="openOverlay(\'customMenuTypeModal\')" class="mt-3 rounded-full bg-maroon px-5 py-2.5 text-[12px] font-medium text-ivory">Choose menu style</button></div>';
+}
+
+function showPremadeUnavailablePopup() {
+  const name = currentDetailVenue ? currentDetailVenue.name : 'this venue';
+  $('premadeUnavailableMsg').innerHTML = 'Pre-made menus for <span class="font-medium text-maroon">' + name + '</span> aren\'t published yet. Build a custom menu instead — the venue quotes the final price after review.';
+  openOverlay('premadeUnavailableModal');
+}
+
+function selectCustomMenuType(type) {
+  closeOverlay('customMenuTypeModal');
+  selections.menuType = 'custom';
+  selections.customMenuSubType = type;
+  selections.customMenuItems = [];
+  document.querySelectorAll('.menu-tab').forEach((t) => {
+    t.className = 'menu-tab flex-1 rounded-full py-2 text-[12px] font-medium transition ' + (t.dataset.tab === 'custom' ? 'bg-maroon text-ivory' : 'text-ink/50');
+  });
+  if (type === 'single') renderSingleDishMenu(); else renderMultipleDishMenu();
+  updateSummary();
+}
+
+function renderSingleDishMenu() {
+  const items = selections.customMenuItems || [];
+  let html = '<p class="mb-2 text-[11px] uppercase tracking-[0.14em] text-gold-deep">Single dish menu</p>';
+  Object.entries(SINGLE_DISH_MENU).forEach(([key, cat]) => {
+    const label = key === 'mainCourse' ? 'Main course' : key.charAt(0).toUpperCase() + key.slice(1);
+    const picked = items.filter((i) => i.category === key && i.selType === 'select').length;
+    html += '<div class="mb-4"><p class="mb-2 text-[10px] uppercase tracking-[0.16em] text-ink/40">' + label + (cat.limit ? ' · ' + picked + '/' + cat.limit : '') + '</p><div class="grid grid-cols-2 gap-1.5">';
+    cat.items.forEach((item) => {
+      if (item.type === 'fixed') {
+        if (!items.some((i) => i.name === item.name)) items.push({ name: item.name, category: key, selType: 'fixed' });
+        html += '<div class="custom-item picked flex items-center justify-between">' + item.name + '<span class="text-[10px] text-gold-deep">included</span></div>';
+      } else if (item.type === 'slash') {
+        const options = item.name.split(' / ').map((o) => o.trim());
+        const chosen = items.find((i) => options.includes(i.name));
+        html += '<button onclick="openSlashChoice(\'' + encodeURIComponent(item.name) + '\',\'' + key + '\',\'' + label + '\')" class="custom-item ' + (chosen ? 'picked' : '') + ' col-span-2 flex items-center justify-between gap-2">' +
+          '<span class="truncate">' + (chosen ? chosen.name : 'Choose from ' + options.length + ' options') + '</span>' +
+          '<span class="shrink-0 text-[9.5px] uppercase tracking-[0.12em] ' + (chosen ? 'text-gold-deep' : 'text-maroon') + '">' + (chosen ? 'change' : 'pick') + '</span></button>';
+      } else {
+        const isPicked = items.some((i) => i.name === item.name && i.category === key);
+        const locked = cat.limit && picked >= cat.limit && !isPicked;
+        html += '<button ' + (locked ? 'disabled' : '') + ' onclick="toggleSingleDishSelect(\'' + item.name.replace(/'/g, "\\'") + '\',\'' + key + '\',' + (cat.limit || 0) + ')" class="custom-item ' + (isPicked ? 'picked' : '') + ' ' + (locked ? 'locked' : '') + '">' + item.name + '</button>';
+      }
+    });
+    html += '</div></div>';
+  });
+  $('menuContent').innerHTML = html;
+  selections.customMenuItems = items;
+}
+
+function toggleSingleDishSelect(name, categoryKey, limit) {
+  if (!selections.customMenuItems) selections.customMenuItems = [];
+  const idx = selections.customMenuItems.findIndex((i) => i.name === name && i.category === categoryKey);
+  if (idx > -1) selections.customMenuItems.splice(idx, 1);
+  else {
+    const count = selections.customMenuItems.filter((i) => i.category === categoryKey && i.selType === 'select').length;
+    if (limit && count >= limit) {
+      showWarning('<h3 class="font-display text-[22px] font-light text-ink">Limit reached</h3>' +
+        '<p class="mt-2 text-[13px] text-ink/60">You can pick up to <span class="font-medium text-maroon">' + limit + '</span> items here.</p>' +
+        '<button onclick="closeOverlay(\'warningModal\')" class="mt-4 w-full rounded-full bg-maroon py-3 text-[13px] font-medium text-ivory">OK</button>');
+      return;
+    }
+    selections.customMenuItems.push({ name, category: categoryKey, selType: 'select' });
+  }
+  renderSingleDishMenu();
+  updateSummary();
+}
+
+function openSlashChoice(encodedName, categoryKey, categoryLabel) {
+  const full = decodeURIComponent(encodedName);
+  const options = full.split(' / ').map((o) => o.trim());
+  const current = (selections.customMenuItems || []).find((i) => options.includes(i.name));
+  $('slashChoiceCategory').textContent = categoryLabel;
+  $('slashChoiceOptions').innerHTML = options.map((opt) => {
+    const active = current && current.name === opt;
+    return '<button onclick="resolveSlashChoice(\'' + encodeURIComponent(full) + '\',\'' + encodeURIComponent(opt) + '\',\'' + categoryKey + '\')" class="w-full rounded-xl border px-4 py-3 text-left text-[13px] transition ' +
+      (active ? 'border-gold bg-gold/10 font-medium text-maroon-deep' : 'border-ink/10 bg-white text-ink/70 hover:border-gold') + '">' + opt + '</button>';
+  }).join('');
+  openOverlay('slashChoiceModal');
+}
+
+function resolveSlashChoice(encodedFull, encodedChoice, categoryKey) {
+  const full = decodeURIComponent(encodedFull);
+  const choice = decodeURIComponent(encodedChoice);
+  const options = full.split(' / ').map((o) => o.trim());
+  selections.customMenuItems = (selections.customMenuItems || []).filter((i) => !options.includes(i.name));
+  selections.customMenuItems.push({ name: choice, category: categoryKey });
+  closeOverlay('slashChoiceModal');
+  renderSingleDishMenu();
+  updateSummary();
+}
+
+function countInSub(mainCat, subName) {
+  return (selections.customMenuItems || []).filter((i) => i.mainCategory === mainCat && i.subCategory === subName).length;
+}
+function countInMain(mainCat) {
+  return (selections.customMenuItems || []).filter((i) => i.mainCategory === mainCat).length;
+}
+
+function renderMultipleDishMenu() {
+  let html = '<p class="mb-2 text-[11px] uppercase tracking-[0.14em] text-gold-deep">Multiple dish menu</p>';
+  Object.entries(MULTIPLE_DISH_MENU).forEach(([mainCat, subCats]) => {
+    const totalLimit = subCats._totalLimit;
+    html += '<div class="mb-4 rounded-2xl border border-ink/10 bg-white p-3.5"><p class="font-display text-[17px] text-ink">' + mainCat + '</p>';
+    Object.entries(subCats).forEach(([subName, sub]) => {
+      if (subName === '_totalLimit') return;
+      const pickedHere = countInSub(mainCat, subName);
+      const limitReached = pickedHere >= sub.limit;
+      const totalReached = totalLimit ? countInMain(mainCat) >= totalLimit : false;
+      html += '<div class="mt-2.5"><div class="mb-1.5 flex items-center justify-between"><p class="text-[9.5px] uppercase tracking-[0.14em] text-ink/40">' + subName + '</p>' +
+        '<p class="text-[9.5px] ' + (limitReached ? 'text-[#DC2626]' : 'text-ink/30') + '">' + pickedHere + '/' + sub.limit + '</p></div><div class="grid grid-cols-2 gap-1.5">';
+      sub.items.forEach((item) => {
+        const picked = (selections.customMenuItems || []).some((i) => i.name === item && i.subCategory === subName);
+        const locked = !picked && (limitReached || totalReached);
+        html += '<button ' + (locked ? 'disabled' : '') + ' onclick="toggleMultiDishItem(\'' + item.replace(/'/g, "\\'") + '\',\'' + mainCat.replace(/'/g, "\\'") + '\',\'' + subName.replace(/'/g, "\\'") + '\',' + sub.limit + ',' + (totalLimit || 0) + ')" class="custom-item ' + (picked ? 'picked' : '') + ' ' + (locked ? 'locked' : '') + '">' + item + '</button>';
+      });
+      html += '</div></div>';
+    });
+    if (totalLimit) {
+      const total = countInMain(mainCat);
+      html += '<p class="mt-2 text-right text-[9.5px] ' + (total >= totalLimit ? 'text-[#DC2626]' : 'text-ink/30') + '">' + total + '/' + totalLimit + ' selected in this section</p>';
+    }
+    html += '</div>';
+  });
+  $('menuContent').innerHTML = html;
+}
+
+function toggleMultiDishItem(name, mainCat, subName, subLimit, totalLimit) {
+  if (!selections.customMenuItems) selections.customMenuItems = [];
+  const idx = selections.customMenuItems.findIndex((i) => i.name === name && i.subCategory === subName);
+  if (idx > -1) selections.customMenuItems.splice(idx, 1);
+  else {
+    if (countInSub(mainCat, subName) >= subLimit) {
+      showWarning('<h3 class="font-display text-[22px] font-light text-ink">Limit reached</h3>' +
+        '<p class="mt-2 text-[13px] text-ink/60">Up to <span class="font-medium text-maroon">' + subLimit + '</span> from ' + subName + '.</p>' +
+        '<button onclick="closeOverlay(\'warningModal\')" class="mt-4 w-full rounded-full bg-maroon py-3 text-[13px] font-medium text-ivory">OK</button>');
+      return;
+    }
+    if (totalLimit && countInMain(mainCat) >= totalLimit) {
+      showWarning('<h3 class="font-display text-[22px] font-light text-ink">Section limit</h3>' +
+        '<p class="mt-2 text-[13px] text-ink/60">Up to <span class="font-medium text-maroon">' + totalLimit + '</span> items across ' + mainCat + '.</p>' +
+        '<button onclick="closeOverlay(\'warningModal\')" class="mt-4 w-full rounded-full bg-maroon py-3 text-[13px] font-medium text-ivory">OK</button>');
+      return;
+    }
+    selections.customMenuItems.push({ name, category: 'custom', mainCategory: mainCat, subCategory: subName });
+  }
+  renderMultipleDishMenu();
+  updateSummary();
+}
+/* ---------- helpers ---------- */
+function haversine(c1, c2) {
+  const R = 6371, toRad = (x) => (x * Math.PI) / 180;
+  const dLat = toRad(c2.lat - c1.lat), dLng = toRad(c2.lng - c1.lng);
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(c1.lat)) * Math.cos(toRad(c2.lat)) * Math.sin(dLng / 2) ** 2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function animateIn(el, delay) {
+  if (!el || !window.Motion) return;
+  try { Motion.animate(el, { opacity: [0, 1], transform: ['translateY(14px)', 'translateY(0px)'] }, { duration: 0.55, delay: delay || 0, easing: [0.22, 1, 0.36, 1] }); } catch (e) {}
+}
+
+function staggerIn(list) {
+  if (!list || !list.length || !window.Motion) return;
+  try { Motion.animate(list, { opacity: [0, 1], transform: ['translateY(16px)', 'translateY(0px)'] }, { duration: 0.6, delay: Motion.stagger(0.07), easing: [0.22, 1, 0.36, 1] }); } catch (e) {}
+}
+
+/* ---------- summary ---------- */
+function computeTotals() {
+  const v = currentDetailVenue;
+  if (!v) return { menuCost: 0, total: 0, hall: null, menu: null, guests: 0, labels: [] };
+  const guests = prefs.guests || 0;
+  const hall = (v.halls || []).find((h) => h.id === selections.hallId) || null;
+  const menu = selections.menuType === 'premade' ? (v.menus || []).find((m) => m.id === selections.selectedMenuId) : null;
+  let menuCost = 0;
+  if (menu) menuCost = menu.pricePerHead * guests;
+  else if (selections.menuType === 'custom' && (selections.customMenuItems || []).length) {
+    const prices = (v.menus || []).map((m) => m.pricePerHead);
+    const avg = prices.length ? prices.reduce((s, p) => s + p, 0) / prices.length : 0;
+    menuCost = Math.round(avg) * guests;
+  }
+  let extra = 0;
+  const labels = [];
+  if (hall) {
+    if (guests < hall.minGuestsToWaive) { extra += hall.hallCharges; labels.push('Hall ' + pkr(hall.hallCharges)); }
+    if (selections.acHeating === 'ac' && hall.acCharges) { extra += hall.acCharges; labels.push('AC ' + pkr(hall.acCharges)); }
+    if (selections.acHeating === 'heating' && hall.heatingCharges) { extra += hall.heatingCharges; labels.push('Heating ' + pkr(hall.heatingCharges)); }
+  }
+  return { menuCost, total: menuCost + extra, hall, menu, guests, labels };
+}
+
+function updateSummary() {
+  const v = currentDetailVenue;
+  if (!v) return;
+  const t = computeTotals();
+  const isCustom = selections.menuType === 'custom';
+  const customCount = (selections.customMenuItems || []).length;
+  const menuLabel = t.menu ? t.menu.name + ' · ' + pkr(t.menu.pricePerHead) + '/head'
+    : isCustom ? (selections.customMenuSubType === 'multiple' ? 'Multiple dish' : selections.customMenuSubType === 'single' ? 'Single dish' : 'Custom') + (customCount ? ' · ' + customCount + ' items' : '')
+    : 'Not selected';
+  const row = (label, value, muted) => '<div class="summary-row"><span class="text-[11px] uppercase tracking-[0.1em] text-ink/40">' + label + '</span>' +
+    '<span class="max-w-[62%] text-right ' + (muted ? 'text-ink/30' : 'text-ink/70') + '">' + value + '</span></div>';
+  let html = '';
+  html += row('Event', (prefs.eventType || '—') + (prefs.shaadiSubType ? ' · ' + prefs.shaadiSubType : ''));
+  html += row('Date', prefs.eventDate || '—');
+  html += row('Guests', Number(t.guests).toLocaleString());
+  html += row('Time slot', selections.timeSlot || '—', !selections.timeSlot);
+  html += row('Hall', t.hall ? t.hall.name : 'Not selected', !t.hall);
+  html += row('Climate', selections.acHeating === 'none' ? 'None' : (selections.acHeating || '').toUpperCase());
+  html += row('Menu', menuLabel, !t.menu && !customCount);
+  if (isCustom && customCount) html += row('Items', (selections.customMenuItems || []).map((i) => i.name).join(', '));
+  html += row('Menu cost', isCustom ? 'Quoted after review' : t.menuCost ? pkr(t.menuCost) : '—', isCustom);
+  if (t.labels.length) html += row('Extras', t.labels.join(' + '));
+  html += '<div class="mt-2 flex items-baseline justify-between border-t border-gold/40 pt-3"><span class="text-[10px] uppercase tracking-[0.16em] text-ink/40">Estimated total</span>' +
+    '<span class="font-display text-[22px] text-maroon-deep">' + (isCustom ? 'On review' : t.total ? pkr(t.total) : '—') + '</span></div>';
+  $('bookingSummary').innerHTML = html;
+  $('barTotal').textContent = isCustom ? 'Quoted on review' : t.total ? pkr(t.total) : 'Select a menu';
+}
+/* ---------- booking ---------- */
+function attemptBooking() {
+  if (!selections.timeSlot) { scrollAndWarn('timeSlotsGrid', 'Choose an afternoon or evening slot.'); return; }
+  if (selections.menuType === 'premade' && !selections.selectedMenuId) { scrollAndWarn('menuContent', 'Select one of the pre-made menus.'); return; }
+  if (selections.menuType === 'custom' && !(selections.customMenuItems || []).length) { scrollAndWarn('menuContent', 'Pick at least one dish for your custom menu.'); return; }
+  if (!selections.understood) { scrollAndWarn('understandCheck', 'Please confirm you understand this is a proposal.'); return; }
+  openOverlay('finalConfirmModal');
+}
+
+function scrollAndWarn(id, msg) {
+  const el = $(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  showWarning('<h3 class="font-display text-[22px] font-light text-ink">One more thing</h3>' +
+    '<p class="mt-2 text-[13px] leading-relaxed text-ink/60">' + msg + '</p>' +
+    '<button onclick="closeOverlay(\'warningModal\')" class="mt-4 w-full rounded-full bg-maroon py-3 text-[13px] font-medium text-ivory">OK</button>');
+}
+
+function bookingPayload() {
+  const v = currentDetailVenue;
+  const t = computeTotals();
+  const items = selections.customMenuItems || [];
+  let menuName = t.menu ? t.menu.name : '';
+  if (!menuName) {
+    if (!items.length) menuName = 'Custom (no items)';
+    else {
+      const grouped = {};
+      items.forEach((i) => {
+        const cat = i.mainCategory || i.category || 'Other';
+        if (!grouped[cat]) grouped[cat] = [];
+        grouped[cat].push(i.name);
+      });
+      menuName = Object.entries(grouped).map(([cat, names]) => cat + ': ' + names.join(', ')).join(' | ');
+    }
+  }
+  return { action: 'submitBooking', booking: {
+    clientId: clientInfo ? clientInfo.clientId : '',
+    clientName: clientInfo ? clientInfo.name : '',
+    clientEmail: clientInfo ? clientInfo.email : '',
+    eventType: prefs.eventType, subType: prefs.shaadiSubType || '',
+    eventDate: prefs.eventDate, guests: prefs.guests || 0,
+    venueName: v.name, hallName: t.hall ? t.hall.name : '',
+    timeSlot: selections.timeSlot,
+    acHeating: selections.acHeating === 'none' ? 'None' : (selections.acHeating || '').toUpperCase(),
+    menuName, estimatedTotal: t.total, budgetCategory: prefs.budgetCategory || ''
+  } };
+}
+
+function submitBooking() {
+  closeOverlay('finalConfirmModal');
+  openOverlay('sendingModal');
+  const payload = bookingPayload();
+  const started = Date.now();
+  const finish = (code) => setTimeout(() => showBookingSuccess(code), Math.max(0, 1300 - (Date.now() - started)));
+  const fail = (title, message) => {
+    closeOverlay('sendingModal');
+    showWarning('<h3 class="font-display text-[22px] font-light text-ink">' + title + '</h3>' +
+      '<p class="mt-2 text-[13px] leading-relaxed text-ink/60">' + message + '</p>' +
+      '<div class="mt-4 space-y-2"><button onclick="closeOverlay(\'warningModal\');submitBooking()" class="w-full rounded-full bg-maroon py-3 text-[13px] font-medium text-ivory">Try again</button>' +
+      '<button onclick="sendProposalOnWhatsApp()" class="w-full rounded-full border border-gold/70 py-3 text-[13px] font-medium text-maroon">Send on WhatsApp</button></div>');
+  };
+  fetch(APPS_SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
+    .then((r) => r.json())
+    .then((res) => {
+      if (res && res.success) finish(res.bookingId || 'BK-' + Date.now().toString(36).toUpperCase());
+      else fail('Couldn\'t submit', (res && res.error) || 'The booking server did not accept the request.');
+    })
+    .catch(() => fail('Network hiccup', 'We couldn\'t reach the booking server. Send the same proposal to our team on WhatsApp instead.'));
+}
+
+function sendProposalOnWhatsApp() {
+  const b = bookingPayload().booking;
+  const text = 'Assalam o Alaikum! I would like to request a venue.\n\n' +
+    'Client: ' + b.clientId + ' — ' + b.clientName + '\nVenue: ' + b.venueName +
+    '\nEvent: ' + b.eventType + (b.subType ? ' · ' + b.subType : '') +
+    '\nDate: ' + b.eventDate + '\nGuests: ' + b.guests + '\nSlot: ' + b.timeSlot +
+    '\nHall: ' + (b.hallName || '—') + '\nMenu: ' + b.menuName;
+  window.open('https://wa.me/' + CANCEL_WHATSAPP_NUM + '?text=' + encodeURIComponent(text), '_blank');
+}
+
+function showBookingSuccess(code) {
+  closeOverlay('sendingModal');
+  const venue = currentDetailVenue;
+  closeDetails();
+  $('successCode').textContent = code;
+  bookedVenuesInSession.push({ venueId: venue.id, venueName: venue.name, bookingId: code, status: 'New Request' });
+  showScreen('bookingSuccess');
+  currentStep = 'bookingSuccess';
+  ['venueUpdateBtn','venuePrevBtn','venueNextBtn'].forEach((id) => { $(id).style.display = 'none'; });
+  $('backBtn').style.display = 'none';
+  $('stepPill').style.display = 'none';
+  launchConfetti();
+  let count = 8;
+  $('redirectTimer').textContent = 'Back to venues in 8s';
+  const timer = setInterval(() => {
+    count--;
+    $('redirectTimer').textContent = 'Back to venues in ' + count + 's';
+    if (count <= 0) { clearInterval(timer); redirectToVenueDisplay(); }
+  }, 1000);
+}
+
+function redirectToVenueDisplay() {
+  currentVenueIdx = 0;
+  buildVenueSlides();
+  showScreen('venueDisplay');
+  currentStep = 'venueDisplay';
+  $('venueUpdateBtn').style.display = 'block';
+  updateVenueNav();
+  updateChrome();
+}
+
+function launchConfetti() {
+  const canvas = $('confetti'), ctx = canvas.getContext('2d'), shell = $('shell');
+  canvas.width = shell.clientWidth;
+  canvas.height = shell.clientHeight;
+  const colors = ['#F1824A','#F9A06C','#C85A22','#FFFFFF','#0E9F6E'];
+  const parts = Array.from({ length: 120 }, () => ({
+    x: Math.random() * canvas.width, y: Math.random() * canvas.height - canvas.height,
+    w: Math.random() * 8 + 4, h: Math.random() * 5 + 3,
+    color: colors[Math.floor(Math.random() * colors.length)],
+    vy: Math.random() * 3 + 2, vx: (Math.random() - 0.5) * 2,
+    rot: Math.random() * 360, vr: (Math.random() - 0.5) * 12
+  }));
+  let frame = 0;
+  (function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    parts.forEach((p) => {
+      p.y += p.vy; p.x += p.vx; p.rot += p.vr;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate((p.rot * Math.PI) / 180);
+      ctx.fillStyle = p.color; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+    });
+    frame++;
+    if (frame < 260) requestAnimationFrame(animate); else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  })();
+}
+
+/* ---------- dashboard ---------- */
+function startMyBookings() {
+  if (clientInfo) { showMyBookingsDashboard(); return; }
+  verifyCallback = 'myBookings';
+  $('verifyTitle').textContent = 'Client verification';
+  $('verifySubtitle').textContent = 'Enter your Client ID to open your dashboard.';
+  $('whatsappLink').href = WHATSAPP_URL;
+  $('verifyError').classList.add('hidden');
+  openOverlay('screen-verification');
+}
+
+function showMyBookingsDashboard(bookingsAlreadyLoading = false) {
+  $('dashboardClientName').textContent = clientInfo.name;
+  $('dashAvatar').textContent = clientInfo.name.charAt(0).toUpperCase();
+  $('bookingsListContainer').classList.remove('hidden');
+  goToStep('myBookings');
+  if (!bookingsAlreadyLoading) loadClientBookings(true);
+}
+
+function startNewBooking() { goToStep('eventType'); }
+function showMyBookingsList() { return loadClientBookings(true); }
+function refreshClientBookings() { return loadClientBookings(true); }
+
+async function loadClientBookings(force = false) {
+  if (!clientInfo) return;
+  if (bookingsLoadPromise) return bookingsLoadPromise;
+  $('bookingsListContainer').classList.remove('hidden');
+  $('bookingCountLabel').textContent = 'Syncing…';
+  $('bookingsList').innerHTML = '<div class="rounded-[22px] border border-ink/10 bg-white px-5 py-7 text-center"><div class="spin mx-auto h-8 w-8 rounded-full border border-gold/30 border-t-gold"></div><p class="mt-3 text-[12px] text-ink/45">Loading your booking requests…</p></div>';
+  const requestedClient = clientInfo.clientId;
+  const request = fetch(APPS_SCRIPT_URL + '?action=getClientBookings&clientId=' + encodeURIComponent(requestedClient))
+    .then((r) => { if (!r.ok) throw new Error('Bookings request failed'); return r.json(); })
+    .then((data) => {
+      const list = Array.isArray(data) ? data : (Array.isArray(data && data.bookings) ? data.bookings : []);
+      clientBookings = list;
+      renderBookings(list);
+      return list;
+    })
+    .catch(() => {
+      $('bookingCountLabel').textContent = 'Unable to sync';
+      $('bookingsList').innerHTML = '<div class="rounded-[22px] border border-ink/10 bg-white px-5 py-7 text-center"><p class="font-display text-[18px] text-ink">We could not load your requests</p><p class="mt-1 text-[11.5px] text-ink/45">Please check your connection and refresh.</p><button onclick="refreshClientBookings()" class="mt-4 rounded-full border border-gold/70 px-5 py-2 text-[11.5px] font-medium text-maroon">Try again</button></div>';
+      return [];
+    })
+    .finally(() => { if (bookingsLoadPromise === request) bookingsLoadPromise = null; });
+  bookingsLoadPromise = request;
+  return request;
+}
+
+function bookingStatusClass(status) {
+  const value = String(status || '').toLowerCase();
+  if (value.includes('confirm') || value.includes('approv')) return 'bg-emerald/10 text-emerald';
+  if (value.includes('cancel') || value.includes('reject')) return 'bg-[#DC2626]/10 text-[#DC2626]';
+  if (value.includes('review') || value.includes('pending') || value.includes('new')) return 'bg-gold/20 text-gold-deep';
+  return 'bg-ink/5 text-ink/55';
+}
+function bookingValue(booking, keys, fallback = 'Not provided') {
+  for (const key of keys) {
+    const value = booking && booking[key];
+    if (value !== undefined && value !== null && String(value).trim() !== '') return value;
+  }
+  return fallback;
+}
+function formatBookingMoney(value) {
+  if (value === undefined || value === null || value === '') return '—';
+  const numeric = Number(String(value).replace(/[^0-9.-]/g, ''));
+  return Number.isFinite(numeric) ? pkr(numeric) : String(value);
+}
+function renderBookings(bookings) {
+  const total = bookings.length;
+  const confirmed = bookings.filter((b) => /confirm|approv/i.test(String(bookingValue(b, ['proposalStatus','status'], '')))).length;
+  const active = bookings.filter((b) => !/confirm|approv|cancel|reject/i.test(String(bookingValue(b, ['proposalStatus','status'], '')))).length;
+  $('dashTotal').textContent = total;
+  $('dashActive').textContent = active;
+  $('dashConfirmed').textContent = confirmed;
+  $('bookingCountLabel').textContent = total + (total === 1 ? ' request' : ' requests');
+  if (!total) {
+    $('bookingsList').innerHTML = '<div class="rounded-[22px] border border-dashed border-gold/40 bg-white px-5 py-9 text-center"><div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-blush text-maroon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div><p class="mt-3 font-display text-[19px] text-ink">No requests yet</p><p class="mt-1 text-[11.5px] text-ink/45">Your venue proposals will appear here as soon as you send them.</p><button onclick="startNewBooking()" class="mt-4 rounded-full bg-maroon px-5 py-2.5 text-[11.5px] font-medium text-white">Find your first venue</button></div>';
+    return;
+  }
+  $('bookingsList').innerHTML = bookings.map((b, i) => {
+    const id = bookingValue(b, ['bookingId','bookingID','id'], 'Request ' + (i + 1));
+    const venue = bookingValue(b, ['venueName','venue'], 'Venue not specified');
+    const status = bookingValue(b, ['proposalStatus','status','bookingStatus'], 'Pending review');
+    const rows = [
+      ['Event', [bookingValue(b,['eventType'],'—'), bookingValue(b,['subType','eventSubType'],'')].filter(Boolean).join(' · ')],
+      ['Date', bookingValue(b,['eventDate','date'],'—')],
+      ['Guests', bookingValue(b,['guests','guestCount'],'—')],
+      ['Time slot', bookingValue(b,['timeSlot','slot'],'—')],
+      ['Hall', bookingValue(b,['hallName','hall'],'Not selected')],
+      ['Climate', bookingValue(b,['acHeating','climate'],'—')],
+      ['Menu', bookingValue(b,['menuName','menu'],'—')],
+      ['Budget', bookingValue(b,['budgetCategory','budget'],'—')],
+      ['Estimated total', formatBookingMoney(bookingValue(b,['estimatedTotal','total'],''))]
+    ];
+    const note = bookingValue(b,['proposalNote','adminNotes','teamNotes','venueResponse','remarks','proposalRemarks'],'');
+    const created = bookingValue(b,['createdAt','submittedAt','requestDate'],'');
+    return '<article class="booking-card" role="button" tabindex="0" onclick="viewBookingDetailByIndex(' + i + ')" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();viewBookingDetailByIndex(' + i + ')}">' +
+      '<div class="flex flex-wrap items-start justify-between gap-3"><div class="min-w-0"><p class="text-[9px] font-medium uppercase tracking-[0.17em] text-ink/35">' + escapeHTML(id) + '</p><h4 class="mt-1 truncate font-display text-[21px] leading-tight text-ink">' + escapeHTML(venue) + '</h4><p class="mt-1 text-[10.5px] text-ink/40">' + (created ? 'Submitted ' + escapeHTML(created) : 'Your venue proposal') + '</p></div><span class="shrink-0 rounded-full px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.12em] ' + bookingStatusClass(status) + '">' + escapeHTML(status) + '</span></div>' +
+      '<div class="booking-detail-grid">' + rows.map(([label,value]) => '<div class="booking-detail-cell"><small>' + label + '</small><strong>' + escapeHTML(value) + '</strong></div>').join('') + '</div>' +
+      (note ? '<div class="booking-proposal-note"><strong class="font-medium">Proposal update:</strong> ' + escapeHTML(note) + '</div>' : '') +
+      '<div class="mt-3 flex items-center justify-between border-t border-ink/5 pt-3"><span class="text-[10px] text-ink/35">Tap to view request details</span><span class="text-[11px] font-medium text-maroon">View details →</span></div></article>';
+  }).join('');
+}
+
+function viewBookingDetailByIndex(index) {
+  const booking = clientBookings[index];
+  if (!booking) return;
+  viewBookingDetail(bookingValue(booking,['bookingId','bookingID','id'],'Request'), bookingValue(booking,['proposalStatus','status','bookingStatus'],'Pending review'), bookingValue(booking,['venueName','venue'],'Venue'), booking);
+}
+
+function viewBookingDetail(bookingId, status, venueName, booking = {}) {
+  const canModify = String(status).toLowerCase() === 'new request';
+  const waMsg = encodeURIComponent('Hello! My Client ID is ' + clientInfo.clientId + '. I would like to change booking ' + bookingId + ' for ' + venueName + '.');
+  const detailRows = [
+    ['Event', [bookingValue(booking,['eventType'],'—'), bookingValue(booking,['subType','eventSubType'],'')].filter(Boolean).join(' · ')],
+    ['Event date', bookingValue(booking,['eventDate','date'],'—')],
+    ['Guests', bookingValue(booking,['guests','guestCount'],'—')],
+    ['Time slot', bookingValue(booking,['timeSlot','slot'],'—')],
+    ['Hall', bookingValue(booking,['hallName','hall'],'Not selected')],
+    ['AC / heating', bookingValue(booking,['acHeating','climate'],'—')],
+    ['Menu proposal', bookingValue(booking,['menuName','menu'],'—')],
+    ['Estimated total', formatBookingMoney(bookingValue(booking,['estimatedTotal','total'],''))],
+    ['Budget', bookingValue(booking,['budgetCategory','budget'],'—')],
+    ['Submitted', bookingValue(booking,['createdAt','submittedAt','requestDate'],'—')],
+    ['Last updated', bookingValue(booking,['updatedAt','lastUpdated'],'—')]
+  ];
+  const proposalNote = bookingValue(booking,['proposalNote','adminNotes','teamNotes','venueResponse','remarks','proposalRemarks'],'');
+  $('bookingDetailContent').innerHTML = '<p class="text-[10px] uppercase tracking-[0.2em] text-gold-deep">Booking proposal</p>' +
+    '<h3 class="mt-1 pr-9 font-display text-[25px] font-light text-ink">' + escapeHTML(venueName) + '</h3>' +
+    '<p class="mt-1 text-[12px] text-ink/40">' + escapeHTML(bookingId) + '</p>' +
+    '<div class="mt-4"><span class="inline-flex rounded-full px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] ' + bookingStatusClass(status) + '">' + escapeHTML(status) + '</span></div>' +
+    '<div class="mt-4 space-y-2">' + detailRows.map(([label,value]) => '<div class="summary-row"><span class="text-[10px] uppercase tracking-[0.1em] text-ink/40">' + label + '</span><span class="max-w-[62%] break-words text-right text-[12px] text-ink/75">' + escapeHTML(value) + '</span></div>').join('') + '</div>' +
+    (proposalNote ? '<div class="booking-proposal-note"><strong class="font-medium">Proposal update:</strong> ' + escapeHTML(proposalNote) + '</div>' : '') +
+    '<div class="mt-5 space-y-2">' +
+    (canModify ? '<button onclick="closeOverlay(&quot;bookingDetailModal&quot;);goToConfirmFromVenueDisplay()" class="w-full rounded-full bg-maroon py-3.5 text-[13px] font-medium text-ivory">Modify preferences</button>' : '<a href="https://wa.me/' + CANCEL_WHATSAPP_NUM + '?text=' + waMsg + '" target="_blank" class="block w-full rounded-full bg-maroon py-3.5 text-center text-[13px] font-medium text-ivory">Contact us on WhatsApp</a>') +
+    '<button onclick="closeOverlay(&quot;bookingDetailModal&quot;)" class="w-full rounded-full border border-ink/10 py-3 text-[13px] text-ink/50">Close</button></div>';
+  openOverlay('bookingDetailModal');
+}
+
+/* ---------- video ---------- */
+function updateVideoPlayButton() {
+  const video = $('detailVideo'), button = $('vPlayBtn');
+  if (!video || !button) return;
+  button.setAttribute('aria-label', video.paused ? 'Play video' : 'Pause video');
+  button.innerHTML = video.paused
+    ? '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>'
+    : '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+}
+function toggleVideoPlay() {
+  const v = $('detailVideo');
+  if (!v) return;
+  if (v.paused) v.play().catch(() => {}); else v.pause();
+  updateVideoPlayButton();
+}
+function toggleVideoMute() {
+  const v = $('detailVideo');
+  if (!v) return;
+  v.muted = !v.muted;
+  const btn = $('vMuteBtn');
+  if (btn) {
+    btn.style.color = v.muted ? 'rgba(255,255,255,.65)' : '#F9A06C';
+    btn.setAttribute('aria-label', v.muted ? 'Turn volume on' : 'Turn volume off');
+  }
+}
+function updateVideoProgress() {
+  const v = $('detailVideo');
+  if (!v || !$('vpFill')) return;
+  $('vpFill').style.width = (v.duration ? (v.currentTime / v.duration) * 100 : 0) + '%';
+  $('vTime').textContent = fmtTime(v.currentTime) + ' / ' + fmtTime(v.duration || 0);
+  updateVideoPlayButton();
+}
+function seekVideo(e) {
+  const v = $('detailVideo');
+  if (!v || !v.duration) return;
+  const rect = $('vpBar').getBoundingClientRect();
+  v.currentTime = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)) * v.duration;
+}
+async function toggleVideoFullscreen() {
+  const wrap = $('videoWrap'), video = $('detailVideo');
+  if (!wrap || !video) return;
+  if (!document.fullscreenElement) {
+    try {
+      if (wrap.requestFullscreen) await wrap.requestFullscreen();
+      const orientation = video.videoWidth > video.videoHeight ? 'landscape' : 'portrait';
+      if (window.matchMedia('(max-width: 767px)').matches && screen.orientation && screen.orientation.lock) {
+        try { await screen.orientation.lock(orientation); } catch (e) {}
+      }
+    } catch (e) {}
+  } else {
+    try { if (document.exitFullscreen) await document.exitFullscreen(); } catch (e) {}
+    if (screen.orientation && screen.orientation.unlock) { try { screen.orientation.unlock(); } catch (e) {} }
+  }
+}
+document.addEventListener('fullscreenchange', () => {
+  if (!document.fullscreenElement && screen.orientation && screen.orientation.unlock) {
+    try { screen.orientation.unlock(); } catch (e) {}
+  }
+});
+function fmtTime(s) {
+  if (isNaN(s)) return '0:00';
+  return Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+}
+
+/* ---------- keyboard ---------- */
+document.addEventListener('keydown', (e) => {
+  if (currentStep !== 'venueDisplay') return;
+  if (e.key === 'ArrowRight' && currentVenueIdx < filteredVenues.length - 1) goToVenueSlide(currentVenueIdx + 1);
+  if (e.key === 'ArrowLeft' && currentVenueIdx > 0) goToVenueSlide(currentVenueIdx - 1);
+  if (e.key === 'Enter') {
+    const v = filteredVenues[currentVenueIdx];
+    if (!v) return;
+    if (isVenueBooked(v.id)) showVenueBookedPopup(currentVenueIdx); else openDetails(currentVenueIdx);
+  }
+});
+
+/* ---------- welcome video + first-visit loader ---------- */
+function configureWelcomeVideo(url) {
+  const video = $('welcomeVideo');
+  if (!video || !url || welcomeVideoConfigured) return;
+  welcomeVideoConfigured = true;
+  video.muted = true; video.defaultMuted = true; video.loop = true; video.playsInline = true;
+  video.preload = 'auto';
+  video.src = url;
+  video.load();
+  video.addEventListener('canplay', () => {
+    if ($('screen-welcome').classList.contains('active') && !$('preloader')) startWelcomeVideo();
+  }, { once: true });
+}
+function startWelcomeVideo() {
+  const video = $('welcomeVideo');
+  if (!video || !video.src || !$('screen-welcome').classList.contains('active')) return;
+  video.muted = true;
+  video.play().then(() => {
+    video.classList.add('is-playing');
+    $('welcomePoster').classList.add('is-hidden');
+  }).catch(() => {});
+}
+function pauseWelcomeVideo() {
+  const video = $('welcomeVideo');
+  if (video && !video.paused) video.pause();
+}
+function startInitialPreloader() {
+  const loader = $('preloader');
+  if (!loader) { currentStep = 'welcome'; showScreen('welcome'); startWelcomeVideo(); return; }
+  initialPreloaderTimer = setTimeout(() => {
+    loader.classList.add('is-leaving');
+    let completed = false;
+    const finish = () => {
+      if (completed) return;
+      completed = true;
+      if (loader.parentNode) loader.parentNode.removeChild(loader);
+      currentStep = 'welcome';
+      showScreen('welcome');
+      requestAnimationFrame(startWelcomeVideo);
+    };
+    loader.addEventListener('transitionend', (event) => { if (event.propertyName === 'opacity') finish(); }, { once: true });
+    setTimeout(finish, 1050);
+  }, 5000);
+}
+
+/* ---------- optional live data ---------- */
+async function fetchFromSheets() {
+  try {
+    const res = await fetch(APPS_SCRIPT_URL + '?action=getData');
+    if (!res.ok) throw new Error('Venue data request failed');
+    const data = await res.json();
+    if (data.venues && data.venues.length) venues = data.venues;
+    if (data.unavailableDates) unavailableDates = data.unavailableDates;
+    if (data.clients && data.clients.length) mockClients = data.clients;
+    const configuredHeroVideo = data.welcomeVideoUrl || data.heroVideoUrl || data.homeVideoUrl || data.landingVideoUrl ||
+      (data.settings && (data.settings.welcomeVideoUrl || data.settings.heroVideoUrl || data.settings.homeVideoUrl)) ||
+      (data.siteSettings && (data.siteSettings.welcomeVideoUrl || data.siteSettings.heroVideoUrl));
+    const venueVideoFallback = venues.flatMap((venue) => getVenueMedia(venue)).find((media) => media.type === 'video' && !/w3schools\.com\/html\/mov_bbb\.mp4/i.test(media.url));
+    const heroVideo = configuredHeroVideo || (venueVideoFallback && venueVideoFallback.url);
+    if (heroVideo) configureWelcomeVideo(heroVideo);
+    renderCalendar();
+    return data;
+  } catch (e) { /* offline — bundled data is used */ return null; }
+}
+
+/* ---------- init ---------- */
+function init() {
+  buildPanels();
+  renderCalendar();
+  onGuests(200);
+  onDistance(15);
+  $('whatsappLink').href = WHATSAPP_URL;
+  history.replaceState({ step: 'welcome' }, '', '');
+  updateChrome();
+  ensureModalCloseButtons();
+  dataLoadPromise = fetchFromSheets();
+  startInitialPreloader();
+}
+
+// Suppress ordinary save/drag gestures on venue gallery photographs (the source URL is still protected by the app UI, not cryptographic DRM).
+document.addEventListener('contextmenu', (event) => {
+  if (event.target && event.target.matches('.no-download, .gallery img, #zoomImg')) event.preventDefault();
+});
+document.addEventListener('dragstart', (event) => {
+  if (event.target && event.target.matches('.no-download, .gallery img, #zoomImg')) event.preventDefault();
+});
+init();
+</script>
+</body>
+</html>
