@@ -681,6 +681,8 @@ let currentStep = 'welcome';
 let screenTransitionTimer = null;
 let filteredVenues = [], currentVenueIdx = 0;
 const venueImagePreloadCache = new Map();
+// Holds the actual decoded welcome-wall image elements so venue galleries can reuse them.
+const welcomeWallImageCache = new Map();
 let currentGuests = 200, currentDistance = 15;
 let calMonth = new Date().getMonth(), calYear = new Date().getFullYear();
 let detailGalleryIdx = 0, currentDetailVenue = null;
@@ -1250,6 +1252,13 @@ function preloadVenueImages(venueList) {
   const urls = [...new Set(venueList.flatMap((v) => (v.images || []).filter((url) => typeof url === 'string' && !isMp4Url(url))))];
   urls.forEach((url) => {
     if (venueImagePreloadCache.has(url)) return;
+    // A welcome-wall image is already downloaded and decoded: adopt that exact
+    // image resource into the venue preload cache instead of creating another request.
+    const welcomeImage = welcomeWallImageCache.get(url);
+    if (welcomeImage && welcomeImage.complete && welcomeImage.naturalWidth > 0) {
+      venueImagePreloadCache.set(url, { image: welcomeImage, promise: Promise.resolve(welcomeImage) });
+      return;
+    }
     const img = new Image();
     img.decoding = 'async';
     img.loading = 'eager';
@@ -1566,7 +1575,17 @@ function renderGalleryItem(idx, direction) {
     const playAttempt = video.play();
     if (playAttempt && playAttempt.catch) playAttempt.catch(() => updateGalleryVideoPlayButton());
   } else {
-    stage.innerHTML = '<img class="gallery-slide-enter" src="' + escapeGalleryAttr(item.url) + '" alt="' + escapeGalleryAttr(currentDetailVenue.name || 'Venue') + '" onclick="zoomImage(this.src)">';
+    // Clone an already-loaded image element where possible. This reuses the
+    // browser's decoded/in-memory image resource rather than initiating a fresh
+    // gallery-specific preload or downloading the welcome-wall photo again.
+    const cachedEntry = venueImagePreloadCache.get(item.url);
+    const cachedImage = welcomeWallImageCache.get(item.url) || (cachedEntry && cachedEntry.image);
+    const galleryImage = cachedImage ? cachedImage.cloneNode(false) : document.createElement('img');
+    galleryImage.className = 'gallery-slide-enter';
+    galleryImage.alt = currentDetailVenue.name || 'Venue';
+    galleryImage.onclick = function () { zoomImage(this.currentSrc || this.src); };
+    if (!galleryImage.getAttribute('src')) galleryImage.src = item.url;
+    stage.replaceChildren(galleryImage);
   }
   document.querySelectorAll('#galleryDots button').forEach((dot, i) => {
     dot.className = 'h-1.5 rounded-full transition-all ' + (i === detailGalleryIdx ? 'w-5 bg-gold' : 'w-1.5 bg-white/50');
@@ -2289,6 +2308,35 @@ function renderWelcomeWall(photoUrls) {
   const gridsPerTrack = 3;
   const gridPhotos = Array.from({ length: gridsPerTrack }, () => []);
   photoUrls.forEach((url, index) => gridPhotos[index % gridsPerTrack].push(url));
+  // Spread any unavoidable repeats apart. The slot map mirrors the CSS tile
+  // layout; diagonal neighbours count too, preventing the screenshot's effect.
+  const slots = [
+    [1,1,2,1],[2,1,1,1],[3,1,2,1],[4,1,1,1],[2,2,1,1],[4,2,2,1],
+    [1,3,1,1],[2,3,2,1],[3,3,1,1],[1,4,2,1],[3,4,1,1],[4,4,1,1],
+    [2,5,1,1],[3,5,3,1],[4,5,1,1],[1,6,2,1],[2,6,2,1],[4,6,2,1]
+  ];
+  const arrange = urls => {
+    const remaining = urls.slice(), placed = [];
+    const touches = (a,b) => {
+      const [ac,ar,ah,aw]=a, [bc,br,bh,bw]=b;
+      const cg=Math.max(0,bc-(ac+aw-1),ac-(bc+bw-1));
+      const rg=Math.max(0,br-(ar+ah-1),ar-(br+bh-1));
+      return cg<=1 && rg<=1;
+    };
+    for (let slot=0; slot<slots.length; slot++) {
+      let min=Infinity, choices=[];
+      remaining.forEach((url,i) => {
+        const score=placed.reduce((n,e) =>
+          n + (touches(slots[slot],slots[e.slot]) && e.url===url ? 1 : 0),0);
+        if(score<min){min=score;choices=[i];}
+        else if(score===min) choices.push(i);
+      });
+      const pick=choices[Math.floor(Math.random()*choices.length)];
+      placed.push({slot,url:remaining.splice(pick,1)[0]});
+    }
+    return placed.map(e=>e.url);
+  };
+  for (let i=0; i<gridPhotos.length; i++) gridPhotos[i]=arrange(gridPhotos[i]);
   const trackMarkup = gridPhotos.map((urls, gridIndex) =>
     '<div class="welcome-wall-grid" data-wall-grid="' + gridIndex + '">' + urls.map(url => {
       const safeUrl = url.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
@@ -2307,9 +2355,11 @@ function renderWelcomeWall(photoUrls) {
   });
   trackB.style.top = '300%';
 
-  // Request every unique photo immediately. The second track uses the same
-  // URLs, so the browser can reuse its in-flight request/cache for the loop.
-  const images = [...trackA.querySelectorAll('img[data-wall-src]')];
+  // Both animated tracks are permanent parts of the wall. Load every image
+  // element in both tracks now; previously only track A received src values,
+  // leaving track B blank when it later moved into the viewport. The browser
+  // can share cached/in-flight responses for identical URLs across both tracks.
+  const images = [...wall.querySelectorAll('.welcome-wall-track img[data-wall-src]')];
   const total = images.length;
   let loaded = 0;
   let settled = 0;
@@ -2341,11 +2391,17 @@ function renderWelcomeWall(photoUrls) {
   };
 
   images.forEach(img => {
+    const wallUrl = img.dataset.wallSrc;
     const done = success => {
       if (img.dataset.wallSettled) return;
       img.dataset.wallSettled = '1';
       settled++;
-      if (success) loaded++;
+      if (success) {
+        loaded++;
+        // Keep a reference to the successfully decoded image element. The venue
+        // details gallery can clone this element and reuse its cached resource.
+        if (!welcomeWallImageCache.has(wallUrl)) welcomeWallImageCache.set(wallUrl, img);
+      }
       updateWelcomeWallLoader(loaded, total);
       maybeFinish();
     };
