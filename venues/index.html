@@ -1,23 +1,25 @@
 <!DOCTYPE html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Find Your Perfect Venue | WideStar</title>
-<meta name="description" content="Book premium Pakistani wedding venues — Shaadi, birthday and corporate events. Free venue concierge.">
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<meta name="theme-color" content="#C85A22">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Mehfil">
-<meta property="og:title" content="Find Your Perfect Venue | WideStar">
-<meta property="og:description" content="Enter your preferences and let our smart system curate the perfect venue for your event.">
-<meta property="og:image" content="https://raw.githubusercontent.com/widestarpk/home/refs/heads/main/venues/OG.webp">
-<meta property="og:locale" content="en_PK">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Find Your Perfect Venue | WideStar">
-<meta name="twitter:description" content="Enter your preferences and let our smart system curate the perfect venue for your event.">
-<meta name="twitter:image" content="https://raw.githubusercontent.com/widestarpk/home/refs/heads/main/venues/OG.webp">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23171412'/%3E%3Cpath d='M16 6l2.9 7.1L26 16l-7.1 2.9L16 26l-2.9-7.1L6 16l7.1-2.9z' fill='%23F1824A'/%3E%3C/svg%3E">
+<meta content="Book premium Pakistani wedding venues — Shaadi, birthday and corporate events. Free venue concierge." name="description"/>
+<meta content="index, follow, max-image-preview:large, max-snippet:-1" name="robots"/>
+<meta content="#C85A22" name="theme-color"/>
+<meta content="website" property="og:type"/>
+<meta content="Mehfil" property="og:site_name"/>
+<meta content="Find Your Perfect Venue | WideStar" property="og:title"/>
+<meta content="Enter your preferences and let our smart system curate the perfect venue for your event." property="og:description"/>
+<meta content="https://raw.githubusercontent.com/widestarpk/home/refs/heads/main/venues/OG.webp" property="og:image"/>
+<meta content="en_PK" property="og:locale"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Find Your Perfect Venue | WideStar" name="twitter:title"/>
+<meta content="Enter your preferences and let our smart system curate the perfect venue for your event." name="twitter:description"/>
+<meta content="https://raw.githubusercontent.com/widestarpk/home/refs/heads/main/venues/OG.webp" name="twitter:image"/>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23171412'/%3E%3Cpath d='M16 6l2.9 7.1L26 16l-7.1 2.9L16 26l-2.9-7.1L6 16l7.1-2.9z' fill='%23F1824A'/%3E%3C/svg%3E" rel="icon"/>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -33,9 +35,9 @@
   ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
 tailwind.config = {
@@ -153,6 +155,51 @@ tailwind.config = {
   .zoom img{max-width:94%;max-height:92%;object-fit:contain}
   .spin{animation:spin 1.1s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
+  .welcome-wall{position:absolute;inset:0;overflow:hidden;background:#171412;pointer-events:none}
+  .welcome-wall-track{position:absolute;inset:0 0 auto;height:300%;display:flex;flex-direction:column;animation:welcomeWallRise 108s linear infinite;will-change:transform}
+  .welcome-wall-track:nth-child(2){top:300%}
+  .welcome-wall-grid{display:grid;flex:0 0 33.333333%;width:100%;height:33.333333%;padding:3px;gap:3px;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(7,minmax(0,1fr));background:#171412}
+  .welcome-wall-grid img{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:cover;filter:saturate(.88);border-radius:1px}
+  .welcome-wall-grid img:nth-child(1){grid-column:1;grid-row:1 / span 2}
+  .welcome-wall-grid img:nth-child(2){grid-column:2;grid-row:1}
+  .welcome-wall-grid img:nth-child(3){grid-column:3;grid-row:1 / span 2}
+  .welcome-wall-grid img:nth-child(4){grid-column:4;grid-row:1}
+  .welcome-wall-grid img:nth-child(5){grid-column:2;grid-row:2}
+  .welcome-wall-grid img:nth-child(6){grid-column:4;grid-row:2 / span 2}
+  .welcome-wall-grid img:nth-child(7){grid-column:1;grid-row:3}
+  .welcome-wall-grid img:nth-child(8){grid-column:2;grid-row:3 / span 2}
+  .welcome-wall-grid img:nth-child(9){grid-column:3;grid-row:3}
+  .welcome-wall-grid img:nth-child(10){grid-column:1;grid-row:4 / span 2}
+  .welcome-wall-grid img:nth-child(11){grid-column:3;grid-row:4}
+  .welcome-wall-grid img:nth-child(12){grid-column:4;grid-row:4}
+  .welcome-wall-grid img:nth-child(13){grid-column:2;grid-row:5}
+  .welcome-wall-grid img:nth-child(14){grid-column:3;grid-row:5 / span 3}
+  .welcome-wall-grid img:nth-child(15){grid-column:4;grid-row:5}
+  .welcome-wall-grid img:nth-child(16){grid-column:1;grid-row:6 / span 2}
+  .welcome-wall-grid img:nth-child(17){grid-column:2;grid-row:6 / span 2}
+  .welcome-wall-grid img:nth-child(18){grid-column:4;grid-row:6 / span 2}
+  .welcome-wall-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,8,6,.58),rgba(12,8,6,.62) 55%,rgba(8,5,4,.76));pointer-events:none}
+  .welcome-wall-preloader{position:absolute;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(ellipse at 50% 48%,#493020 0%,#211711 48%,#100c0a 100%);color:#f8eee2;opacity:1;visibility:visible;transition:opacity .75s ease,visibility .75s ease;overflow:hidden}
+  .welcome-wall-preloader:before,.welcome-wall-preloader:after{content:"";position:absolute;width:min(86vw,560px);aspect-ratio:1;border:1px solid rgba(224,184,124,.09);border-radius:50%;pointer-events:none}
+  .welcome-wall-preloader:after{width:min(68vw,430px);border-style:dashed;animation:welcomeWallHalo 48s linear infinite}
+  .welcome-wall-preloader.is-done{opacity:0;visibility:hidden;pointer-events:none}
+  .welcome-wall-loader-inner{position:relative;width:240px;height:240px;display:grid;place-items:center}
+  .welcome-wall-loader-art{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .welcome-wall-loader-orbit{transform-origin:120px 120px;animation:welcomeWallLoaderSpin 18s linear infinite}
+  .welcome-wall-loader-orbit-reverse{transform-origin:120px 120px;animation:welcomeWallLoaderCounterSpin 25s linear infinite}
+  .welcome-wall-loader-petal{transform-origin:120px 120px;animation:welcomeWallPetal 3.8s ease-in-out infinite}
+  .welcome-wall-loader-core{position:absolute;inset:0;display:grid;place-items:center}
+  .welcome-wall-loader-percent{font-family:Georgia,serif;font-size:34px;line-height:1;font-weight:400;letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:#fff0d8;text-shadow:0 2px 24px rgba(232,183,117,.22)}
+  .welcome-wall-loader-percent:after{content:"";display:block;width:34px;height:1px;margin:13px auto 0;background:linear-gradient(90deg,transparent,#d8ad76,transparent)}
+  @keyframes welcomeWallLoaderSpin{to{transform:rotate(360deg)}}
+  @keyframes welcomeWallLoaderCounterSpin{to{transform:rotate(-360deg)}}
+  @keyframes welcomeWallHalo{to{transform:rotate(360deg)}}
+  @keyframes welcomeWallPetal{0%,100%{opacity:.55;transform:scale(.94)}50%{opacity:1;transform:scale(1.06)}}
+  @media(max-width:480px){.welcome-wall-loader-inner{width:210px;height:210px}.welcome-wall-loader-percent{font-size:31px}}
+  @media(prefers-reduced-motion:reduce){.welcome-wall-loader-orbit,.welcome-wall-loader-orbit-reverse,.welcome-wall-loader-petal,.welcome-wall-preloader:after{animation:none}.welcome-wall-preloader{transition:none}}
+  @keyframes welcomeWallRise{from{transform:translateY(0)}to{transform:translateY(-100%)}}
+  @media(prefers-reduced-motion:reduce){.welcome-wall-track{animation:none}.welcome-wall-track:nth-child(2){display:none}}
+  @media(max-width:380px){.welcome-wall-grid{gap:2px;padding:2px}}
   .kenburns{animation:kenburns 26s ease-in-out infinite alternate}
   @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.12)}}
   .float{animation:float 5s ease-in-out infinite}
@@ -208,449 +255,421 @@ tailwind.config = {
 </style>
 </head>
 <body class="font-body">
-
 <div class="pattern-jali fixed inset-0 -z-10"></div>
-
-<div id="shell" class="mx-auto w-full max-w-[520px] bg-ivory shadow-[0_0_100px_rgba(80,45,20,0.18)]">
-
-  <div class="pointer-events-none absolute inset-x-0 top-0 z-50 flex items-start justify-between px-4 pt-[max(14px,env(safe-area-inset-top))]">
-    <button id="backBtn" onclick="goBack()" style="display:none"
-      class="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full border border-ink/10 bg-ivory/90 text-ink shadow-sm backdrop-blur-md transition hover:bg-maroon hover:text-ivory">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-    </button>
-    <div id="stepPill" style="display:none"
-      class="pointer-events-auto rounded-full border border-gold/40 bg-ivory/90 px-3.5 py-1.5 text-[10.5px] font-medium uppercase tracking-[0.16em] text-maroon-deep shadow-sm backdrop-blur-md">
-      <span id="stepNum">1</span> / <span id="stepTotal">7</span>
-    </div>
+<div class="mx-auto w-full max-w-[520px] bg-ivory shadow-[0_0_100px_rgba(80,45,20,0.18)]" id="shell">
+<div class="pointer-events-none absolute inset-x-0 top-0 z-50 flex items-start justify-between px-4 pt-[max(14px,env(safe-area-inset-top))]">
+<button class="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full border border-ink/10 bg-ivory/90 text-ink shadow-sm backdrop-blur-md transition hover:bg-maroon hover:text-ivory" id="backBtn" onclick="goBack()" style="display:none">
+<svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="18"><path d="M15 18l-6-6 6-6"></path></svg>
+</button>
+<div class="pointer-events-auto rounded-full border border-gold/40 bg-ivory/90 px-3.5 py-1.5 text-[10.5px] font-medium uppercase tracking-[0.16em] text-maroon-deep shadow-sm backdrop-blur-md" id="stepPill" style="display:none">
+<span id="stepNum">1</span> / <span id="stepTotal">7</span>
+</div>
+</div>
+<!-- WELCOME -->
+<section class="screen active" id="screen-welcome">
+<div class="relative flex min-h-full flex-col justify-end">
+<div aria-hidden="true" class="welcome-wall" id="welcomeWall">
+<div class="welcome-wall-track" id="welcomeWallTrackA"></div>
+<div class="welcome-wall-track" id="welcomeWallTrackB"></div>
+</div>
+<div class="welcome-wall-shade"></div>
+<div class="welcome-wall-preloader" id="welcomeWallPreloader" role="status" aria-live="polite" aria-label="Preparing venue photographs">
+  <div class="welcome-wall-loader-inner" aria-hidden="true">
+    <svg class="welcome-wall-loader-art" viewBox="0 0 240 240" fill="none">
+      <defs><linearGradient id="wallGold" x1="20" y1="20" x2="220" y2="220" gradientUnits="userSpaceOnUse"><stop stop-color="#F6D9A7"/><stop offset=".5" stop-color="#B9824C"/><stop offset="1" stop-color="#F1D09A"/></linearGradient></defs>
+      <circle cx="120" cy="120" r="108" stroke="url(#wallGold)" stroke-opacity=".18"/>
+      <circle cx="120" cy="120" r="96" stroke="#E7C18A" stroke-opacity=".28" stroke-dasharray="1 7"/>
+      <g class="welcome-wall-loader-orbit"><ellipse cx="120" cy="120" rx="88" ry="42" stroke="url(#wallGold)" stroke-opacity=".62" stroke-width=".8"/><circle cx="208" cy="120" r="3" fill="#F3D6A5"/><circle cx="32" cy="120" r="1.8" fill="#D9A86D"/></g>
+      <g class="welcome-wall-loader-orbit-reverse"><ellipse cx="120" cy="120" rx="42" ry="88" stroke="#E6C18D" stroke-opacity=".48" stroke-width=".8"/><path d="M120 22l3.5 6-3.5 6-3.5-6 3.5-6Z" fill="#F2D5A5"/><path d="M120 206l3.5 6-3.5 6-3.5-6 3.5-6Z" fill="#D5A36A"/></g>
+      <g class="welcome-wall-loader-petal" stroke="url(#wallGold)" stroke-width="1.1" stroke-linecap="round"><path d="M120 57c-13 13-13 25 0 35 13-10 13-22 0-35Z"/><path d="M120 148c-13 13-13 25 0 35 13-10 13-22 0-35Z"/><path d="M57 120c13-13 25-13 35 0-10 13-22 13-35 0Z"/><path d="M148 120c13-13 25-13 35 0-10 13-22 13-35 0Z"/></g>
+      <circle cx="120" cy="120" r="57" stroke="#E8C58F" stroke-opacity=".42" stroke-width=".8"/>
+      <path d="M120 88l3 8 8 3-8 3-3 8-3-8-8-3 8-3 3-8Z" fill="#E8C58F" fill-opacity=".8"/>
+      <path d="M120 132l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5Z" fill="#E8C58F" fill-opacity=".65"/>
+    </svg>
+    <div class="welcome-wall-loader-core"><div class="welcome-wall-loader-percent" id="welcomeWallLoaderPercent">0%</div></div>
   </div>
-
-  <!-- WELCOME -->
-  <section class="screen active" id="screen-welcome">
-    <div class="relative flex min-h-full flex-col justify-end">
-      <img class="kenburns absolute inset-0 h-full w-full object-cover"
-        src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=80" alt="">
-      <div class="absolute inset-0" style="background:linear-gradient(to bottom,rgba(23,12,6,.35) 0%,rgba(23,12,6,.45) 40%,rgba(23,12,6,.92) 82%,rgba(12,6,4,1) 100%)"></div>
-      <div class="relative z-10 px-7 pb-[max(36px,env(safe-area-inset-bottom))] text-center">
-        <p class="font-display text-[22px] tracking-[0.3em] text-gold-soft">شادی مبارک</p>
-        <div class="mt-4 flex items-center justify-center gap-3">
-          <span class="h-px w-12 bg-gradient-to-r from-transparent to-gold"></span>
-          <svg width="13" height="13" viewBox="0 0 24 24" class="text-gold"><path d="M12 1.5l2.5 8 8 2.5-8 2.5L12 22.5 9.5 14.5 1.5 12 9.5 9.5z" fill="currentColor"/></svg>
-          <span class="h-px w-12 bg-gradient-to-l from-transparent to-gold"></span>
-        </div>
-        <h1 class="mt-6 font-display text-[clamp(42px,12vw,56px)] font-light leading-[0.94] text-white">
-          Find your<br><span class="italic text-gold-soft">perfect venue</span>
-        </h1>
-        <p class="mx-auto mt-5 max-w-[19rem] text-[13.5px] font-light leading-relaxed text-white/70">
+</div>
+<div class="relative z-10 px-7 pb-[max(36px,env(safe-area-inset-bottom))] text-center">
+<p class="font-display text-[22px] tracking-[0.3em] text-gold-soft">شادی مبارک</p>
+<div class="mt-4 flex items-center justify-center gap-3">
+<span class="h-px w-12 bg-gradient-to-r from-transparent to-gold"></span>
+<svg class="text-gold" height="13" viewbox="0 0 24 24" width="13"><path d="M12 1.5l2.5 8 8 2.5-8 2.5L12 22.5 9.5 14.5 1.5 12 9.5 9.5z" fill="currentColor"></path></svg>
+<span class="h-px w-12 bg-gradient-to-l from-transparent to-gold"></span>
+</div>
+<h1 class="mt-6 font-display text-[clamp(42px,12vw,56px)] font-light leading-[0.94] text-white">
+          Find your<br/><span class="italic text-gold-soft">perfect venue</span>
+</h1>
+<p class="mx-auto mt-5 max-w-[19rem] text-[13.5px] font-light leading-relaxed text-white/70">
           Tell us the date, the guests and the mood. We curate shaadi halls, marquees and lawns around Islamabad &amp; Rawalpindi — at no cost to you.
         </p>
-        <div class="mt-9 space-y-3">
-          <button onclick="goToStep('eventType')"
-            class="w-full rounded-full bg-gradient-to-r from-[#F1824A] to-[#C85A22] py-4 text-[14px] font-medium tracking-[0.04em] text-white shadow-[0_18px_40px_-18px_rgba(200,90,34,.55)] transition active:scale-[.98]">
+<div class="mt-9 space-y-3">
+<button class="w-full rounded-full bg-gradient-to-r from-[#F1824A] to-[#C85A22] py-4 text-[14px] font-medium tracking-[0.04em] text-white shadow-[0_18px_40px_-18px_rgba(200,90,34,.55)] transition active:scale-[.98]" onclick="goToStep('eventType')">
             Let's begin
           </button>
-          <button onclick="startMyBookings()"
-            class="w-full rounded-full border border-white/40 bg-white/10 py-3.5 text-[13.5px] font-medium tracking-[0.04em] text-white backdrop-blur-md transition active:scale-[.98]">
+<button class="w-full rounded-full border border-white/40 bg-white/10 py-3.5 text-[13.5px] font-medium tracking-[0.04em] text-white backdrop-blur-md transition active:scale-[.98]" onclick="startMyBookings()">
             Client dashboard
           </button>
-        </div>
-        <p class="mt-7 flex items-center justify-center gap-2 text-[10px] uppercase tracking-[0.2em] text-white/40">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" class="text-gold-soft"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg>
+</div>
+<p class="mt-7 flex items-center justify-center gap-2 text-[10px] uppercase tracking-[0.2em] text-white/40">
+<svg class="text-gold-soft" fill="currentColor" height="12" viewbox="0 0 24 24" width="12"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"></path></svg>
           100% free concierge
         </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="screen" id="screen-eventType"><div class="panels" id="eventPanels"></div></section>
-  <section class="screen" id="screen-shaadiSubType"><div class="panels" id="shaadiPanels"></div></section>
-
-  <!-- DATE -->
-  <section class="screen" id="screen-eventDate">
-    <div class="pad-top pad-bottom px-6">
-      <p class="js-step-label text-[10px] font-medium uppercase tracking-[0.22em] text-gold-deep" data-step="eventDate">Step 3 of 8 — Date</p>
-      <h2 class="mt-2 font-display text-[34px] font-light leading-tight text-ink">When is the <span class="italic text-maroon">big day?</span></h2>
-      <p class="mt-1 text-[13px] text-ink/50">Choose an available date, or tell us it's flexible.</p>
-      <div class="mt-6 rounded-[26px] border border-ink/10 bg-white p-4 shadow-[0_20px_50px_-32px_rgba(200,90,34,.45)]" id="calendarWrap">
-        <div id="calendar"></div>
-        <p id="dateNote" class="mt-2 hidden rounded-xl bg-blush px-3 py-2 text-[11.5px] text-maroon-deep"></p>
-      </div>
-      <label class="mt-4 flex cursor-pointer items-center gap-3 rounded-2xl border border-ink/10 bg-white px-4 py-3.5">
-        <input type="checkbox" id="dateNotDecided" onchange="toggleDateNotDecided(this.checked)" class="h-4 w-4 accent-[#C85A22]">
-        <span class="text-[13px] font-medium text-maroon">Date not decided yet</span>
-      </label>
-      <button id="dateNextBtn" disabled onclick="finishPreferenceStep('eventDate')"
-        class="mt-6 w-full rounded-full bg-maroon py-4 text-[14px] font-medium tracking-[0.04em] text-ivory shadow-[0_18px_40px_-20px_rgba(200,90,34,.6)] transition disabled:opacity-30">Continue</button>
-    </div>
-  </section>
-
-  <!-- GUESTS -->
-  <section class="screen" id="screen-guests">
-    <div class="pad-top pad-bottom flex min-h-full flex-col justify-center px-7 text-center">
-      <p class="js-step-label text-[10px] font-medium uppercase tracking-[0.22em] text-gold-deep" data-step="guests">Step 4 of 8 — Guests</p>
-      <h2 class="mt-2 font-display text-[32px] font-light text-ink">How many <span class="italic text-maroon">guests?</span></h2>
-      <div class="mt-9">
-        <div id="guestValue" class="font-display text-[68px] font-light leading-none text-maroon">200</div>
-        <p class="mt-1 text-[11px] uppercase tracking-[0.2em] text-ink/40">guests</p>
-      </div>
-      <div class="mt-8 px-2">
-        <input type="range" class="luxe" id="guestTrack" min="20" max="1000" step="10" value="200" oninput="onGuests(this.value)">
-        <div class="mt-1 flex justify-between text-[10.5px] uppercase tracking-[0.12em] text-ink/40">
-          <span>20</span><span class="text-gold-deep">300</span><span>1,000</span>
-        </div>
-      </div>
-      <button onclick="confirmGuests()" class="mt-10 w-full rounded-full bg-maroon py-4 text-[14px] font-medium tracking-[0.04em] text-ivory shadow-[0_18px_40px_-20px_rgba(200,90,34,.6)]">Continue</button>
-    </div>
-  </section>
-
-  <section class="screen" id="screen-budget"><div class="panels" id="budgetPanels"></div></section>
-  <section class="screen" id="screen-venueType"><div class="panels" id="venueTypePanels"></div></section>
-
-  <!-- LOCATION -->
-  <section class="screen" id="screen-location">
-    <div class="pad-top pad-bottom flex min-h-full flex-col justify-center px-6">
-      <p class="js-step-label text-[10px] font-medium uppercase tracking-[0.22em] text-gold-deep" data-step="location">Step 7 of 8 — Location</p>
-      <h2 class="mt-2 font-display text-[32px] font-light text-ink">Where are you <span class="italic text-maroon">based?</span></h2>
-      <p class="mt-1 text-[13px] text-ink/50">We'll only show venues inside your travel radius.</p>
-      <div class="mt-7 space-y-3">
-        <button onclick="usePreciseLocation()" class="flex w-full items-center justify-center gap-2.5 rounded-full bg-maroon py-4 text-[13.5px] font-medium text-ivory shadow-[0_18px_40px_-20px_rgba(200,90,34,.6)] transition active:scale-[.98]">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 1114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+</div>
+</div>
+</section>
+<section class="screen" id="screen-eventType"><div class="panels" id="eventPanels"></div></section>
+<section class="screen" id="screen-shaadiSubType"><div class="panels" id="shaadiPanels"></div></section>
+<!-- DATE -->
+<section class="screen" id="screen-eventDate">
+<div class="pad-top pad-bottom px-6">
+<p class="js-step-label text-[10px] font-medium uppercase tracking-[0.22em] text-gold-deep" data-step="eventDate">Step 3 of 8 — Date</p>
+<h2 class="mt-2 font-display text-[34px] font-light leading-tight text-ink">When is the <span class="italic text-maroon">big day?</span></h2>
+<p class="mt-1 text-[13px] text-ink/50">Choose an available date, or tell us it's flexible.</p>
+<div class="mt-6 rounded-[26px] border border-ink/10 bg-white p-4 shadow-[0_20px_50px_-32px_rgba(200,90,34,.45)]" id="calendarWrap">
+<div id="calendar"></div>
+<p class="mt-2 hidden rounded-xl bg-blush px-3 py-2 text-[11.5px] text-maroon-deep" id="dateNote"></p>
+</div>
+<label class="mt-4 flex cursor-pointer items-center gap-3 rounded-2xl border border-ink/10 bg-white px-4 py-3.5">
+<input class="h-4 w-4 accent-[#C85A22]" id="dateNotDecided" onchange="toggleDateNotDecided(this.checked)" type="checkbox"/>
+<span class="text-[13px] font-medium text-maroon">Date not decided yet</span>
+</label>
+<button class="mt-6 w-full rounded-full bg-maroon py-4 text-[14px] font-medium tracking-[0.04em] text-ivory shadow-[0_18px_40px_-20px_rgba(200,90,34,.6)] transition disabled:opacity-30" disabled="" id="dateNextBtn" onclick="finishPreferenceStep('eventDate')">Continue</button>
+</div>
+</section>
+<!-- GUESTS -->
+<section class="screen" id="screen-guests">
+<div class="pad-top pad-bottom flex min-h-full flex-col justify-center px-7 text-center">
+<p class="js-step-label text-[10px] font-medium uppercase tracking-[0.22em] text-gold-deep" data-step="guests">Step 4 of 8 — Guests</p>
+<h2 class="mt-2 font-display text-[32px] font-light text-ink">How many <span class="italic text-maroon">guests?</span></h2>
+<div class="mt-9">
+<div class="font-display text-[68px] font-light leading-none text-maroon" id="guestValue">200</div>
+<p class="mt-1 text-[11px] uppercase tracking-[0.2em] text-ink/40">guests</p>
+</div>
+<div class="mt-8 px-2">
+<input class="luxe" id="guestTrack" max="1000" min="20" oninput="onGuests(this.value)" step="10" type="range" value="200"/>
+<div class="mt-1 flex justify-between text-[10.5px] uppercase tracking-[0.12em] text-ink/40">
+<span>20</span><span class="text-gold-deep">300</span><span>1,000</span>
+</div>
+</div>
+<button class="mt-10 w-full rounded-full bg-maroon py-4 text-[14px] font-medium tracking-[0.04em] text-ivory shadow-[0_18px_40px_-20px_rgba(200,90,34,.6)]" onclick="confirmGuests()">Continue</button>
+</div>
+</section>
+<section class="screen" id="screen-budget"><div class="panels" id="budgetPanels"></div></section>
+<section class="screen" id="screen-venueType"><div class="panels" id="venueTypePanels"></div></section>
+<!-- LOCATION -->
+<section class="screen" id="screen-location">
+<div class="pad-top pad-bottom flex min-h-full flex-col justify-center px-6">
+<p class="js-step-label text-[10px] font-medium uppercase tracking-[0.22em] text-gold-deep" data-step="location">Step 7 of 8 — Location</p>
+<h2 class="mt-2 font-display text-[32px] font-light text-ink">Where are you <span class="italic text-maroon">based?</span></h2>
+<p class="mt-1 text-[13px] text-ink/50">We'll only show venues inside your travel radius.</p>
+<div class="mt-7 space-y-3">
+<button class="flex w-full items-center justify-center gap-2.5 rounded-full bg-maroon py-4 text-[13.5px] font-medium text-ivory shadow-[0_18px_40px_-20px_rgba(200,90,34,.6)] transition active:scale-[.98]" onclick="usePreciseLocation()">
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M12 21s-7-6.2-7-11a7 7 0 1114 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.6"></circle></svg>
           Use precise location
         </button>
-        <button onclick="showManualLocation()" class="w-full rounded-full border border-gold/70 py-3.5 text-[13.5px] font-medium text-maroon transition active:scale-[.98]">Select manually</button>
-      </div>
-      <div id="manualLocSection" class="mt-6 hidden">
-        <div class="rounded-[24px] border border-ink/10 bg-white p-4">
-          <p class="text-[10px] uppercase tracking-[0.18em] text-ink/40">City</p>
-          <div class="mt-2.5 flex gap-2">
-            <button onclick="selectCity('Islamabad')" data-city="Islamabad" class="city-chip flex-1 rounded-full border border-ink/10 py-2.5 text-[13px] text-ink/60 transition">Islamabad</button>
-            <button onclick="selectCity('Rawalpindi')" data-city="Rawalpindi" class="city-chip flex-1 rounded-full border border-ink/10 py-2.5 text-[13px] text-ink/60 transition">Rawalpindi</button>
-          </div>
-          <button onclick="openAreaSheet()" class="mt-3 flex w-full items-center justify-between rounded-2xl bg-blush px-4 py-3 text-[13px] text-maroon-deep">
-            <span id="areaLabel">Choose your area</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6l6 6-6 6"/></svg>
-          </button>
-        </div>
-      </div>
-      <p id="locStatus" class="mt-4 hidden rounded-2xl bg-blush px-4 py-3 text-[12.5px] leading-relaxed text-maroon-deep"></p>
-      <button id="locNextBtn" disabled onclick="finishPreferenceStep('location')"
-        class="mt-7 w-full rounded-full bg-maroon py-4 text-[14px] font-medium tracking-[0.04em] text-ivory shadow-[0_18px_40px_-20px_rgba(200,90,34,.6)] transition disabled:opacity-30">Continue</button>
-    </div>
-  </section>
-
-  <!-- DISTANCE -->
-  <section class="screen" id="screen-distance">
-    <div class="pad-top pad-bottom flex min-h-full flex-col justify-center px-7 text-center">
-      <p class="js-step-label text-[10px] font-medium uppercase tracking-[0.22em] text-gold-deep" data-step="distance">Step 8 of 8 — Distance</p>
-      <h2 class="mt-2 font-display text-[32px] font-light text-ink">How far will you <span class="italic text-maroon">travel?</span></h2>
-      <div class="mt-9">
-        <div id="distValue" class="font-display text-[64px] font-light leading-none text-maroon">15</div>
-        <p class="mt-1 text-[11px] uppercase tracking-[0.2em] text-ink/40">kilometres</p>
-      </div>
-      <div class="mt-8 px-2">
-        <input type="range" class="luxe" id="distTrack" min="1" max="50" step="1" value="15" oninput="onDistance(this.value)">
-        <div class="mt-1 flex justify-between text-[10.5px] uppercase tracking-[0.12em] text-ink/40"><span>1 km</span><span>50 km</span></div>
-      </div>
-      <button onclick="prefs.maxDistance=currentDistance;finishPreferenceStep('distance')"
-        class="mt-10 w-full rounded-full bg-maroon py-4 text-[14px] font-medium tracking-[0.04em] text-ivory shadow-[0_18px_40px_-20px_rgba(200,90,34,.6)]">Continue</button>
-    </div>
-  </section>
-
-  <!-- CONFIRMATION -->
-  <section class="screen" id="screen-confirmation">
-    <div class="pad-top pad-bottom px-6">
-      <p class="text-[10px] font-medium uppercase tracking-[0.22em] text-gold-deep">Almost there</p>
-      <h2 class="mt-2 font-display text-[34px] font-light leading-tight text-ink">Your <span class="italic text-maroon">preferences</span></h2>
-      <p class="mt-1 text-[13px] text-ink/50">Tap any line to change it.</p>
-      <div id="prefsSummary" class="mt-6 space-y-2.5"></div>
-      <button onclick="goToStep('loading')" class="mt-7 w-full rounded-full bg-gradient-to-r from-[#F1824A] to-[#C85A22] py-4 text-[14px] font-medium text-white shadow-[0_18px_40px_-18px_rgba(200,90,34,.5)]">See matching venues</button>
-      <button onclick="startOver()" class="mt-3 w-full py-2 text-[11.5px] uppercase tracking-[0.16em] text-ink/40">Start over</button>
-    </div>
-  </section>
-
-  <!-- LOADING -->
-  <section class="screen" id="screen-loading">
-    <div class="flex min-h-full flex-col items-center justify-center px-8 text-center">
-      <div class="relative flex h-20 w-20 items-center justify-center">
-        <div class="spin absolute inset-0 rounded-full border border-gold/30 border-t-gold"></div>
-        <svg width="20" height="20" viewBox="0 0 24 24" class="text-maroon"><path d="M12 1.5l2.5 8 8 2.5-8 2.5L12 22.5 9.5 14.5 1.5 12 9.5 9.5z" fill="currentColor"/></svg>
-      </div>
-      <h2 class="mt-7 font-display text-[28px] font-light text-ink">Curating your venues</h2>
-      <p class="mt-2 text-[12.5px] text-ink/50">Matching date, guests, budget and distance…</p>
-    </div>
-  </section>
-
-  <!-- VENUE DISPLAY -->
-  <section class="screen" id="screen-venueDisplay" style="background:#140E0A">
-    <div id="venueSlides" class="absolute inset-0"></div>
-    <button onclick="goToConfirmFromVenueDisplay()" id="venueUpdateBtn" style="display:none"
-      class="absolute right-4 top-[max(14px,env(safe-area-inset-top))] z-40 rounded-full border border-white/30 bg-black/40 px-3.5 py-1.5 text-[10.5px] font-medium uppercase tracking-[0.14em] text-white backdrop-blur-md">
+<button class="w-full rounded-full border border-gold/70 py-3.5 text-[13.5px] font-medium text-maroon transition active:scale-[.98]" onclick="showManualLocation()">Select manually</button>
+</div>
+<div class="mt-6 hidden" id="manualLocSection">
+<div class="rounded-[24px] border border-ink/10 bg-white p-4">
+<p class="text-[10px] uppercase tracking-[0.18em] text-ink/40">City</p>
+<div class="mt-2.5 flex gap-2">
+<button class="city-chip flex-1 rounded-full border border-ink/10 py-2.5 text-[13px] text-ink/60 transition" data-city="Islamabad" onclick="selectCity('Islamabad')">Islamabad</button>
+<button class="city-chip flex-1 rounded-full border border-ink/10 py-2.5 text-[13px] text-ink/60 transition" data-city="Rawalpindi" onclick="selectCity('Rawalpindi')">Rawalpindi</button>
+</div>
+<button class="mt-3 flex w-full items-center justify-between rounded-2xl bg-blush px-4 py-3 text-[13px] text-maroon-deep" onclick="openAreaSheet()">
+<span id="areaLabel">Choose your area</span>
+<svg fill="none" height="16" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M9 6l6 6-6 6"></path></svg>
+</button>
+</div>
+</div>
+<p class="mt-4 hidden rounded-2xl bg-blush px-4 py-3 text-[12.5px] leading-relaxed text-maroon-deep" id="locStatus"></p>
+<button class="mt-7 w-full rounded-full bg-maroon py-4 text-[14px] font-medium tracking-[0.04em] text-ivory shadow-[0_18px_40px_-20px_rgba(200,90,34,.6)] transition disabled:opacity-30" disabled="" id="locNextBtn" onclick="finishPreferenceStep('location')">Continue</button>
+</div>
+</section>
+<!-- DISTANCE -->
+<section class="screen" id="screen-distance">
+<div class="pad-top pad-bottom flex min-h-full flex-col justify-center px-7 text-center">
+<p class="js-step-label text-[10px] font-medium uppercase tracking-[0.22em] text-gold-deep" data-step="distance">Step 8 of 8 — Distance</p>
+<h2 class="mt-2 font-display text-[32px] font-light text-ink">How far will you <span class="italic text-maroon">travel?</span></h2>
+<div class="mt-9">
+<div class="font-display text-[64px] font-light leading-none text-maroon" id="distValue">15</div>
+<p class="mt-1 text-[11px] uppercase tracking-[0.2em] text-ink/40">kilometres</p>
+</div>
+<div class="mt-8 px-2">
+<input class="luxe" id="distTrack" max="50" min="1" oninput="onDistance(this.value)" step="1" type="range" value="15"/>
+<div class="mt-1 flex justify-between text-[10.5px] uppercase tracking-[0.12em] text-ink/40"><span>1 km</span><span>50 km</span></div>
+</div>
+<button class="mt-10 w-full rounded-full bg-maroon py-4 text-[14px] font-medium tracking-[0.04em] text-ivory shadow-[0_18px_40px_-20px_rgba(200,90,34,.6)]" onclick="prefs.maxDistance=currentDistance;finishPreferenceStep('distance')">Continue</button>
+</div>
+</section>
+<!-- CONFIRMATION -->
+<section class="screen" id="screen-confirmation">
+<div class="pad-top pad-bottom px-6">
+<p class="text-[10px] font-medium uppercase tracking-[0.22em] text-gold-deep">Almost there</p>
+<h2 class="mt-2 font-display text-[34px] font-light leading-tight text-ink">Your <span class="italic text-maroon">preferences</span></h2>
+<p class="mt-1 text-[13px] text-ink/50">Tap any line to change it.</p>
+<div class="mt-6 space-y-2.5" id="prefsSummary"></div>
+<button class="mt-7 w-full rounded-full bg-gradient-to-r from-[#F1824A] to-[#C85A22] py-4 text-[14px] font-medium text-white shadow-[0_18px_40px_-18px_rgba(200,90,34,.5)]" onclick="goToStep('loading')">See matching venues</button>
+<button class="mt-3 w-full py-2 text-[11.5px] uppercase tracking-[0.16em] text-ink/40" onclick="startOver()">Start over</button>
+</div>
+</section>
+<!-- LOADING -->
+<section class="screen" id="screen-loading">
+<div class="flex min-h-full flex-col items-center justify-center px-8 text-center">
+<div class="relative flex h-20 w-20 items-center justify-center">
+<div class="spin absolute inset-0 rounded-full border border-gold/30 border-t-gold"></div>
+<svg class="text-maroon" height="20" viewbox="0 0 24 24" width="20"><path d="M12 1.5l2.5 8 8 2.5-8 2.5L12 22.5 9.5 14.5 1.5 12 9.5 9.5z" fill="currentColor"></path></svg>
+</div>
+<h2 class="mt-7 font-display text-[28px] font-light text-ink">Curating your venues</h2>
+<p class="mt-2 text-[12.5px] text-ink/50">Matching date, guests, budget and distance…</p>
+</div>
+</section>
+<!-- VENUE DISPLAY -->
+<section class="screen" id="screen-venueDisplay" style="background:#140E0A">
+<div class="absolute inset-0" id="venueSlides"></div>
+<button class="absolute right-4 top-[max(14px,env(safe-area-inset-top))] z-40 rounded-full border border-white/30 bg-black/40 px-3.5 py-1.5 text-[10.5px] font-medium uppercase tracking-[0.14em] text-white backdrop-blur-md" id="venueUpdateBtn" onclick="goToConfirmFromVenueDisplay()" style="display:none">
       Preferences
     </button>
-    <button onclick="goToVenueSlide(currentVenueIdx-1)" id="venuePrevBtn" style="display:none"
-      class="absolute left-3 top-1/2 z-40 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/30 text-white backdrop-blur-md transition hover:bg-gold hover:text-[#3A1C0C]">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
-    </button>
-    <button onclick="goToVenueSlide(currentVenueIdx+1)" id="venueNextBtn" style="display:none"
-      class="absolute right-3 top-1/2 z-40 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/30 text-white backdrop-blur-md transition hover:bg-gold hover:text-[#3A1C0C]">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
-    </button>
-    <div id="venueDots" class="absolute bottom-[calc(env(safe-area-inset-bottom)+18px)] left-1/2 z-40 flex -translate-x-1/2 gap-1.5"></div>
-  </section>
-
-  <!-- NO VENUES -->
-  <section class="screen" id="screen-noVenues">
-    <div class="pad-top pad-bottom flex min-h-full flex-col items-center justify-center px-8 text-center">
-      <div class="float flex h-20 w-20 items-center justify-center rounded-full border border-gold/40 bg-blush">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C85A22" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4" stroke-linecap="round"/></svg>
-      </div>
-      <h2 class="mt-6 font-display text-[30px] font-light text-ink">No venues match <span class="italic text-maroon">yet</span></h2>
-      <p class="mt-2 max-w-[18rem] text-[13px] leading-relaxed text-ink/50">Your date, budget or distance is a little too tight. Widen one preference and we'll look again.</p>
-      <div class="mt-8 w-full space-y-3">
-        <button onclick="goToConfirmFromVenueDisplay()" class="w-full rounded-full border border-gold/70 py-3.5 text-[13.5px] font-medium text-maroon">Update preferences</button>
-        <button onclick="startOver()" class="w-full rounded-full bg-maroon py-3.5 text-[13.5px] font-medium text-ivory">Start over</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- SUCCESS -->
-  <section class="screen" id="screen-bookingSuccess">
-    <div class="pad-top pad-bottom flex min-h-full flex-col items-center justify-center px-8 text-center">
-      <div class="flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-[#F1824A] to-[#C85A22] shadow-[0_24px_50px_-24px_rgba(200,90,34,.5)]">
-        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-      </div>
-      <h2 class="mt-7 font-display text-[34px] font-light leading-tight text-ink">Request <span class="italic text-maroon">sent</span></h2>
-      <p class="mt-2 max-w-[19rem] text-[13px] leading-relaxed text-ink/50">Our team reviews every proposal before it reaches the venue. We'll be in touch shortly.</p>
-      <div class="mt-5 rounded-full border border-gold/50 bg-blush px-4 py-2 text-[12px] tracking-[0.08em] text-maroon-deep">
-        Booking <span id="successCode" class="font-medium">—</span>
-      </div>
-      <p id="redirectTimer" class="mt-6 text-[11.5px] uppercase tracking-[0.16em] text-ink/40">Back to venues in 8s</p>
-      <button onclick="redirectToVenueDisplay()" class="mt-6 w-full rounded-full bg-maroon py-3.5 text-[13.5px] font-medium text-ivory">Back to venues</button>
-    </div>
-  </section>
-
-  <!-- DASHBOARD -->
-  <section class="screen" id="screen-myBookings">
-    <div class="pad-top pad-bottom px-6">
-      <div class="flex items-center gap-4">
-        <div id="dashAvatar" class="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-maroon to-maroon-light font-display text-2xl text-white">A</div>
-        <div>
-          <p class="text-[10px] uppercase tracking-[0.2em] text-ink/40">Client dashboard</p>
-          <h2 id="dashboardClientName" class="font-display text-[26px] font-light leading-tight text-ink">Welcome</h2>
-        </div>
-      </div>
-      <div class="mt-7 grid grid-cols-2 gap-3">
-        <button onclick="startNewBooking()" class="rounded-[22px] border border-ink/10 bg-white p-5 text-left transition hover:border-gold/60 hover:shadow-[0_18px_40px_-28px_rgba(200,90,34,.45)]">
-          <div class="flex h-9 w-9 items-center justify-center rounded-full bg-blush text-maroon">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-          </div>
-          <p class="mt-4 font-display text-[17px] text-ink">New booking</p>
-          <p class="mt-0.5 text-[11.5px] text-ink/40">Start a fresh search</p>
-        </button>
-        <button onclick="showMyBookingsList()" class="rounded-[22px] border border-ink/10 bg-white p-5 text-left transition hover:border-gold/60 hover:shadow-[0_18px_40px_-28px_rgba(200,90,34,.45)]">
-          <div class="flex h-9 w-9 items-center justify-center rounded-full bg-blush text-maroon">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-          </div>
-          <p class="mt-4 font-display text-[17px] text-ink">My bookings</p>
-          <p class="mt-0.5 text-[11.5px] text-ink/40">Track your requests</p>
-        </button>
-      </div>
-      <div id="bookingsListContainer" class="mt-8 hidden">
-        <div class="flex items-center gap-3">
-          <p class="text-[10px] font-medium uppercase tracking-[0.2em] text-gold-deep">Your requests</p>
-          <span class="h-px flex-1 hairline"></span>
-        </div>
-        <div id="bookingsList" class="mt-4 space-y-3"></div>
-      </div>
-      <button onclick="startOver()" class="mt-8 w-full py-2 text-[11.5px] uppercase tracking-[0.16em] text-ink/40">Back to home</button>
-    </div>
-  </section>
-
-  <!-- DETAILS -->
-  <div class="sheet-screen" id="screen-venueDetails">
-    <button onclick="closeDetails()" class="absolute left-4 top-[max(14px,env(safe-area-inset-top))] z-30 flex h-10 w-10 items-center justify-center rounded-full border border-white/40 bg-black/30 text-white backdrop-blur-md">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
-    </button>
-    <div class="sheet-scroll">
-      <div id="detailsContent" class="pb-[calc(env(safe-area-inset-bottom)+104px)]"></div>
-    </div>
-    <div id="bookBar" style="display:none"
-      class="absolute inset-x-0 bottom-0 z-30 border-t border-ink/10 bg-ivory/95 px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 backdrop-blur-md">
-      <div class="flex items-center gap-3">
-        <div class="min-w-0">
-          <p class="text-[9.5px] uppercase tracking-[0.16em] text-ink/40">Estimated total</p>
-          <p id="barTotal" class="font-display text-[20px] leading-tight text-maroon-deep">—</p>
-        </div>
-        <button onclick="attemptBooking()" class="ml-auto shrink-0 rounded-full bg-maroon px-6 py-3 text-[13px] font-medium text-ivory shadow-[0_16px_34px_-18px_rgba(200,90,34,.6)]">
+<button class="absolute left-3 top-1/2 z-40 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/30 text-white backdrop-blur-md transition hover:bg-gold hover:text-[#3A1C0C]" id="venuePrevBtn" onclick="goToVenueSlide(currentVenueIdx-1)" style="display:none">
+<svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="18"><path d="M15 18l-6-6 6-6"></path></svg>
+</button>
+<button class="absolute right-3 top-1/2 z-40 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/30 text-white backdrop-blur-md transition hover:bg-gold hover:text-[#3A1C0C]" id="venueNextBtn" onclick="goToVenueSlide(currentVenueIdx+1)" style="display:none">
+<svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="18"><path d="M9 6l6 6-6 6"></path></svg>
+</button>
+<div class="absolute bottom-[calc(env(safe-area-inset-bottom)+18px)] left-1/2 z-40 flex -translate-x-1/2 gap-1.5" id="venueDots"></div>
+</section>
+<!-- NO VENUES -->
+<section class="screen" id="screen-noVenues">
+<div class="pad-top pad-bottom flex min-h-full flex-col items-center justify-center px-8 text-center">
+<div class="float flex h-20 w-20 items-center justify-center rounded-full border border-gold/40 bg-blush">
+<svg fill="none" height="26" stroke="#C85A22" stroke-width="1.5" viewbox="0 0 24 24" width="26"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4" stroke-linecap="round"></path></svg>
+</div>
+<h2 class="mt-6 font-display text-[30px] font-light text-ink">No venues match <span class="italic text-maroon">yet</span></h2>
+<p class="mt-2 max-w-[18rem] text-[13px] leading-relaxed text-ink/50">Your date, budget or distance is a little too tight. Widen one preference and we'll look again.</p>
+<div class="mt-8 w-full space-y-3">
+<button class="w-full rounded-full border border-gold/70 py-3.5 text-[13.5px] font-medium text-maroon" onclick="goToConfirmFromVenueDisplay()">Update preferences</button>
+<button class="w-full rounded-full bg-maroon py-3.5 text-[13.5px] font-medium text-ivory" onclick="startOver()">Start over</button>
+</div>
+</div>
+</section>
+<!-- SUCCESS -->
+<section class="screen" id="screen-bookingSuccess">
+<div class="pad-top pad-bottom flex min-h-full flex-col items-center justify-center px-8 text-center">
+<div class="flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-[#F1824A] to-[#C85A22] shadow-[0_24px_50px_-24px_rgba(200,90,34,.5)]">
+<svg fill="none" height="34" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="34"><path d="M20 6L9 17l-5-5"></path></svg>
+</div>
+<h2 class="mt-7 font-display text-[34px] font-light leading-tight text-ink">Request <span class="italic text-maroon">sent</span></h2>
+<p class="mt-2 max-w-[19rem] text-[13px] leading-relaxed text-ink/50">Our team reviews every proposal before it reaches the venue. We'll be in touch shortly.</p>
+<div class="mt-5 rounded-full border border-gold/50 bg-blush px-4 py-2 text-[12px] tracking-[0.08em] text-maroon-deep">
+        Booking <span class="font-medium" id="successCode">—</span>
+</div>
+<p class="mt-6 text-[11.5px] uppercase tracking-[0.16em] text-ink/40" id="redirectTimer">Back to venues in 8s</p>
+<button class="mt-6 w-full rounded-full bg-maroon py-3.5 text-[13.5px] font-medium text-ivory" onclick="redirectToVenueDisplay()">Back to venues</button>
+</div>
+</section>
+<!-- DASHBOARD -->
+<section class="screen" id="screen-myBookings">
+<div class="pad-top pad-bottom px-6">
+<div class="flex items-center gap-4">
+<div class="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-maroon to-maroon-light font-display text-2xl text-white" id="dashAvatar">A</div>
+<div>
+<p class="text-[10px] uppercase tracking-[0.2em] text-ink/40">Client dashboard</p>
+<h2 class="font-display text-[26px] font-light leading-tight text-ink" id="dashboardClientName">Welcome</h2>
+</div>
+</div>
+<div class="mt-7 grid grid-cols-2 gap-3">
+<button class="rounded-[22px] border border-ink/10 bg-white p-5 text-left transition hover:border-gold/60 hover:shadow-[0_18px_40px_-28px_rgba(200,90,34,.45)]" onclick="startNewBooking()">
+<div class="flex h-9 w-9 items-center justify-center rounded-full bg-blush text-maroon">
+<svg fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" viewbox="0 0 24 24" width="17"><path d="M12 5v14M5 12h14"></path></svg>
+</div>
+<p class="mt-4 font-display text-[17px] text-ink">New booking</p>
+<p class="mt-0.5 text-[11.5px] text-ink/40">Start a fresh search</p>
+</button>
+<button class="rounded-[22px] border border-ink/10 bg-white p-5 text-left transition hover:border-gold/60 hover:shadow-[0_18px_40px_-28px_rgba(200,90,34,.45)]" onclick="showMyBookingsList()">
+<div class="flex h-9 w-9 items-center justify-center rounded-full bg-blush text-maroon">
+<svg fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="17"><path d="M4 6h16M4 12h16M4 18h10"></path></svg>
+</div>
+<p class="mt-4 font-display text-[17px] text-ink">My bookings</p>
+<p class="mt-0.5 text-[11.5px] text-ink/40">Track your requests</p>
+</button>
+</div>
+<div class="mt-8 hidden" id="bookingsListContainer">
+<div class="flex items-center gap-3">
+<p class="text-[10px] font-medium uppercase tracking-[0.2em] text-gold-deep">Your requests</p>
+<span class="h-px flex-1 hairline"></span>
+</div>
+<div class="mt-4 space-y-3" id="bookingsList"></div>
+</div>
+<button class="mt-8 w-full py-2 text-[11.5px] uppercase tracking-[0.16em] text-ink/40" onclick="startOver()">Back to home</button>
+</div>
+</section>
+<!-- DETAILS -->
+<div class="sheet-screen" id="screen-venueDetails">
+<button class="absolute left-4 top-[max(14px,env(safe-area-inset-top))] z-30 flex h-10 w-10 items-center justify-center rounded-full border border-white/40 bg-black/30 text-white backdrop-blur-md" onclick="closeDetails()">
+<svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="18"><path d="M15 18l-6-6 6-6"></path></svg>
+</button>
+<div class="sheet-scroll">
+<div class="pb-[calc(env(safe-area-inset-bottom)+104px)]" id="detailsContent"></div>
+</div>
+<div class="absolute inset-x-0 bottom-0 z-30 border-t border-ink/10 bg-ivory/95 px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 backdrop-blur-md" id="bookBar" style="display:none">
+<div class="flex items-center gap-3">
+<div class="min-w-0">
+<p class="text-[9.5px] uppercase tracking-[0.16em] text-ink/40">Estimated total</p>
+<p class="font-display text-[20px] leading-tight text-maroon-deep" id="barTotal">—</p>
+</div>
+<button class="ml-auto shrink-0 rounded-full bg-maroon px-6 py-3 text-[13px] font-medium text-ivory shadow-[0_16px_34px_-18px_rgba(200,90,34,.6)]" onclick="attemptBooking()">
           Book this venue
         </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- OVERLAYS -->
-  <div class="overlay" id="screen-verification">
-    <div class="sheet-card">
-      <div class="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-blush">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C85A22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
-      </div>
-      <h3 id="verifyTitle" class="text-center font-display text-[24px] font-light text-ink">Client verification</h3>
-      <p id="verifySubtitle" class="mt-1 text-center text-[12.5px] text-ink/50">Enter your Client ID to continue</p>
-      <input id="clientIdInput" type="text" placeholder="CLI001" autocomplete="off"
-        class="mt-5 w-full rounded-2xl border border-ink/10 bg-white px-4 py-3.5 text-center text-[15px] uppercase tracking-[0.18em] text-ink placeholder:text-ink/20 focus:border-gold focus:outline-none">
-      <p id="verifyError" class="mt-2 hidden text-center text-[12px] text-[#DC2626]"></p>
-      <button onclick="verifyClient()" class="mt-4 w-full rounded-full bg-maroon py-3.5 text-[13.5px] font-medium text-ivory">Verify</button>
-      <p class="mt-4 text-center text-[12px] text-ink/40">
-        New here?
-        <a id="whatsappLink" href="#" target="_blank" class="font-medium text-maroon underline underline-offset-4">Request a Client ID</a>
-      </p>
-    </div>
-  </div>
-
-  <div class="overlay" id="screen-welcomeClient">
-    <div class="sheet-card text-center">
-      <div id="clientAvatar" class="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-maroon to-maroon-light font-display text-3xl text-white">A</div>
-      <p class="mt-5 text-[10px] uppercase tracking-[0.22em] text-ink/40">Welcome back</p>
-      <h3 id="clientWelcomeName" class="mt-1 font-display text-[30px] font-light italic text-maroon">Ahmed Khan</h3>
-      <p class="mx-auto mt-2 max-w-[16rem] text-[12.5px] leading-relaxed text-ink/50">Lovely to see you again. Let's find the perfect venue.</p>
-      <div class="spin mx-auto mt-6 h-9 w-9 rounded-full border border-gold/30 border-t-gold"></div>
-    </div>
-  </div>
-
-  <div class="overlay" id="updateModal">
-    <div class="sheet-card">
-      <button onclick="closeUpdateModal()" class="absolute right-4 top-4 text-ink/30 hover:text-maroon">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-      </button>
-      <h3 class="font-display text-[22px] font-light text-ink">What would you like to change?</h3>
-      <div id="updateOptions" class="mt-4 space-y-2"></div>
-    </div>
-  </div>
-
-  <div class="overlay" id="guestUpdateModal">
-    <div class="sheet-card text-center">
-      <button onclick="closeGuestUpdateModal()" class="absolute right-4 top-4 text-ink/30 hover:text-maroon">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-      </button>
-      <h3 class="font-display text-[22px] font-light text-ink">Update guests</h3>
-      <div id="guestUpdateValue" class="mt-3 font-display text-[46px] font-light leading-none text-maroon">200</div>
-      <input type="range" class="luxe mt-4" id="guestUpdateTrack" min="20" max="1000" step="10" value="200" oninput="onGuestUpdate(this.value)">
-      <div class="mt-1 flex justify-between px-1 text-[10.5px] uppercase tracking-[0.12em] text-ink/40"><span>20</span><span>1,000</span></div>
-      <button onclick="saveGuestUpdate()" class="mt-5 w-full rounded-full bg-maroon py-3.5 text-[13.5px] font-medium text-ivory">Save</button>
-    </div>
-  </div>
-
-  <div class="overlay" id="warningModal">
-    <div class="sheet-card text-center"><div id="warningContent"></div></div>
-  </div>
-
-  <div class="overlay" id="finalConfirmModal">
-    <div class="sheet-card text-center">
-      <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-blush">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C85A22" stroke-width="1.6" stroke-linecap="round"><path d="M12 8v5"/><circle cx="12" cy="16.5" r=".8" fill="#C85A22"/><circle cx="12" cy="12" r="9"/></svg>
-      </div>
-      <h3 class="font-display text-[22px] font-light text-ink">Please note</h3>
-      <p class="mt-2 text-[13px] leading-relaxed text-ink/60">This is <span class="font-medium text-maroon">not a booking confirmation</span>. We review your preferences before sending them to the venue — please avoid duplicate requests for the same venue.</p>
-      <button onclick="submitBooking()" class="mt-5 w-full rounded-full bg-maroon py-3.5 text-[13.5px] font-medium text-ivory">I understand</button>
-      <button onclick="closeOverlay('finalConfirmModal')" class="mt-2 w-full py-2 text-[11.5px] uppercase tracking-[0.14em] text-ink/40">Cancel</button>
-    </div>
-  </div>
-
-  <div class="overlay" id="sendingModal">
-    <div class="text-center">
-      <div class="mx-auto flex items-center justify-center gap-1.5">
-        <span class="h-2.5 w-2.5 animate-bounce rounded-full bg-gold [animation-delay:0ms]"></span>
-        <span class="h-2.5 w-2.5 animate-bounce rounded-full bg-gold [animation-delay:150ms]"></span>
-        <span class="h-2.5 w-2.5 animate-bounce rounded-full bg-gold [animation-delay:300ms]"></span>
-      </div>
-      <h3 class="mt-5 font-display text-[24px] font-light text-white">Sending your proposal…</h3>
-      <p class="mt-1 text-[12.5px] text-white/60">One moment while we process it.</p>
-    </div>
-  </div>
-
-  <div class="overlay" id="venueBookedModal">
-    <div class="sheet-card text-center">
-      <button onclick="closeVenueBookedModal()" class="absolute right-4 top-4 text-ink/30 hover:text-maroon">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-      </button>
-      <h3 class="font-display text-[22px] font-light text-ink">Request already sent</h3>
-      <p id="venueBookedMsg" class="mt-2 text-[13px] leading-relaxed text-ink/60"></p>
-      <div class="mt-5 space-y-2">
-        <button id="venueBookedUpdateBtn" onclick="handleVenueBookedUpdate()" class="w-full rounded-full border border-gold/70 py-3 text-[13px] font-medium text-maroon">Update preferences</button>
-        <button onclick="handleVenueBookedCancel()" class="w-full rounded-full border border-[#DC2626]/40 py-3 text-[13px] font-medium text-[#DC2626]">Cancel request</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="overlay" id="premadeUnavailableModal">
-    <div class="sheet-card text-center">
-      <button onclick="closeOverlay('premadeUnavailableModal')" class="absolute right-4 top-4 text-ink/30 hover:text-maroon">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-      </button>
-      <h3 class="font-display text-[22px] font-light text-ink">Pre-made menus unavailable</h3>
-      <p id="premadeUnavailableMsg" class="mt-2 text-[13px] leading-relaxed text-ink/60"></p>
-      <button onclick="closeOverlay('premadeUnavailableModal')" class="mt-5 w-full rounded-full bg-maroon py-3.5 text-[13.5px] font-medium text-ivory">Got it</button>
-    </div>
-  </div>
-
-  <div class="overlay" id="customMenuTypeModal">
-    <div class="sheet-card text-center">
-      <button onclick="closeOverlay('customMenuTypeModal')" class="absolute right-4 top-4 text-ink/30 hover:text-maroon">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-      </button>
-      <h3 class="font-display text-[22px] font-light text-ink">What kind of menu?</h3>
-      <p class="mt-1 text-[12.5px] text-ink/50">Choose how you'd like to build it.</p>
-      <div class="mt-5 space-y-2.5">
-        <button onclick="selectCustomMenuType('single')" class="w-full rounded-2xl border border-ink/10 bg-white px-4 py-4 text-left transition hover:border-gold">
-          <span class="font-display text-[17px] text-ink">Single dish menu</span>
-          <span class="mt-0.5 block text-[11.5px] text-ink/40">A curated set with a few choices</span>
-        </button>
-        <button onclick="selectCustomMenuType('multiple')" class="w-full rounded-2xl border border-ink/10 bg-white px-4 py-4 text-left transition hover:border-gold">
-          <span class="font-display text-[17px] text-ink">Multiple dish menu</span>
-          <span class="mt-0.5 block text-[11.5px] text-ink/40">Build a full dastarkhan course by course</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <div class="overlay" id="slashChoiceModal">
-    <div class="sheet-card">
-      <button onclick="closeOverlay('slashChoiceModal')" class="absolute right-4 top-4 text-ink/30 hover:text-maroon">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-      </button>
-      <p id="slashChoiceCategory" class="text-[10px] uppercase tracking-[0.2em] text-gold-deep"></p>
-      <h3 class="mt-1 font-display text-[22px] font-light text-ink">Pick one</h3>
-      <div id="slashChoiceOptions" class="mt-4 space-y-2"></div>
-    </div>
-  </div>
-
-  <div class="overlay" id="areaModal">
-    <div class="sheet-card">
-      <button onclick="closeAreaSheet()" class="absolute right-4 top-4 text-ink/30 hover:text-maroon">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-      </button>
-      <h3 id="areaSheetTitle" class="font-display text-[22px] font-light text-ink">Select your area</h3>
-      <input id="areaSearch" type="text" placeholder="Search area…" oninput="filterAreas(this.value)"
-        class="mt-3 w-full rounded-2xl border border-ink/10 bg-white px-4 py-2.5 text-[13px] text-ink focus:border-gold focus:outline-none">
-      <div id="areaList" class="no-scrollbar mt-3 max-h-[52vh] space-y-1.5 overflow-y-auto"></div>
-    </div>
-  </div>
-
-  <div class="overlay" id="bookingDetailModal">
-    <div class="sheet-card">
-      <button onclick="closeOverlay('bookingDetailModal')" class="absolute right-4 top-4 text-ink/30 hover:text-maroon">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-      </button>
-      <div id="bookingDetailContent"></div>
-    </div>
-  </div>
-
-  <div class="zoom" id="zoomOverlay" onclick="closeZoom()">
-    <img id="zoomImg" src="" alt="">
-  </div>
-
-  <canvas id="confetti" class="pointer-events-none absolute inset-0 z-[120]"></canvas>
 </div>
-
+</div>
+</div>
+<!-- OVERLAYS -->
+<div class="overlay" id="screen-verification">
+<div class="sheet-card">
+<div class="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-blush">
+<svg fill="none" height="20" stroke="#C85A22" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="20"><rect height="10" rx="2.5" width="16" x="4" y="10"></rect><path d="M8 10V7a4 4 0 018 0v3"></path></svg>
+</div>
+<h3 class="text-center font-display text-[24px] font-light text-ink" id="verifyTitle">Client verification</h3>
+<p class="mt-1 text-center text-[12.5px] text-ink/50" id="verifySubtitle">Enter your Client ID to continue</p>
+<input autocomplete="off" class="mt-5 w-full rounded-2xl border border-ink/10 bg-white px-4 py-3.5 text-center text-[15px] uppercase tracking-[0.18em] text-ink placeholder:text-ink/20 focus:border-gold focus:outline-none" id="clientIdInput" placeholder="CLI001" type="text"/>
+<p class="mt-2 hidden text-center text-[12px] text-[#DC2626]" id="verifyError"></p>
+<button class="mt-4 w-full rounded-full bg-maroon py-3.5 text-[13.5px] font-medium text-ivory" onclick="verifyClient()">Verify</button>
+<p class="mt-4 text-center text-[12px] text-ink/40">
+        New here?
+        <a class="font-medium text-maroon underline underline-offset-4" href="#" id="whatsappLink" target="_blank">Request a Client ID</a>
+</p>
+</div>
+</div>
+<div class="overlay" id="screen-welcomeClient">
+<div class="sheet-card text-center">
+<div class="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-maroon to-maroon-light font-display text-3xl text-white" id="clientAvatar">A</div>
+<p class="mt-5 text-[10px] uppercase tracking-[0.22em] text-ink/40">Welcome back</p>
+<h3 class="mt-1 font-display text-[30px] font-light italic text-maroon" id="clientWelcomeName">Ahmed Khan</h3>
+<p class="mx-auto mt-2 max-w-[16rem] text-[12.5px] leading-relaxed text-ink/50">Lovely to see you again. Let's find the perfect venue.</p>
+<div class="spin mx-auto mt-6 h-9 w-9 rounded-full border border-gold/30 border-t-gold"></div>
+</div>
+</div>
+<div class="overlay" id="updateModal">
+<div class="sheet-card">
+<button class="absolute right-4 top-4 text-ink/30 hover:text-maroon" onclick="closeUpdateModal()">
+<svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="18"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+</button>
+<h3 class="font-display text-[22px] font-light text-ink">What would you like to change?</h3>
+<div class="mt-4 space-y-2" id="updateOptions"></div>
+</div>
+</div>
+<div class="overlay" id="guestUpdateModal">
+<div class="sheet-card text-center">
+<button class="absolute right-4 top-4 text-ink/30 hover:text-maroon" onclick="closeGuestUpdateModal()">
+<svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="18"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+</button>
+<h3 class="font-display text-[22px] font-light text-ink">Update guests</h3>
+<div class="mt-3 font-display text-[46px] font-light leading-none text-maroon" id="guestUpdateValue">200</div>
+<input class="luxe mt-4" id="guestUpdateTrack" max="1000" min="20" oninput="onGuestUpdate(this.value)" step="10" type="range" value="200"/>
+<div class="mt-1 flex justify-between px-1 text-[10.5px] uppercase tracking-[0.12em] text-ink/40"><span>20</span><span>1,000</span></div>
+<button class="mt-5 w-full rounded-full bg-maroon py-3.5 text-[13.5px] font-medium text-ivory" onclick="saveGuestUpdate()">Save</button>
+</div>
+</div>
+<div class="overlay" id="warningModal">
+<div class="sheet-card text-center"><div id="warningContent"></div></div>
+</div>
+<div class="overlay" id="finalConfirmModal">
+<div class="sheet-card text-center">
+<div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-blush">
+<svg fill="none" height="20" stroke="#C85A22" stroke-linecap="round" stroke-width="1.6" viewbox="0 0 24 24" width="20"><path d="M12 8v5"></path><circle cx="12" cy="16.5" fill="#C85A22" r=".8"></circle><circle cx="12" cy="12" r="9"></circle></svg>
+</div>
+<h3 class="font-display text-[22px] font-light text-ink">Please note</h3>
+<p class="mt-2 text-[13px] leading-relaxed text-ink/60">This is <span class="font-medium text-maroon">not a booking confirmation</span>. We review your preferences before sending them to the venue — please avoid duplicate requests for the same venue.</p>
+<button class="mt-5 w-full rounded-full bg-maroon py-3.5 text-[13.5px] font-medium text-ivory" onclick="submitBooking()">I understand</button>
+<button class="mt-2 w-full py-2 text-[11.5px] uppercase tracking-[0.14em] text-ink/40" onclick="closeOverlay('finalConfirmModal')">Cancel</button>
+</div>
+</div>
+<div class="overlay" id="sendingModal">
+<div class="text-center">
+<div class="mx-auto flex items-center justify-center gap-1.5">
+<span class="h-2.5 w-2.5 animate-bounce rounded-full bg-gold [animation-delay:0ms]"></span>
+<span class="h-2.5 w-2.5 animate-bounce rounded-full bg-gold [animation-delay:150ms]"></span>
+<span class="h-2.5 w-2.5 animate-bounce rounded-full bg-gold [animation-delay:300ms]"></span>
+</div>
+<h3 class="mt-5 font-display text-[24px] font-light text-white">Sending your proposal…</h3>
+<p class="mt-1 text-[12.5px] text-white/60">One moment while we process it.</p>
+</div>
+</div>
+<div class="overlay" id="venueBookedModal">
+<div class="sheet-card text-center">
+<button class="absolute right-4 top-4 text-ink/30 hover:text-maroon" onclick="closeVenueBookedModal()">
+<svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="18"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+</button>
+<h3 class="font-display text-[22px] font-light text-ink">Request already sent</h3>
+<p class="mt-2 text-[13px] leading-relaxed text-ink/60" id="venueBookedMsg"></p>
+<div class="mt-5 space-y-2">
+<button class="w-full rounded-full border border-gold/70 py-3 text-[13px] font-medium text-maroon" id="venueBookedUpdateBtn" onclick="handleVenueBookedUpdate()">Update preferences</button>
+<button class="w-full rounded-full border border-[#DC2626]/40 py-3 text-[13px] font-medium text-[#DC2626]" onclick="handleVenueBookedCancel()">Cancel request</button>
+</div>
+</div>
+</div>
+<div class="overlay" id="premadeUnavailableModal">
+<div class="sheet-card text-center">
+<button class="absolute right-4 top-4 text-ink/30 hover:text-maroon" onclick="closeOverlay('premadeUnavailableModal')">
+<svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="18"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+</button>
+<h3 class="font-display text-[22px] font-light text-ink">Pre-made menus unavailable</h3>
+<p class="mt-2 text-[13px] leading-relaxed text-ink/60" id="premadeUnavailableMsg"></p>
+<button class="mt-5 w-full rounded-full bg-maroon py-3.5 text-[13.5px] font-medium text-ivory" onclick="closeOverlay('premadeUnavailableModal')">Got it</button>
+</div>
+</div>
+<div class="overlay" id="customMenuTypeModal">
+<div class="sheet-card text-center">
+<button class="absolute right-4 top-4 text-ink/30 hover:text-maroon" onclick="closeOverlay('customMenuTypeModal')">
+<svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="18"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+</button>
+<h3 class="font-display text-[22px] font-light text-ink">What kind of menu?</h3>
+<p class="mt-1 text-[12.5px] text-ink/50">Choose how you'd like to build it.</p>
+<div class="mt-5 space-y-2.5">
+<button class="w-full rounded-2xl border border-ink/10 bg-white px-4 py-4 text-left transition hover:border-gold" onclick="selectCustomMenuType('single')">
+<span class="font-display text-[17px] text-ink">Single dish menu</span>
+<span class="mt-0.5 block text-[11.5px] text-ink/40">A curated set with a few choices</span>
+</button>
+<button class="w-full rounded-2xl border border-ink/10 bg-white px-4 py-4 text-left transition hover:border-gold" onclick="selectCustomMenuType('multiple')">
+<span class="font-display text-[17px] text-ink">Multiple dish menu</span>
+<span class="mt-0.5 block text-[11.5px] text-ink/40">Build a full dastarkhan course by course</span>
+</button>
+</div>
+</div>
+</div>
+<div class="overlay" id="slashChoiceModal">
+<div class="sheet-card">
+<button class="absolute right-4 top-4 text-ink/30 hover:text-maroon" onclick="closeOverlay('slashChoiceModal')">
+<svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="18"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+</button>
+<p class="text-[10px] uppercase tracking-[0.2em] text-gold-deep" id="slashChoiceCategory"></p>
+<h3 class="mt-1 font-display text-[22px] font-light text-ink">Pick one</h3>
+<div class="mt-4 space-y-2" id="slashChoiceOptions"></div>
+</div>
+</div>
+<div class="overlay" id="areaModal">
+<div class="sheet-card">
+<button class="absolute right-4 top-4 text-ink/30 hover:text-maroon" onclick="closeAreaSheet()">
+<svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="18"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+</button>
+<h3 class="font-display text-[22px] font-light text-ink" id="areaSheetTitle">Select your area</h3>
+<input class="mt-3 w-full rounded-2xl border border-ink/10 bg-white px-4 py-2.5 text-[13px] text-ink focus:border-gold focus:outline-none" id="areaSearch" oninput="filterAreas(this.value)" placeholder="Search area…" type="text"/>
+<div class="no-scrollbar mt-3 max-h-[52vh] space-y-1.5 overflow-y-auto" id="areaList"></div>
+</div>
+</div>
+<div class="overlay" id="bookingDetailModal">
+<div class="sheet-card">
+<button class="absolute right-4 top-4 text-ink/30 hover:text-maroon" onclick="closeOverlay('bookingDetailModal')">
+<svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="18"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+</button>
+<div id="bookingDetailContent"></div>
+</div>
+</div>
+<div class="zoom" id="zoomOverlay" onclick="closeZoom()">
+<img alt="" id="zoomImg" src=""/>
+</div>
+<canvas class="pointer-events-none absolute inset-0 z-[120]" id="confetti"></canvas>
+</div>
 <script>
 /* Mehfil — venue concierge. Single file, no build step. */
 const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxtftATf40YGf4w1wrmaQSL-90aIrB_wqu_EgRE83qyYXJYU5zeEzCuZe_F7KniHtQMDA/exec';
@@ -2204,12 +2223,201 @@ function handleGalleryFullscreenChange() {
 document.addEventListener('fullscreenchange', handleGalleryFullscreenChange);
 document.addEventListener('webkitfullscreenchange', handleGalleryFullscreenChange);
 
+/* ---------- live venue-photo welcome wall ---------- */
+function shuffleWallItems(items) {
+  const copy = items.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function isWallImageUrl(value) {
+  if (typeof value !== 'string') return false;
+  const url = value.trim();
+  if (!/^https?:\/\//i.test(url)) return false;
+  if (/\.(mp4|m4v|mov|webm|avi|m3u8)(?:$|[?#])/i.test(url)) return false;
+  if (typeof isMp4Url === 'function' && isMp4Url(url)) return false;
+  return true;
+}
+
+function chooseWelcomeWallPhotos(venueList, limit = 54) {
+  const candidates = [];
+  (Array.isArray(venueList) ? venueList : []).forEach((venue, venueIndex) => {
+    const venueId = String(venue.id || venue.venueId || venue.name || ('venue-' + venueIndex));
+    (Array.isArray(venue.images) ? venue.images : []).forEach(url => {
+      if (isWallImageUrl(url)) candidates.push({ venueId, url: url.trim() });
+    });
+  });
+  // Use only unique image URLs returned by the live venue database.
+  const pool = shuffleWallItems([...new Set(candidates.map(item => item.url))]);
+  if (!pool.length) return [];
+  const chosen = pool.slice(0, limit);
+  // If the database has fewer than 54 unique photos, randomly reuse its own photos to fill the collage.
+  while (chosen.length < limit) {
+    for (const url of shuffleWallItems(pool)) {
+      if (chosen.length >= limit) break;
+      chosen.push(url);
+    }
+  }
+  return chosen;
+}
+
+function updateWelcomeWallLoader(loaded, total) {
+  const percent = document.getElementById('welcomeWallLoaderPercent');
+  const value = total ? Math.min(100, Math.round((loaded / total) * 100)) : 0;
+  if (percent) percent.textContent = value + '%';
+}
+
+function finishWelcomeWallLoader() {
+  const loader = document.getElementById('welcomeWallPreloader');
+  if (!loader || loader.classList.contains('is-done')) return;
+  loader.classList.add('is-done');
+  window.setTimeout(() => { if (loader.parentNode) loader.remove(); }, 750);
+}
+
+function renderWelcomeWall(photoUrls) {
+  const wall = document.getElementById('welcomeWall');
+  const trackA = document.getElementById('welcomeWallTrackA');
+  const trackB = document.getElementById('welcomeWallTrackB');
+  if (!wall || !trackA || !trackB || !photoUrls.length) {
+    finishWelcomeWallLoader();
+    return;
+  }
+
+  const gridsPerTrack = 3;
+  const gridPhotos = Array.from({ length: gridsPerTrack }, () => []);
+  photoUrls.forEach((url, index) => gridPhotos[index % gridsPerTrack].push(url));
+  const trackMarkup = gridPhotos.map((urls, gridIndex) =>
+    '<div class="welcome-wall-grid" data-wall-grid="' + gridIndex + '">' + urls.map(url => {
+      const safeUrl = url.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+      return '<img alt="" decoding="async" loading="eager" fetchpriority="auto" referrerpolicy="no-referrer" data-wall-src="' + safeUrl + '">';
+    }).join('') + '</div>'
+  ).join('');
+
+  trackA.innerHTML = trackMarkup;
+  trackB.innerHTML = trackMarkup;
+  [trackA, trackB].forEach(track => {
+    track.style.height = '300%';
+    track.querySelectorAll('.welcome-wall-grid').forEach(grid => {
+      grid.style.flexBasis = '33.333333%';
+      grid.style.height = '33.333333%';
+    });
+  });
+  trackB.style.top = '300%';
+
+  // Request every unique photo immediately. The second track uses the same
+  // URLs, so the browser can reuse its in-flight request/cache for the loop.
+  const images = [...trackA.querySelectorAll('img[data-wall-src]')];
+  const total = images.length;
+  let loaded = 0;
+  let settled = 0;
+  let finished = false;
+  updateWelcomeWallLoader(0, total);
+
+  const maybeFinish = () => {
+    if (finished) return;
+    if (settled === total) {
+      finished = true;
+      const successfulSources = images.filter(image => image.naturalWidth > 0).map(image => image.currentSrc || image.src);
+      const failedImages = images.filter(image => image.naturalWidth === 0);
+      if (successfulSources.length) {
+        Promise.all(failedImages.map((image, index) => new Promise(resolve => {
+          const replacementUrl = successfulSources[index % successfulSources.length];
+          image.onload = () => resolve();
+          image.onerror = () => resolve();
+          image.src = replacementUrl;
+          image.classList.add('welcome-wall-image-reused');
+          if (image.complete && image.naturalWidth > 0) resolve();
+        }))).then(() => {
+          updateWelcomeWallLoader(total, total);
+          finishWelcomeWallLoader();
+        });
+      } else {
+        updateWelcomeWallLoader(0, total);
+      }
+    }
+  };
+
+  images.forEach(img => {
+    const done = success => {
+      if (img.dataset.wallSettled) return;
+      img.dataset.wallSettled = '1';
+      settled++;
+      if (success) loaded++;
+      updateWelcomeWallLoader(loaded, total);
+      maybeFinish();
+    };
+    img.addEventListener('load', () => done(true), { once: true });
+    img.addEventListener('error', () => done(false), { once: true });
+    img.src = img.dataset.wallSrc;
+    img.removeAttribute('data-wall-src');
+    if (img.complete) {
+      // Cached images may already be complete before the load handler runs.
+      queueMicrotask(() => done(img.naturalWidth > 0));
+    }
+  });
+}
+
+function extractWelcomeWallVenues(payload) {
+  if (!payload || !Array.isArray(payload.venues)) return [];
+  return payload.venues.map((venue, index) => {
+    let images = venue.images || venue.Images || venue.imageUrls || venue.photos || [];
+    if (typeof images === 'string') {
+      // The sheet stores multiple image URLs pipe-separated. Also accept
+      // newline-separated values for older/manual sheet entries.
+      images = images.split(/[|\r\n]+/).map(value => value.trim()).filter(Boolean);
+    }
+    if (!Array.isArray(images)) images = [];
+    images = images.map(item => {
+      if (typeof item === 'string') return item.trim();
+      if (item && typeof item === 'object') {
+        return String(item.url || item.src || item.imageUrl || item.fileUrl || '').trim();
+      }
+      return '';
+    }).filter(Boolean);
+    return { id: String(venue.id || venue.VenueID || venue.venueId || ('venue-' + index)), images };
+  });
+}
+
+async function fetchWelcomeWallPhotos() {
+  const endpoints = [
+    APPS_SCRIPT_URL + '?action=getWelcomeWallImages',
+    APPS_SCRIPT_URL + '?action=getData'
+  ];
+  let lastError = null;
+  for (const endpoint of endpoints) {
+    try {
+      const response = await fetch(endpoint, { cache: 'no-store' });
+      if (!response.ok) throw new Error('Venue photo feed returned HTTP ' + response.status);
+      const payload = await response.json();
+      if (payload && payload.success === false) throw new Error(payload.error || 'Venue photo feed failed');
+      const databaseVenues = extractWelcomeWallVenues(payload);
+      const photos = chooseWelcomeWallPhotos(databaseVenues, 54);
+      if (photos.length) {
+        renderWelcomeWall(photos);
+        return;
+      }
+      lastError = new Error('No usable venue photo URLs were returned by the database.');
+    } catch (error) {
+      lastError = error;
+      console.warn('Welcome-wall database photo request failed:', endpoint, error);
+    }
+  }
+  console.error('Unable to populate welcome wall from database photos:', lastError);
+  updateWelcomeWallLoader(0, 0, 'No venue photographs are available in the database');
+  // Do not show sample images or reveal an empty black welcome screen.
+}
+
 /* ---------- optional live data ---------- */
 async function fetchFromSheets() {
   try {
     const res = await fetch(APPS_SCRIPT_URL + '?action=getData');
     const data = await res.json();
-    if (data.venues && data.venues.length) venues = data.venues;
+    if (data.venues && data.venues.length) {
+      venues = data.venues;
+    }
     if (data.unavailableDates) unavailableDates = data.unavailableDates;
     if (data.clients && data.clients.length) mockClients = data.clients;
     renderCalendar();
@@ -2226,6 +2434,7 @@ function init() {
   history.replaceState({ step: 'welcome' }, '', '');
   updateChrome();
   fetchFromSheets();
+  fetchWelcomeWallPhotos();
 }
 init();
 </script>
