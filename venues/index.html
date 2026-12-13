@@ -898,11 +898,43 @@ tailwind.config = {
 <input autocomplete="off" class="mt-5 w-full rounded-2xl border border-ink/10 bg-white px-4 py-3.5 text-center text-[15px] uppercase tracking-[0.18em] text-ink placeholder:text-ink/20 focus:border-gold focus:outline-none" id="clientIdInput" placeholder="CLI001" type="text"/>
 <p class="mt-2 hidden text-center text-[12px] text-[#DC2626]" id="verifyError"></p>
 <button class="mt-4 w-full rounded-full bg-maroon py-3.5 text-[13.5px] font-medium text-ivory" onclick="verifyClient()">Verify</button>
-<p class="mt-4 text-center text-[12px] text-ink/40">
-        New here?
-        <a class="font-medium text-maroon underline underline-offset-4" href="#" id="whatsappLink" target="_blank">Request a Client ID</a>
-</p>
+<a id="whatsappLink" href="#" hidden aria-hidden="true"></a>
+<div class="mt-5 rounded-2xl border-2 border-gold/60 bg-blush p-4 text-center shadow-sm">
+  <p class="text-[12px] font-semibold uppercase tracking-[0.12em] text-maroon">New to WideStar?</p>
+  <p class="mt-1 text-[12px] leading-relaxed text-ink/60">Don't have a Client ID yet? Request one and our team will contact you.</p>
+  <button class="mt-3 w-full rounded-full bg-maroon px-5 py-3.5 text-[13px] font-semibold text-white shadow-lg transition hover:bg-maroon-deep" onclick="openClientIdRequest()">Request a Client ID</button>
 </div>
+<p class="mt-3 text-center text-[11px] text-ink/35">Already have an ID? Enter it above to continue.</p>
+</div>
+</div>
+<div class="overlay" id="screen-clientIdRequest">
+  <div class="sheet-card">
+    <button class="absolute right-4 top-4 text-ink/35 hover:text-maroon" onclick="closeClientIdRequest()" aria-label="Close">✕</button>
+    <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-blush text-maroon"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24" width="22"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72l.45 2.8a2 2 0 0 1-.57 1.7L7.1 10.1a16 16 0 0 0 6 6l1.88-1.88a2 2 0 0 1 1.7-.57l2.8.45a2 2 0 0 1 1.72 2z"/></svg></div>
+    <h3 class="text-center font-display text-[24px] font-light text-ink">Request your Client ID</h3>
+    <p class="mt-2 text-center text-[12.5px] leading-relaxed text-ink/55">Just share your contact number. Our team will use your selected event preferences to prepare your Client ID request.</p>
+    <form class="mt-5" id="clientIdRequestForm" onsubmit="submitClientIdRequest(event)">
+      <label for="clientIdRequestPhone" class="mb-2 block text-[11px] font-medium uppercase tracking-[0.12em] text-ink/55">Contact number</label>
+      <input id="clientIdRequestPhone" type="tel" inputmode="tel" autocomplete="tel" required minlength="10" maxlength="20" placeholder="+92 300 1234567" class="w-full rounded-2xl border border-ink/15 bg-white px-4 py-3.5 text-[15px] text-ink outline-none focus:border-gold"/>
+      <p id="clientIdRequestError" class="mt-2 hidden text-center text-[12px] text-red-600" role="alert"></p>
+      <button id="clientIdRequestSubmit" type="submit" class="mt-4 w-full rounded-full bg-maroon py-3.5 text-[13.5px] font-semibold text-white shadow-lg">Send request</button>
+    </form>
+    <p class="mt-3 text-center text-[10.5px] text-ink/40">Your number and selected preferences will be sent to WideStar.</p>
+  </div>
+</div>
+<div class="overlay" id="screen-clientIdRequestSuccess">
+  <div class="sheet-card text-center">
+    <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald/10 text-emerald"><svg fill="none" height="28" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="28"><path d="m5 12 4 4L19 6"/></svg></div>
+    <p class="mt-5 text-[10px] font-semibold uppercase tracking-[0.2em] text-emerald">Request received</p>
+    <h3 class="mt-2 font-display text-[26px] font-light text-ink">You're all set!</h3>
+    <p class="mt-2 text-[12.5px] leading-relaxed text-ink/60">Thank you. Your booking inquiry has been sent to <strong>widestarpk@gmail.com</strong>. Our team will contact you to assign your Client ID.</p>
+    <div class="mt-5 rounded-2xl bg-blush px-4 py-4"><p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink/45">Expected contact in</p><div id="clientIdRequestCountdown" class="mt-1 font-display text-[38px] tabular-nums text-maroon">05:00</div><p class="text-[10.5px] text-ink/45">Please keep your phone available.</p></div>
+    <input id="clientIdRequestClientIdInput" type="text" autocomplete="off" autocapitalize="characters" placeholder="Enter your Client ID" class="mt-4 w-full rounded-2xl border border-ink/10 bg-white px-4 py-3.5 text-center text-[15px] uppercase tracking-[0.18em] text-ink placeholder:normal-case placeholder:tracking-normal placeholder:text-ink/25 focus:border-gold focus:outline-none" aria-label="Client ID"/>
+    <p id="clientIdRequestVerifyError" class="mt-2 hidden text-center text-[12px] text-red-600" role="alert"></p>
+    <button class="mt-4 w-full rounded-full bg-maroon py-3.5 text-[13px] font-medium text-white" onclick="verifyClientIdRequest()">See venues</button>
+    <button id="clientIdRequestResend" class="mt-3 hidden w-full rounded-full border border-gold/70 py-3 text-[12.5px] font-medium text-maroon" onclick="resendClientIdRequest()">I haven't been contacted.</button>
+    <p id="clientIdRequestApology" class="mt-4 hidden rounded-2xl border border-gold/30 bg-[#FFF9F0] px-4 py-3 text-left text-[12px] leading-relaxed text-ink/65" role="status">We're sorry to keep you waiting. Our booking managers are very busy right now. We're working hard on your Client ID request. Hold tight!</p>
+  </div>
 </div>
 <div class="overlay" id="screen-welcomeClient">
 <div class="sheet-card text-center">
@@ -1036,7 +1068,7 @@ tailwind.config = {
 </div>
 <script>
 /* Mehfil — venue concierge. Single file, no build step. */
-const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxtftATf40YGf4w1wrmaQSL-90aIrB_wqu_EgRE83qyYXJYU5zeEzCuZe_F7KniHtQMDA/exec';
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzN5J7E6XkunsLkCY4LI_vvU0pGHN8lSOFVNgxLFoEG_MVrsxAFWCYgvfGDJ8grpd-O0Q/exec';
 const WHATSAPP_URL = 'https://wa.me/923345833757?text=Hi%2C%20I%20would%20like%20to%20request%20a%20Client%20ID%20for%20venue%20booking.';
 const CANCEL_WHATSAPP_NUM = '923345833757';
 
@@ -1572,6 +1604,154 @@ function startLoading() {
   }, 1500);
 }
 
+let clientIdRequestCountdownInterval = null;
+let lastClientIdRequestPhone = "";
+let clientIdRequestResent = false;
+
+function openClientIdRequest() {
+  $('clientIdRequestPhone').value = '';
+  $('clientIdRequestError').classList.add('hidden');
+  $('clientIdRequestSubmit').disabled = false;
+  $('clientIdRequestSubmit').textContent = 'Send request';
+  closeOverlay('screen-verification');
+  openOverlay('screen-clientIdRequest');
+}
+
+function closeClientIdRequest() {
+  closeOverlay('screen-clientIdRequest');
+  openOverlay('screen-verification');
+}
+
+function requestPreferencesSnapshot() {
+  const budgetRanges = {
+    Economy: 'Up to PKR 100,000 (Economy)',
+    Standard: 'PKR 100,000 – 250,000 (Standard)',
+    Premium: 'PKR 250,000 – 500,000 (Premium)',
+    Luxury: 'Above PKR 500,000 (Luxury)'
+  };
+  const coords = prefs.coordinates && Number.isFinite(Number(prefs.coordinates.lat)) && Number.isFinite(Number(prefs.coordinates.lng))
+    ? { lat: Number(prefs.coordinates.lat), lng: Number(prefs.coordinates.lng) } : null;
+  return {
+    eventType: prefs.eventType || '', shaadiSubType: prefs.shaadiSubType || '',
+    eventDate: prefs.eventDate || '', guests: prefs.guests || '',
+    budget: budgetRanges[prefs.budgetCategory] || prefs.budgetCategory || '',
+    budgetCategory: prefs.budgetCategory || '',
+    venueType: prefs.venueType || '',
+    locationMethod: prefs.locationMethod || '', city: prefs.city || '', area: prefs.area || '',
+    coordinates: coords,
+    maxDistance: prefs.maxDistance || '', selections: selections || {}
+  };
+}
+
+function submitClientIdRequest(event) {
+  if (event) event.preventDefault();
+  const phone = $('clientIdRequestPhone').value.trim();
+  const digits = phone.replace(/\D/g, '');
+  const error = $('clientIdRequestError');
+  const button = $('clientIdRequestSubmit');
+  error.classList.add('hidden');
+  if (digits.length < 10 || digits.length > 15) {
+    error.textContent = 'Please enter a valid contact number with at least 10 digits.';
+    error.classList.remove('hidden'); return;
+  }
+  button.disabled = true; button.textContent = 'Sending…';
+  fetch(APPS_SCRIPT_URL, {
+    method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ action: 'requestClientId', phone: phone, preferences: requestPreferencesSnapshot() })
+  }).then(r => r.json()).then(result => {
+    if (!result || !result.success) throw new Error((result && result.error) || 'We could not submit your request.');
+    lastClientIdRequestPhone = phone; clientIdRequestResent = false;
+    closeOverlay('screen-clientIdRequest'); openClientIdRequestSuccess();
+  }).catch(err => {
+    error.textContent = err.message || 'We could not submit your request. Please try again.';
+    error.classList.remove('hidden'); button.disabled = false; button.textContent = 'Send request';
+  });
+}
+
+function openClientIdRequestSuccess() {
+  openOverlay('screen-clientIdRequestSuccess');
+  let seconds = 300;
+  const display = $('clientIdRequestCountdown');
+  const resend = $('clientIdRequestResend');
+  const apology = $('clientIdRequestApology');
+  resend.classList.add('hidden');
+  apology.classList.add('hidden');
+  resend.disabled = false;
+  resend.textContent = "I haven't been contacted.";
+  $('clientIdRequestClientIdInput').value = '';
+  $('clientIdRequestVerifyError').classList.add('hidden');
+  if (clientIdRequestCountdownInterval) clearInterval(clientIdRequestCountdownInterval);
+  const render = () => { display.textContent = String(Math.floor(seconds / 60)).padStart(2, '0') + ':' + String(seconds % 60).padStart(2, '0'); };
+  render();
+  clientIdRequestCountdownInterval = setInterval(() => {
+    seconds = Math.max(0, seconds - 1); render();
+    if (seconds <= 0) {
+      clearInterval(clientIdRequestCountdownInterval);
+      clientIdRequestCountdownInterval = null;
+      resend.classList.remove('hidden');
+    }
+  }, 1000);
+}
+
+function verifyClientIdRequest() {
+  const id = $('clientIdRequestClientIdInput').value.trim().toUpperCase();
+  const error = $('clientIdRequestVerifyError');
+  const button = document.querySelector('#screen-clientIdRequestSuccess button[onclick="verifyClientIdRequest()"]');
+  error.classList.add('hidden');
+  if (!id) {
+    error.textContent = 'Please enter your Client ID.';
+    error.classList.remove('hidden');
+    return;
+  }
+  button.disabled = true;
+  button.textContent = 'Verifying…';
+  fetch(APPS_SCRIPT_URL, {
+    method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ action: 'verifyClientIdOnly', clientId: id })
+  }).then(r => r.json()).then(result => {
+    if (!result || !result.success || !result.client) throw new Error((result && result.error) || 'That Client ID is not recognised. Please check it and try again.');
+    clientInfo = result.client;
+    closeOverlay('screen-clientIdRequestSuccess');
+    if (clientIdRequestCountdownInterval) { clearInterval(clientIdRequestCountdownInterval); clientIdRequestCountdownInterval = null; }
+    // Only a successfully verified Client ID can enter venue curation.
+    goToStep('loading');
+  }).catch(err => {
+    error.textContent = err.message || 'We could not verify your Client ID. Please try again.';
+    error.classList.remove('hidden');
+  }).finally(() => {
+    button.disabled = false;
+    button.textContent = 'See venues';
+  });
+}
+
+function resendClientIdRequest() {
+  const button = $('clientIdRequestResend');
+  const apology = $('clientIdRequestApology');
+  if (!lastClientIdRequestPhone || button.disabled) return;
+  button.disabled = true;
+  button.textContent = 'Sending follow-up…';
+  fetch(APPS_SCRIPT_URL, {
+    method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ action: 'requestClientId', phone: lastClientIdRequestPhone, preferences: requestPreferencesSnapshot(), followUp: true })
+  }).then(r => r.json()).then(result => {
+    if (!result || !result.success) throw new Error((result && result.error) || 'We could not send the follow-up. Please try again.');
+    clientIdRequestResent = true;
+    apology.classList.remove('hidden');
+    button.textContent = 'Follow-up email sent';
+  }).catch(err => {
+    button.disabled = false;
+    button.textContent = 'Try sending again';
+    apology.textContent = err.message || 'We could not send the follow-up. Please try again.';
+    apology.classList.remove('hidden');
+  });
+}
+
+function closeClientIdRequestSuccess() {
+  closeOverlay('screen-clientIdRequestSuccess');
+  if (clientIdRequestCountdownInterval) { clearInterval(clientIdRequestCountdownInterval); clientIdRequestCountdownInterval = null; }
+  $('clientIdRequestCountdown').textContent = '05:00';
+}
+
 function verifyClient() {
   const id = $('clientIdInput').value.trim().toUpperCase();
   const client = mockClients.find((c) => c.clientId === id);
@@ -1583,11 +1763,12 @@ function verifyClient() {
   clientInfo = client;
   $('verifyError').classList.add('hidden');
   closeOverlay('screen-verification');
-  // Keep verification lightweight; venue images are loaded only when a venue is opened.
-  showWelcomeClient(() => {
-    if (verifyCallback === 'showVenues') filterAndShowVenues();
-    else if (verifyCallback === 'myBookings') showMyBookingsDashboard();
-  });
+  // Client ID is verified before the curation screen is shown.
+  if (verifyCallback === 'showVenues') {
+    goToStep('loading');
+  } else {
+    showWelcomeClient(() => { if (verifyCallback === 'myBookings') showMyBookingsDashboard(); });
+  }
 }
 
 function showWelcomeClient(callback) {
