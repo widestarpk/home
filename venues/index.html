@@ -598,6 +598,24 @@ tailwind.config = {
     color:#78834a!important;
   }
 
+
+  /* WideStar tokri: open-top wedding basket, with the keepsakes visibly tucked inside. */
+  .leave-bucket{position:relative;width:min(78vw,300px);height:190px;margin:18px auto 8px;isolation:isolate;overflow:visible}
+  /* Rear wall only: deliberately no lid, cap or oval rim. */
+  .leave-bucket-vessel{position:absolute;left:50%;bottom:5px;width:82%;height:70%;transform:translateX(-50%);z-index:1;pointer-events:none;border:3px solid #A66B36;border-bottom-width:4px;border-radius:10px 10px 34px 34px;background:radial-gradient(circle,rgba(238,202,132,.55) 1px,transparent 1.8px) 0 0/14px 14px,repeating-linear-gradient(135deg,rgba(255,244,215,.08) 0 3px,rgba(103,40,39,.08) 3px 6px),linear-gradient(180deg,#873337 0%,#68252C 58%,#4A1A23 100%);box-shadow:inset 0 5px 10px rgba(255,224,166,.12),inset 0 -12px 18px rgba(34,12,13,.2),0 8px 16px rgba(53,25,18,.18)}
+  .leave-bucket-well{position:absolute;left:17%;bottom:23%;width:66%;height:42%;z-index:2;overflow:visible;pointer-events:none}
+  /* The front panel is a separate foreground layer, masking the lower halves of the images. */
+  .leave-bucket-front{position:absolute;left:9%;right:9%;bottom:5px;height:39%;z-index:3;pointer-events:none;border:3px solid #A66B36;border-top:0;border-radius:0 0 34px 34px;background:radial-gradient(circle,rgba(238,202,132,.72) 1px,transparent 1.8px) 0 0/14px 14px,repeating-linear-gradient(135deg,rgba(255,244,215,.09) 0 3px,rgba(103,40,39,.08) 3px 6px),linear-gradient(180deg,#873337 0%,#68252C 58%,#4A1A23 100%);box-shadow:inset 0 5px 10px rgba(255,224,166,.16),inset 0 -12px 18px rgba(34,12,13,.2),0 8px 16px rgba(53,25,18,.18)}
+  .leave-pref{position:absolute;width:clamp(32px,10vw,41px);height:clamp(32px,10vw,41px);border:2px solid #F7E7C5;border-radius:50%;object-fit:cover;object-position:center;box-shadow:0 2px 8px rgba(42,21,12,.26),0 0 0 1px rgba(145,99,45,.5);left:var(--x);top:var(--y);z-index:2;transform:translateZ(0);backface-visibility:hidden}
+  .leave-bucket.is-empty .leave-pref{opacity:0}
+  .leave-pref.fly{animation:prefFly 1.45s cubic-bezier(.22,.72,.2,1) forwards;animation-delay:var(--delay)}
+  @keyframes prefFly{0%{transform:translate3d(0,0,0) rotate(0deg) scale(.94);opacity:1}18%{transform:translate3d(calc(var(--dx)*.16),-17px,0) rotate(5deg) scale(1.02);opacity:1}100%{transform:translate3d(var(--dx),var(--dy),0) rotate(var(--spin,16deg)) scale(.72);opacity:0}}
+  .leave-count{font-variant-numeric:tabular-nums;font-size:34px;color:#7A3032;font-family:Georgia,serif}
+  @media(max-width:380px){.leave-bucket{width:244px;height:166px}.leave-pref{width:32px;height:32px}}
+  @media(min-width:700px){.leave-bucket{width:300px;height:190px}.leave-pref{width:41px;height:41px}}
+  @media(prefers-reduced-motion:reduce){.leave-pref.fly{animation-duration:.35s}}
+  @media(prefers-reduced-motion:reduce){.leave-pref.fly{animation-duration:.35s}}
+
 </style>
 </head>
 <body class="font-body">
@@ -899,12 +917,7 @@ tailwind.config = {
 <p class="mt-2 hidden text-center text-[12px] text-[#DC2626]" id="verifyError"></p>
 <button class="mt-4 w-full rounded-full bg-maroon py-3.5 text-[13.5px] font-medium text-ivory" onclick="verifyClient()">Verify</button>
 <a id="whatsappLink" href="#" hidden aria-hidden="true"></a>
-<div class="mt-5 rounded-2xl border-2 border-gold/60 bg-blush p-4 text-center shadow-sm">
-  <p class="text-[12px] font-semibold uppercase tracking-[0.12em] text-maroon">New to WideStar?</p>
-  <p class="mt-1 text-[12px] leading-relaxed text-ink/60">Don't have a Client ID yet? Request one and our team will contact you.</p>
-  <button class="mt-3 w-full rounded-full bg-maroon px-5 py-3.5 text-[13px] font-semibold text-white shadow-lg transition hover:bg-maroon-deep" onclick="openClientIdRequest()">Request a Client ID</button>
-</div>
-<p class="mt-3 text-center text-[11px] text-ink/35">Already have an ID? Enter it above to continue.</p>
+<p class="mt-4 text-center text-[12px] text-ink/55">Don't have a Client ID? <button type="button" class="font-semibold text-maroon underline underline-offset-2 transition hover:text-maroon-deep" onclick="openClientIdRequest()">Request a Client ID</button></p>
 </div>
 </div>
 <div class="overlay" id="screen-clientIdRequest">
@@ -925,15 +938,33 @@ tailwind.config = {
 <div class="overlay" id="screen-clientIdRequestSuccess">
   <div class="sheet-card text-center">
     <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald/10 text-emerald"><svg fill="none" height="28" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="28"><path d="m5 12 4 4L19 6"/></svg></div>
-    <p class="mt-5 text-[10px] font-semibold uppercase tracking-[0.2em] text-emerald">Request received</p>
+    <p id="clientIdRequestStatusLabel" class="mt-5 text-[10px] font-semibold uppercase tracking-[0.2em] text-emerald">Request received</p>
     <h3 class="mt-2 font-display text-[26px] font-light text-ink">You're all set!</h3>
-    <p class="mt-2 text-[12.5px] leading-relaxed text-ink/60">Thank you. Your booking inquiry has been sent to <strong>widestarpk@gmail.com</strong>. Our team will contact you to assign your Client ID.</p>
-    <div class="mt-5 rounded-2xl bg-blush px-4 py-4"><p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink/45">Expected contact in</p><div id="clientIdRequestCountdown" class="mt-1 font-display text-[38px] tabular-nums text-maroon">05:00</div><p class="text-[10.5px] text-ink/45">Please keep your phone available.</p></div>
+    <p id="clientIdRequestSuccessMessage" class="mt-2 text-[12.5px] leading-relaxed text-ink/60">Thank you. Our team will contact you to assign your Client ID.</p>
+    <div id="clientIdRequestCountdownWrap" class="mt-5 rounded-2xl bg-blush px-4 py-4"><p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink/45">Expected contact in</p><div id="clientIdRequestCountdown" class="mt-1 font-display text-[38px] tabular-nums text-maroon">05:00</div><p class="text-[10.5px] text-ink/45">Please keep your phone available.</p></div>
     <input id="clientIdRequestClientIdInput" type="text" autocomplete="off" autocapitalize="characters" placeholder="Enter your Client ID" class="mt-4 w-full rounded-2xl border border-ink/10 bg-white px-4 py-3.5 text-center text-[15px] uppercase tracking-[0.18em] text-ink placeholder:normal-case placeholder:tracking-normal placeholder:text-ink/25 focus:border-gold focus:outline-none" aria-label="Client ID"/>
     <p id="clientIdRequestVerifyError" class="mt-2 hidden text-center text-[12px] text-red-600" role="alert"></p>
-    <button class="mt-4 w-full rounded-full bg-maroon py-3.5 text-[13px] font-medium text-white" onclick="verifyClientIdRequest()">See venues</button>
+    <button class="mt-4 w-full rounded-full bg-maroon py-3.5 text-[13px] font-medium text-white" onclick="verifyClientIdRequest()">Verify</button>
     <button id="clientIdRequestResend" class="mt-3 hidden w-full rounded-full border border-gold/70 py-3 text-[12.5px] font-medium text-maroon" onclick="resendClientIdRequest()">I haven't been contacted.</button>
     <p id="clientIdRequestApology" class="mt-4 hidden rounded-2xl border border-gold/30 bg-[#FFF9F0] px-4 py-3 text-left text-[12px] leading-relaxed text-ink/65" role="status">We're sorry to keep you waiting. Our booking managers are very busy right now. We're working hard on your Client ID request. Hold tight!</p>
+  </div>
+</div>
+<div class="overlay" id="leavePreferencesModal">
+  <div class="sheet-card text-center">
+    <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-blush text-maroon"><svg fill="none" height="22" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" width="22"><path d="M12 9v4m0 4h.01M10.3 3.9 2.7 17.2A2 2 0 0 0 4.4 20h15.2a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h3 class="mt-4 font-display text-[25px] font-light text-ink">Leave your preferences?</h3>
+    <p class="mt-2 text-[13px] leading-relaxed text-ink/60">If you leave now, all the event preferences you've selected will be lost. Do you want to leave WideStar?</p>
+    <button class="mt-5 w-full rounded-full bg-maroon py-3.5 text-[13px] font-medium text-white" onclick="confirmLeavePreferences()">Yes, leave</button>
+    <button id="leavePreferencesStayButton" class="mt-2 w-full rounded-full border border-ink/10 py-3 text-[13px] text-ink/65" onclick="cancelLeavePreferences()">Stay and continue waiting</button>
+  </div>
+</div>
+<div class="overlay" id="leavePreferencesAnimation">
+  <div class="sheet-card text-center overflow-hidden">
+    <h3 class="font-display text-[24px] font-light text-ink">Clearing your preferences</h3>
+    <p class="mt-2 text-[12.5px] text-ink/55">Your selections are being released.</p>
+    <div id="leavePreferenceBucket" class="leave-bucket"><div class="leave-bucket-vessel"></div><div id="leavePreferenceWell" class="leave-bucket-well"></div><div class="leave-bucket-front"></div></div>
+    <div id="leavePreferenceCountdown" class="leave-count">5</div>
+    <p class="text-[10.5px] text-ink/40">Taking you back to WideStar</p>
   </div>
 </div>
 <div class="overlay" id="screen-welcomeClient">
@@ -1068,7 +1099,7 @@ tailwind.config = {
 </div>
 <script>
 /* Mehfil — venue concierge. Single file, no build step. */
-const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzN5J7E6XkunsLkCY4LI_vvU0pGHN8lSOFVNgxLFoEG_MVrsxAFWCYgvfGDJ8grpd-O0Q/exec';
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbztk5GkyMd5Sk4EzU5YuZRx9L23BR7mCDJ1UhFm1Q-eupdhP0rmyFQXc8_rivkHj29rZg/exec';
 const WHATSAPP_URL = 'https://wa.me/923345833757?text=Hi%2C%20I%20would%20like%20to%20request%20a%20Client%20ID%20for%20venue%20booking.';
 const CANCEL_WHATSAPP_NUM = '923345833757';
 
@@ -1261,6 +1292,7 @@ function goToStep(step) {
 }
 
 function goBack() {
+  if (isLeavePreferencesFlowActive()) { showLeavePreferencesWarning(); return; }
   const details = $('screen-venueDetails');
   if (details && details.classList.contains('open')) { closeDetails(); return; }
   const open = document.querySelector('.overlay.open');
@@ -1276,6 +1308,7 @@ function goBack() {
 
 window.addEventListener('popstate', () => {
   if (currentStep === 'welcome') return;
+  if (isLeavePreferencesFlowActive()) { showLeavePreferencesWarning(); return; }
   const details = $('screen-venueDetails');
   if (details && details.classList.contains('open')) { closeDetails(); return; }
   const open = document.querySelector('.overlay.open');
@@ -1607,6 +1640,9 @@ function startLoading() {
 let clientIdRequestCountdownInterval = null;
 let lastClientIdRequestPhone = "";
 let clientIdRequestResent = false;
+let clientIdRequestIsExisting = false;
+let leavePreferenceTimer = null;
+let leavePreferenceAnimationTimer = null;
 
 function openClientIdRequest() {
   $('clientIdRequestPhone').value = '';
@@ -1661,14 +1697,16 @@ function submitClientIdRequest(event) {
   }).then(r => r.json()).then(result => {
     if (!result || !result.success) throw new Error((result && result.error) || 'We could not submit your request.');
     lastClientIdRequestPhone = phone; clientIdRequestResent = false;
-    closeOverlay('screen-clientIdRequest'); openClientIdRequestSuccess();
+    closeOverlay('screen-clientIdRequest');
+    openClientIdRequestSuccess(result.existingClient ? result.clientId : '', result.existingClient === true);
   }).catch(err => {
     error.textContent = err.message || 'We could not submit your request. Please try again.';
     error.classList.remove('hidden'); button.disabled = false; button.textContent = 'Send request';
   });
 }
 
-function openClientIdRequestSuccess() {
+function openClientIdRequestSuccess(existingClientId, isExistingClient) {
+  clientIdRequestIsExisting = !!isExistingClient;
   openOverlay('screen-clientIdRequestSuccess');
   let seconds = 300;
   const display = $('clientIdRequestCountdown');
@@ -1678,9 +1716,18 @@ function openClientIdRequestSuccess() {
   apology.classList.add('hidden');
   resend.disabled = false;
   resend.textContent = "I haven't been contacted.";
-  $('clientIdRequestClientIdInput').value = '';
+  $('clientIdRequestClientIdInput').value = existingClientId || '';
   $('clientIdRequestVerifyError').classList.add('hidden');
-  if (clientIdRequestCountdownInterval) clearInterval(clientIdRequestCountdownInterval);
+  $('clientIdRequestStatusLabel').textContent = isExistingClient ? 'Client ID found' : 'Request received';
+  $('clientIdRequestStatusLabel').classList.toggle('text-emerald', !isExistingClient);
+  $('clientIdRequestStatusLabel').classList.toggle('text-maroon', !!isExistingClient);
+  $('clientIdRequestSuccessMessage').textContent = isExistingClient
+    ? 'A Client ID already exists for this phone number. We have filled it in below — click Verify to continue.'
+    : 'Thank you. Our team will contact you to assign your Client ID.';
+  $('clientIdRequestCountdownWrap').classList.toggle('hidden', !!isExistingClient);
+  resend.classList.toggle('hidden', !!isExistingClient);
+  if (clientIdRequestCountdownInterval) { clearInterval(clientIdRequestCountdownInterval); clientIdRequestCountdownInterval = null; }
+  if (isExistingClient) return;
   const render = () => { display.textContent = String(Math.floor(seconds / 60)).padStart(2, '0') + ':' + String(seconds % 60).padStart(2, '0'); };
   render();
   clientIdRequestCountdownInterval = setInterval(() => {
@@ -1691,6 +1738,73 @@ function openClientIdRequestSuccess() {
       resend.classList.remove('hidden');
     }
   }, 1000);
+}
+
+function isClientIdWaitActive() {
+  return $('screen-clientIdRequestSuccess').classList.contains('open') && !clientIdRequestIsExisting;
+}
+function isLeavePreferencesFlowActive() {
+  return isClientIdWaitActive() ||
+    $('screen-verification').classList.contains('open') ||
+    $('screen-clientIdRequest').classList.contains('open');
+}
+function showLeavePreferencesWarning() {
+  // Wording reflects whether a five-minute contact wait has actually begun.
+  const waiting = isClientIdWaitActive();
+  $('leavePreferencesStayButton').textContent = waiting ? 'Stay and continue waiting' : 'Stay here';
+  // Keep the visitor on the current modal when browser/device Back is used.
+  if (!$('leavePreferencesModal').classList.contains('open')) {
+    history.pushState({ step: currentStep, protectPreferences: true }, '', '');
+    openOverlay('leavePreferencesModal');
+  }
+}
+function cancelLeavePreferences() { closeOverlay('leavePreferencesModal'); }
+function getPreferenceImageItems() {
+  const sources = {
+    eventType:'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=160&h=160&q=75',
+    shaadiSubType:'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=160&h=160&q=75',
+    eventDate:'https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=160&h=160&q=75',
+    guests:'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=160&h=160&q=75',
+    budgetCategory:'https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=160&h=160&q=75',
+    venueType:'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=160&h=160&q=75',
+    location:'https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=160&h=160&q=75',
+    maxDistance:'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=160&h=160&q=75'
+  };
+  return Object.keys(sources).filter(k => prefs[k] || (k === 'location' && (prefs.city || prefs.locationMethod)) || (k === 'maxDistance' && prefs.maxDistance)).map(k => sources[k]);
+}
+function confirmLeavePreferences() {
+  closeOverlay('leavePreferencesModal');
+  if (leavePreferenceTimer) clearInterval(leavePreferenceTimer);
+  if (clientIdRequestCountdownInterval) { clearInterval(clientIdRequestCountdownInterval); clientIdRequestCountdownInterval = null; }
+  const bucket = $('leavePreferenceBucket');
+  const well = $('leavePreferenceWell');
+  bucket.classList.remove('is-empty');
+  well.querySelectorAll('.leave-pref').forEach(n => n.remove());
+  const urls = getPreferenceImageItems();
+  const positions = [[4,46],[31,31],[60,48],[17,68],[47,62],[76,69],[34,82],[65,83]];
+  urls.forEach((url,i) => {
+    const img = document.createElement('img'); img.className = 'leave-pref'; img.src = url; img.alt = ''; img.loading = 'eager';
+    const pos = positions[i % positions.length];
+    img.style.setProperty('--x', pos[0] + '%'); img.style.setProperty('--y', pos[1] + '%');
+    const fan = [-92,-48,36,88,-70,58,-112,108];
+    img.style.setProperty('--dx', fan[i % fan.length] + 'px');
+    img.style.setProperty('--dy', '-' + (138 + (i % 4) * 19) + 'px');
+    img.style.setProperty('--spin', (i % 2 ? 24 : -22) + 'deg');
+    img.style.setProperty('--delay', (i * (urls.length ? 3.55 / urls.length : 0)) + 's');
+    well.appendChild(img);
+  });
+  $('leavePreferenceCountdown').textContent = '5';
+  openOverlay('leavePreferencesAnimation');
+  const start = Date.now();
+  leavePreferenceTimer = setInterval(() => {
+    const elapsed = (Date.now() - start) / 1000;
+    $('leavePreferenceCountdown').textContent = String(Math.max(0, 5 - Math.floor(elapsed)));
+    if (elapsed >= 0.08) well.querySelectorAll('.leave-pref:not(.fly)').forEach((n,i) => {
+      n.classList.add('fly');
+    });
+    if (elapsed >= 4.9) bucket.classList.add('is-empty');
+    if (elapsed >= 5) { clearInterval(leavePreferenceTimer); leavePreferenceTimer = null; prefs = {}; selections = {}; window.location.href = 'https://widestar.pk'; }
+  }, 80);
 }
 
 function verifyClientIdRequest() {
