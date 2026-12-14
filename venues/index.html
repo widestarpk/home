@@ -3150,13 +3150,20 @@ init();
     const typeNext = () => {
       if (index >= reminder.length) return;
       copy.textContent += reminder.charAt(index++);
-      window.setTimeout(typeNext, 19);
+      window.setTimeout(typeNext, 8);
     };
     window.setTimeout(typeNext, 520);
-  }, 2000);
+  }, 300);
 
   // Fade the entire reminder one second before the seven-second progress loop ends.
-  window.setTimeout(() => disclaimer && disclaimer.classList.add('is-fading'), 6000);
+  const disclaimerDuration = 1000; // Keep visible for 1 second after typing
+const typewriterStartDelay = 520;
+const typewriterSpeed = 19;
+const totalTypingTime = reminder.length * typewriterSpeed;
+
+window.setTimeout(() => {
+  disclaimer && disclaimer.classList.add('is-fading');
+}, 2000 + typewriterStartDelay + totalTypingTime + disclaimerDuration);
 
   let dismissed = false;
   const dismiss = () => {
