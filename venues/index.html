@@ -109,6 +109,41 @@ tailwind.config = {
   .overlay.open{opacity:1;visibility:visible;pointer-events:auto}
   .sheet-card{position:relative;width:100%;max-width:410px;max-height:84%;overflow-y:auto;background:var(--ivory);border-radius:26px;padding:26px;box-shadow:0 24px 56px -24px rgba(60,32,12,.42);transform:none;transition:none;backface-visibility:hidden;-webkit-backface-visibility:hidden;}
   .sheet-card::-webkit-scrollbar{width:0}
+  .distance-flex-option{position:relative;overflow:hidden;border:1px solid rgba(241,130,74,.38);background:radial-gradient(circle at 92% 0%,rgba(241,130,74,.22),transparent 34%),linear-gradient(135deg,#211711,#100d0b 72%);box-shadow:0 18px 42px -24px rgba(0,0,0,.58)}
+  .distance-flex-option:before{content:"";position:absolute;inset:0;background-image:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.045) 50%,transparent 65%);pointer-events:none}
+  .distance-flex-check{width:19px;height:19px;flex:none;border:1px solid rgba(255,255,255,.55);border-radius:6px;display:grid;place-items:center;background:rgba(255,255,255,.08)}
+  .distance-flex-check.checked{background:#F1824A;border-color:#F1824A;color:#171412}
+  .distance-glass-card{position:relative;width:100%;max-width:410px;max-height:86%;overflow-y:auto;padding:27px 24px;border:1px solid rgba(255,255,255,.2);border-radius:26px;background:linear-gradient(145deg,rgba(42,29,22,.94),rgba(18,14,12,.92));box-shadow:0 28px 80px rgba(0,0,0,.42);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);color:#fff}
+  .distance-glass-card::-webkit-scrollbar{width:0}
+
+  .distance-flex-overlay{padding:clamp(10px,2.5vh,22px)}
+  .distance-glass-card{
+    width:min(100%,460px);
+    max-height:calc(100dvh - 28px);
+    overflow:visible;
+    padding:clamp(16px,2.6vh,24px) clamp(16px,4vw,24px);
+  }
+  .distance-glass-card .distance-modal-icon{width:38px;height:38px;margin-bottom:9px}
+  .distance-glass-card .distance-modal-title{font-size:clamp(21px,3.2vh,26px);line-height:1.12}
+  .distance-glass-card .distance-modal-copy{font-size:clamp(11px,1.7vh,12px);line-height:1.42}
+  .distance-glass-card .distance-modal-example{margin-top:10px;padding:11px}
+  .distance-glass-card .distance-modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+  .distance-glass-card .distance-modal-actions button{margin-top:0;min-height:42px;padding:10px 12px}
+  @media(max-height:720px){
+    .distance-glass-card{padding:14px 17px}
+    .distance-glass-card .distance-modal-icon{display:none}
+    .distance-glass-card .distance-modal-title{font-size:21px;margin-top:5px}
+    .distance-glass-card .distance-modal-copy{font-size:10.8px;line-height:1.35}
+    .distance-glass-card .distance-modal-example{margin-top:8px;padding:9px}
+    .distance-glass-card .distance-modal-actions{margin-top:9px}
+    .distance-glass-card .distance-modal-footnote{display:none}
+  }
+  @media(max-width:380px){
+    .distance-glass-card{padding:14px}
+    .distance-glass-card .distance-modal-title{font-size:20px}
+    .distance-glass-card .distance-modal-actions button{font-size:11px}
+  }
+
   .gallery{
     position:relative;
     width:100%;
@@ -791,7 +826,19 @@ tailwind.config = {
 <h2 class="mt-2 font-display text-[34px] font-light leading-tight text-ink">Your <span class="italic text-maroon">preferences</span></h2>
 <p class="mt-1 text-[13px] text-ink/50">Tap any line to change it.</p>
 <div class="mt-6 space-y-2.5" id="prefsSummary"></div>
-<button class="mt-7 w-full rounded-full bg-gradient-to-r from-[#F1824A] to-[#C85A22] py-4 text-[14px] font-medium text-white shadow-[0_18px_40px_-18px_rgba(200,90,34,.5)]" onclick="goToStep('loading')">See matching venues</button>
+<button type="button" id="distanceFlexOption" aria-pressed="false" onclick="showDistanceFlexModal()" class="distance-flex-option mt-6 w-full rounded-2xl p-4 text-left text-white">
+  <span class="absolute right-3 top-3 rounded-full border border-[#F9A06C]/55 bg-[#F1824A]/15 px-2.5 py-1 text-[8px] font-semibold uppercase tracking-[0.16em] text-[#FFC49E]">Recommended</span>
+  <span class="flex items-start gap-3 pr-20">
+    <span id="distanceFlexCheck" class="distance-flex-check mt-0.5" aria-hidden="true"></span>
+    <span class="min-w-0">
+      <span class="block font-display text-[19px] leading-tight text-[#FFF5ED]">Be a little flexible with distance</span>
+      <span class="mt-1.5 block text-[11.5px] leading-relaxed text-white/65">See budget-matching venues up to twice your selected distance, even if they are slightly farther away.</span>
+      <span class="mt-2.5 block rounded-xl border border-white/10 bg-white/[0.06] px-3 py-2 text-[10.5px] leading-relaxed text-white/75">Example: Choose 5 km + Standard budget and eligible Standard venues can appear up to 10 km away, clearly labelled with the extra distance.</span>
+      <span id="distanceFlexStatus" class="mt-2 block text-[9.5px] uppercase tracking-[0.13em] text-[#F9A06C]">Optional · Tap to review</span>
+    </span>
+  </span>
+</button>
+<button class="mt-5 w-full rounded-full bg-gradient-to-r from-[#F1824A] to-[#C85A22] py-4 text-[14px] font-medium text-white shadow-[0_18px_40px_-18px_rgba(200,90,34,.5)]" onclick="applyPreferenceUpdates()">See matching venues</button>
 <button class="mt-3 w-full py-2 text-[11.5px] uppercase tracking-[0.16em] text-ink/40" onclick="startOver()">Start over</button>
 </div>
 </section>
@@ -947,6 +994,33 @@ tailwind.config = {
     <button class="mt-4 w-full rounded-full bg-maroon py-3.5 text-[13px] font-medium text-white" onclick="verifyClientIdRequest()">Verify</button>
     <button id="clientIdRequestResend" class="mt-3 hidden w-full rounded-full border border-gold/70 py-3 text-[12.5px] font-medium text-maroon" onclick="resendClientIdRequest()">I haven't been contacted.</button>
     <p id="clientIdRequestApology" class="mt-4 hidden rounded-2xl border border-gold/30 bg-[#FFF9F0] px-4 py-3 text-left text-[12px] leading-relaxed text-ink/65" role="status">We're sorry to keep you waiting. Our booking managers are very busy right now. We're working hard on your Client ID request. Hold tight!</p>
+  </div>
+</div>
+<div class="overlay distance-flex-overlay" id="distanceFlexConfirmModal" onclick="if(event.target===this)closeDistanceFlexModal()">
+  <div class="distance-glass-card">
+    <button type="button" aria-label="Close" onclick="closeDistanceFlexModal()" class="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/70 transition hover:bg-white/10">×</button>
+    <div class="distance-modal-icon mb-3 flex h-10 w-10 items-center justify-center rounded-2xl border border-[#F9A06C]/30 bg-[#F1824A]/15 text-[#F9A06C]"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg></div>
+    <p class="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#F9A06C]">A little extra flexibility</p>
+    <h3 class="distance-modal-title mt-1.5 pr-7 font-display text-[25px] font-light leading-tight text-white">Discover more venues that fit your budget</h3>
+    <p class="distance-modal-copy mt-2 text-[12px] leading-relaxed text-white/70">If you opt in, we'll keep your usual distance limit for regular results, and also include venues that match your selected budget category up to twice that distance.</p>
+    <div class="distance-modal-example mt-3 rounded-2xl border border-white/12 bg-white/[0.07] p-3">
+      <p class="text-[9px] font-semibold uppercase tracking-[0.16em] text-[#F9A06C]">Example using your preferences</p>
+      <div class="mt-2 flex items-end justify-between gap-3"><div><p class="text-[10px] text-white/45">Your distance limit</p><p class="mt-0.5 font-display text-[25px] text-white" id="distanceFlexExampleLimit">5 km</p></div><div class="text-right"><p class="text-[10px] text-white/45">Extended budget-match range</p><p class="mt-0.5 font-display text-[25px] text-[#FFC49E]" id="distanceFlexExampleMax">10 km</p></div></div>
+      <p class="mt-2 text-[11px] leading-relaxed text-white/65">A <span id="distanceFlexExampleBudget" class="font-semibold text-white">Standard</span> venue <span id="distanceFlexExampleAtMax">10.0</span> km away could appear as <strong class="text-white"><span id="distanceFlexExampleDistance">10.0</span> km away · <span id="distanceFlexExampleBeyond">5.0</span> km beyond your selected limit</strong>.</p>
+    </div>
+    <p class="distance-modal-footnote mt-2 text-[10px] leading-relaxed text-white/45">This is optional. Venues outside the extended range, or that do not match your selected budget category, will not be added through this option. If you pass, your original distance filter stays unchanged.</p>
+    <div class="distance-modal-actions"><button type="button" onclick="acceptDistanceFlexibility()" class="rounded-full bg-gradient-to-r from-[#F1824A] to-[#C85A22] text-[12px] font-semibold text-white shadow-lg">Yes, I prefer this</button><button type="button" onclick="passDistanceFlexibility()" class="rounded-full border border-white/20 text-[11.5px] text-white/75 transition hover:bg-white/5">I'll pass this time</button></div>
+  </div>
+</div>
+<div class="overlay distance-flex-overlay" id="distanceFlexVenueModal" onclick="if(event.target===this)closeDistanceFlexVenueModal()">
+  <div class="distance-glass-card">
+    <button type="button" aria-label="Close" onclick="closeDistanceFlexVenueModal()" class="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/70">×</button>
+    <div class="distance-modal-icon mb-3 flex h-10 w-10 items-center justify-center rounded-2xl border border-[#F9A06C]/30 bg-[#F1824A]/15 text-[#F9A06C]"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v18m-9-9h18" stroke-linecap="round"/><circle cx="12" cy="12" r="9"/></svg></div>
+    <p class="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#F9A06C]">A little farther than requested</p>
+    <h3 class="distance-modal-title mt-1.5 pr-7 font-display text-[24px] font-light leading-tight text-white" id="distanceFlexVenueName">Venue name</h3>
+    <p class="distance-modal-copy mt-2 text-[12px] leading-relaxed text-white/70">This venue is outside your preferred distance, but it matches your <strong class="text-white" id="distanceFlexVenueBudget">Standard</strong> budget category.</p>
+    <div class="distance-modal-example mt-3 rounded-2xl border border-white/12 bg-white/[0.07] p-3"><p class="text-[9px] font-semibold uppercase tracking-[0.16em] text-[#F9A06C]">Travel distance</p><p class="mt-1 font-display text-[20px] leading-tight text-white" id="distanceFlexVenueDistance">10.0 km away · 5.0 km beyond your selected limit</p><p class="mt-1 text-[10.5px] text-white/55">It is a little farther than your selected limit. Please acknowledge this before viewing the details.</p></div>
+    <button type="button" onclick="continueToExtendedVenueDetails()" class="mt-3 w-full rounded-full bg-gradient-to-r from-[#F1824A] to-[#C85A22] py-3 text-[12.5px] font-semibold text-white shadow-lg">See details</button>
   </div>
 </div>
 <div class="overlay" id="leavePreferencesModal">
@@ -1116,6 +1190,12 @@ let detailGalleryIdx = 0, currentDetailVenue = null;
 let clientInfo = null, verifyCallback = null;
 let bookedVenuesInSession = [], currentBookedPopupVenue = null;
 let guestUpdateValue = 200, updatingSinglePref = null;
+// Snapshot the preferences when the visitor opens the edit flow from the venue deck.
+// This lets us return to the existing results without re-running the curation screen
+// when the visitor ultimately keeps every preference unchanged.
+let venuePreferencesSnapshot = null;
+let venueDistanceFlexibility = false;
+let pendingDistanceFlexVenueIndex = null;
 
 const $ = (id) => document.getElementById(id);
 const pkr = (n) => 'PKR ' + Number(n || 0).toLocaleString('en-PK');
@@ -1340,7 +1420,7 @@ function finishPreferenceStep(step) {
 }
 
 function startOver() {
-  prefs = {}; selections = {}; currentStep = 'welcome'; updatingSinglePref = null;
+  prefs = {}; selections = {}; venueDistanceFlexibility = false; venuePreferencesSnapshot = null; currentStep = 'welcome'; updatingSinglePref = null;
   currentGuests = 200; currentDistance = 15; filteredVenues = []; currentVenueIdx = 0;
   bookedVenuesInSession = []; clientInfo = null;
   $('guestTrack').value = 200; onGuests(200);
@@ -1411,6 +1491,15 @@ function selectShaadiSub(sub) {
   prefs.shaadiSubType = sub;
   if (updatingSinglePref) { updatingSinglePref = null; goToStep('confirmation'); return; }
   goToStep('eventDate');
+}
+function categoryValues(value) {
+  if (Array.isArray(value)) return value.map((item) => String(item || '').trim()).filter(Boolean);
+  return String(value || '').split(',').map((item) => item.trim()).filter(Boolean);
+}
+function venueHasCategory(venueValue, selectedValue) {
+  if (!selectedValue) return true;
+  const selected = String(selectedValue).trim().toLowerCase();
+  return categoryValues(venueValue).some((item) => item.toLowerCase() === selected);
 }
 function selectVenueType(type) {
   prefs.venueType = type;
@@ -1594,6 +1683,7 @@ function buildConfirmation() {
     '<span class="flex items-center gap-2"><span class="max-w-[11rem] truncate font-display text-[16px] text-maroon-deep">' + r.value + '</span>' +
     '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F1824A" stroke-width="1.9"><path d="M9 6l6 6-6 6"/></svg></span></button>').join('');
   staggerIn(Array.from($('prefsSummary').children));
+  syncDistanceFlexOption();
 }
 
 function updateSinglePref(step) {
@@ -1613,9 +1703,89 @@ function showUpdateModal() {
   openOverlay('updateModal');
 }
 function closeUpdateModal() { closeOverlay('updateModal'); }
+function stablePreferenceValue(value) {
+  if (Array.isArray(value)) return value.map(stablePreferenceValue);
+  if (value && typeof value === 'object') {
+    return Object.keys(value).sort().reduce((result, key) => {
+      result[key] = stablePreferenceValue(value[key]);
+      return result;
+    }, {});
+  }
+  return value;
+}
+
+function getPreferenceStateSignature() {
+  return JSON.stringify(stablePreferenceValue({
+    prefs: prefs || {},
+    selections: selections || {},
+    venueDistanceFlexibility: venueDistanceFlexibility
+  }));
+}
+
 function goToConfirmFromVenueDisplay() {
+  // Capture the complete state before any individual preference can be edited.
+  venuePreferencesSnapshot = getPreferenceStateSignature();
   ['venueUpdateBtn','venuePrevBtn','venueNextBtn'].forEach((id) => { $(id).style.display = 'none'; });
   goToStep('confirmation');
+}
+
+function syncDistanceFlexOption() {
+  const button = $('distanceFlexOption');
+  const check = $('distanceFlexCheck');
+  if (!button || !check) return;
+  button.setAttribute('aria-pressed', venueDistanceFlexibility ? 'true' : 'false');
+  check.classList.toggle('checked', venueDistanceFlexibility);
+  check.innerHTML = venueDistanceFlexibility ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 4 4L19 6"/></svg>' : '';
+  $('distanceFlexStatus').textContent = venueDistanceFlexibility ? 'Enabled · Budget-matching venues may appear up to 2× your limit' : 'Optional · Tap to review';
+}
+
+function showDistanceFlexModal() {
+  const limit = Number(prefs.maxDistance || 5);
+  const budget = prefs.budgetCategory || 'your selected budget';
+  $('distanceFlexExampleLimit').textContent = limit + ' km';
+  $('distanceFlexExampleMax').textContent = (limit * 2) + ' km';
+  $('distanceFlexExampleBudget').textContent = budget;
+  $('distanceFlexExampleAtMax').textContent = (limit * 2).toFixed(1);
+  $('distanceFlexExampleDistance').textContent = (limit * 2).toFixed(1);
+  $('distanceFlexExampleBeyond').textContent = limit.toFixed(1);
+  openOverlay('distanceFlexConfirmModal');
+}
+
+function closeDistanceFlexModal() {
+  closeOverlay('distanceFlexConfirmModal');
+  syncDistanceFlexOption();
+}
+
+function acceptDistanceFlexibility() {
+  venueDistanceFlexibility = true;
+  closeDistanceFlexModal();
+  syncDistanceFlexOption();
+}
+
+function passDistanceFlexibility() {
+  venueDistanceFlexibility = false;
+  closeDistanceFlexModal();
+  syncDistanceFlexOption();
+}
+
+function applyPreferenceUpdates() {
+  const unchanged = venuePreferencesSnapshot !== null &&
+    getPreferenceStateSignature() === venuePreferencesSnapshot;
+
+  venuePreferencesSnapshot = null;
+
+  if (unchanged) {
+    // Keep the already-rendered venue results and the visitor's current slide.
+    showScreen('venueDisplay');
+    currentStep = 'venueDisplay';
+    $('venueUpdateBtn').style.display = 'block';
+    updateVenueNav();
+    updateChrome();
+    history.pushState({ step: 'venueDisplay' }, '', '');
+    return;
+  }
+
+  goToStep('loading');
 }
 
 /* ---------- overlays ---------- */
@@ -1895,15 +2065,66 @@ function showWelcomeClient(callback) {
   }, 1900);
 }
 /* ---------- venue deck ---------- */
+function validVenueCoordinates(value) {
+  if (!value) return null;
+  const lat = Number(value.lat !== undefined ? value.lat : value.latitude);
+  const lng = Number(value.lng !== undefined ? value.lng : value.longitude);
+  if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180 || (lat === 0 && lng === 0)) return null;
+  return { lat, lng };
+}
+
+function resolveVenueCoordinates(v) {
+  // Prefer exact spreadsheet coordinates. The API may return {lat:null,lng:null};
+  // validate the values rather than treating that object as a usable location.
+  const exact = validVenueCoordinates(v && (v.coordinates || v));
+  if (exact) return exact;
+
+  // Older venue records sometimes have only a locality in their Location field.
+  // Use a known area centroid when the locality is explicitly recognizable.
+  const haystack = String((v && (v.location || v.address || v.name)) || '').toLowerCase();
+  const city = String((v && v.city) || '').trim();
+  const areaSets = city && CITY_AREAS[city] ? [CITY_AREAS[city]] : [CITY_AREAS.Islamabad || [], CITY_AREAS.Rawalpindi || []];
+  for (const areas of areaSets) {
+    const match = areas.find((area) => {
+      const name = String(area.name || '').toLowerCase();
+      return name.length >= 3 && (haystack === name || haystack.includes(name));
+    });
+    if (match) return { lat: Number(match.lat), lng: Number(match.lng) };
+  }
+  return null;
+}
+
 function getMatchingVenues() {
+  const userCoords = validVenueCoordinates(prefs.coordinates);
+  const limit = Number(prefs.maxDistance || 0);
   const matches = venues.filter((v) => {
-    if (prefs.venueType && v.venueType !== prefs.venueType) return false;
-    if (prefs.eventType && !v.eventTypes.includes(prefs.eventType)) return false;
-    if (prefs.budgetCategory && v.budgetCategory && v.budgetCategory !== prefs.budgetCategory) return false;
-    if (prefs.coordinates && prefs.maxDistance && haversine(prefs.coordinates, v.coordinates) > prefs.maxDistance) return false;
+    if (prefs.venueType && !venueHasCategory(v.venueType, prefs.venueType)) return false;
+    if (prefs.eventType && !(Array.isArray(v.eventTypes) ? v.eventTypes : categoryValues(v.eventTypes)).includes(prefs.eventType)) return false;
+    if (prefs.budgetCategory && categoryValues(v.budgetCategory).length && !venueHasCategory(v.budgetCategory, prefs.budgetCategory)) return false;
+
+    v._isExtendedDistance = false;
+    v._distanceBeyondLimit = 0;
+    v._distance = null;
+
+    if (userCoords && limit) {
+      const venueCoords = resolveVenueCoordinates(v);
+      // Never treat missing/invalid venue coordinates as zero kilometres or
+      // silently let an unmeasurable venue bypass the selected distance limit.
+      if (!venueCoords) return false;
+      const distance = haversine(userCoords, venueCoords);
+      if (!Number.isFinite(distance)) return false;
+      v._distance = distance;
+
+      if (distance > limit) {
+        const budgetMatch = !!prefs.budgetCategory && venueHasCategory(v.budgetCategory, prefs.budgetCategory);
+        const withinExtendedRange = venueDistanceFlexibility && budgetMatch && distance <= limit * 2;
+        if (!withinExtendedRange) return false;
+        v._isExtendedDistance = true;
+        v._distanceBeyondLimit = distance - limit;
+      }
+    }
     return true;
   });
-  matches.forEach((v) => { v._distance = prefs.coordinates ? haversine(prefs.coordinates, v.coordinates) : 0; });
   return matches;
 }
 
@@ -1961,6 +2182,16 @@ function filterAndShowVenues() {
 
 function isVenueBooked(venueId) { return bookedVenuesInSession.find((b) => b.venueId === venueId); }
 
+function venueDistanceDisplay(v) {
+  if (!v || !Number.isFinite(Number(v._distance))) return 'Distance unavailable';
+  const actual = Number(v._distance).toFixed(1);
+  if (v._isExtendedDistance) {
+    const beyond = Number(v._distanceBeyondLimit || 0).toFixed(1);
+    return actual + ' km away · ' + beyond + ' km beyond your selected limit';
+  }
+  return actual + ' km away';
+}
+
 function buildVenueSlides() {
   const wrap = $('venueSlides');
   wrap.innerHTML = filteredVenues.map((v, i) => {
@@ -1980,7 +2211,8 @@ function buildVenueSlides() {
       '<h2 class="mt-3 font-display text-[36px] font-light leading-[1.02] text-white">' + v.name + '</h2>' +
       '<p class="mt-2 text-[13px] text-gold-soft">From ' + pkr(v.startingPrice) + ' <span class="text-white/40">/ head</span></p>' +
       '<p class="mt-1 flex items-center gap-1.5 text-[11.5px] text-white/50"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 1114 0c0 4.8-7 11-7 11z"/></svg>' +
-      v._distance.toFixed(1) + ' km away · ' + v.location + '</p>' +
+      venueDistanceDisplay(v) + ' · ' + v.location + '</p>' +
+      (v._isExtendedDistance ? '<p class="mt-1 text-[9.5px] font-medium uppercase tracking-[0.12em] text-[#FFC49E]">Budget match · Beyond preferred distance</p>' : '') +
       '<p class="venue-description mt-3 line-clamp-2 max-w-[22rem] text-[12.5px] leading-relaxed text-white/60">' + v.description + '</p>' +
       '<button onclick="' + (booked ? 'showVenueBookedPopup(' + i + ')' : 'openDetails(' + i + ')') + '" class="venue-details-button mt-5 w-full rounded-full py-3.5 text-[13.5px] font-medium ' +
       (booked ? 'border border-white/20 bg-white/10 text-white/70' : 'bg-gradient-to-r from-[#F1824A] to-[#C85A22] text-white shadow-[0_18px_40px_-18px_rgba(200,90,34,.6)]') + '">' +
@@ -2051,8 +2283,28 @@ function handleVenueBookedCancel() {
 }
 
 /* ---------- details ---------- */
-function openDetails(idx) {
+function closeDistanceFlexVenueModal() {
+  closeOverlay('distanceFlexVenueModal');
+  pendingDistanceFlexVenueIndex = null;
+}
+
+function continueToExtendedVenueDetails() {
+  const idx = pendingDistanceFlexVenueIndex;
+  closeOverlay('distanceFlexVenueModal');
+  pendingDistanceFlexVenueIndex = null;
+  if (idx !== null && idx !== undefined) openDetails(idx, true);
+}
+
+function openDetails(idx, acknowledged) {
   const v = filteredVenues[idx];
+  if (v && v._isExtendedDistance && !acknowledged) {
+    pendingDistanceFlexVenueIndex = idx;
+    $('distanceFlexVenueName').textContent = v.name || 'This venue';
+    $('distanceFlexVenueDistance').textContent = venueDistanceDisplay(v);
+    $('distanceFlexVenueBudget').textContent = prefs.budgetCategory || 'your selected budget';
+    openOverlay('distanceFlexVenueModal');
+    return;
+  }
   // Load this venue's gallery only; never fetch images for unopened venues.
   preloadVenueImages([v]);
   currentDetailVenue = v;
@@ -2071,7 +2323,7 @@ function openDetails(idx) {
     galleryItems.map((_, i) => '<button aria-label="Go to gallery item ' + (i + 1) + '" onclick="galleryGo(' + i + ')" class="h-1.5 rounded-full transition-all ' + (i === 0 ? 'w-5 bg-gold' : 'w-1.5 bg-white/50') + '"></button>').join('') +
     '</div></div><div class="px-5 pt-6">' +
     '<div class="flex items-center gap-2"><span class="rounded-full border border-gold/50 px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.18em] text-gold-deep">' + v.tag + '</span>' +
-    '<span class="text-[10.5px] uppercase tracking-[0.14em] text-ink/40">' + v.venueType + '</span></div>' +
+    '<span class="text-[10.5px] uppercase tracking-[0.14em] text-ink/40">' + categoryValues(v.venueType).join(' · ') + '</span></div>' +
     '<h1 class="mt-2.5 font-display text-[34px] font-light leading-[1.05] text-ink">' + v.name + '</h1>' +
     '<p class="mt-1.5 flex items-center gap-1.5 text-[12px] text-ink/50"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 1114 0c0 4.8-7 11-7 11z"/></svg>' + v.location + '</p>' +
     '<p class="mt-3 text-[13px] leading-relaxed text-ink/60">' + v.description + '</p>';
