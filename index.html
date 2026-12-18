@@ -4372,6 +4372,8 @@ body.preloading .hero-bg.active { opacity: 0 !important; }
   .ws-venue-detail { padding:18px 14px 17px !important; }
   .ws-venue-actions button { font-size:.78rem; }
 }
+
+.ws-venue-location[hidden], .ws-venue-distance[hidden] { display:none !important; }
 </style>
 </head>
 <body class="preloading">
@@ -5856,14 +5858,23 @@ body.preloading .hero-bg.active { opacity: 0 !important; }
       document.getElementById('wsVenueBadge').textContent = venue.badge || 'Premium Venue';
 
       const distance = document.getElementById('wsVenueDistance');
-      distance.textContent = minutes !== null
+      // Only show distance when the visitor has granted location access and
+      // a usable distance can be calculated/provided.
+      const hasLocationPermission = !!userCoords;
+      const distanceText = minutes !== null
         ? `${minutes} minutes away from you`
-        : (venue.distance ? String(venue.distance).replace(/^~\s*/, '') : 'Distance available when location is enabled');
+        : (hasLocationPermission && venue.distance
+            ? String(venue.distance).replace(/^~\\s*/, '')
+            : '');
+      distance.textContent = distanceText;
+      distance.hidden = !distanceText;
 
-      const location = venue.location || venue.address ||
-        [venue.area, venue.city, venue.province].filter(Boolean).join(', ') ||
-        'Location details will be shared soon.';
-      document.getElementById('wsVenueLocation').textContent = location;
+      // Venue address/location is intentionally omitted from this modal.
+      const locationLine = document.getElementById('wsVenueLocation');
+      if (locationLine) {
+        locationLine.textContent = '';
+        locationLine.hidden = true;
+      }
       document.getElementById('wsVenueDescription').textContent =
         venue.description || 'Venue details will be updated soon.';
 
@@ -5884,10 +5895,28 @@ body.preloading .hero-bg.active { opacity: 0 !important; }
       modal.classList.add('active');
       document.body.style.overflow = 'hidden';
     }
+    function clearActiveVenueSelection() {
+      activeVenueSelection = null;
+      venueMarquees.forEach(state => {
+        state.clickPaused = false;
+        state.row.classList.remove('is-click-paused');
+        state.row.querySelectorAll('.venue-pill.is-neon').forEach(pill => {
+          pill.classList.remove('is-neon');
+        });
+      });
+    }
+
     function closeVenueDetail() {
       document.getElementById('wsVenueDetailModal')?.classList.remove('active');
       document.body.style.overflow = '';
+      clearActiveVenueSelection();
     }
+
+    // Clicking anywhere except a venue label clears its active highlight.
+    document.addEventListener('click', event => {
+      if (event.target.closest && event.target.closest('.venue-pill')) return;
+      if (activeVenueSelection) clearActiveVenueSelection();
+    });
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape') closeVenueDetail();
     });
