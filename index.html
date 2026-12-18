@@ -3936,6 +3936,442 @@ body.preloading .hero-bg.active { opacity: 0 !important; }
   mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
 }
 .venue-thumbs .venue-thumb { will-change: transform; }
+
+/* ============ FEATURED VENUES — alternating luxury marquee rows ============ */
+#venues.venues {
+  background: #090909 !important;
+  padding: 4.1rem 0 4.4rem;
+  overflow: hidden;
+}
+#venues .section-header { margin-bottom: 2.25rem; }
+#venues .section-header > span {
+  display: block;
+  color: #b88b50;
+  font-family: 'Inter', sans-serif;
+  font-size: .56rem;
+  font-weight: 700;
+  letter-spacing: .24em;
+  line-height: 1.2;
+}
+#venues .section-header h2 {
+  color: #f4eee4;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.45rem, 2.2vw, 2rem);
+  font-weight: 600;
+  margin-top: .42rem;
+  letter-spacing: -.025em;
+}
+#venues .section-header p {
+  color: rgba(244,238,228,.72);
+  font-family: 'Inter', sans-serif;
+  font-size: .66rem;
+  margin-top: .55rem;
+  line-height: 1.5;
+}
+#venues .venues-container { max-width: none; width: 100%; }
+#venues .venue-marquee {
+  display: flex;
+  flex-direction: column;
+  gap: .72rem;
+  width: 100%;
+  overflow: hidden;
+  padding: .2rem 0;
+}
+#venues .venue-marquee-row {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  user-select: none;
+  touch-action: pan-y;
+}
+#venues .venue-marquee-window {
+  width: 100%;
+  overflow: hidden;
+  padding: 1px 0;
+}
+#venues .venue-marquee-track {
+  display: flex;
+  width: max-content;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0;
+  will-change: transform;
+}
+#venues .venue-marquee-track.is-static {
+  width: 100%;
+  justify-content: center;
+}
+#venues .venue-marquee-set {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: .72rem;
+  padding: 0 .36rem;
+  white-space: nowrap;
+}
+#venues .venue-pill {
+  position: relative;
+  flex: 0 0 auto;
+  min-height: 38px;
+  padding: .52rem 1.05rem .56rem;
+  border: 0 !important;
+  border-radius: 0;
+  outline: none;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #e6d2a8;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(.72rem, 1.08vw, .91rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: .035em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  text-shadow: 0 0 0 transparent;
+  transition: color 1s ease, text-shadow 1s ease, transform .25s ease;
+}
+#venues .venue-pill::before { content: none !important; display: none !important; }
+#venues .venue-pill:hover,
+#venues .venue-pill:focus-visible,
+#venues .venue-pill.is-neon {
+  color: #fff2bf;
+  background: transparent !important;
+  border: 0 !important;
+  text-shadow:
+    0 0 3px #fff8d9,
+    0 0 7px #ffe9a3,
+    0 0 14px #ffd45e,
+    0 0 26px rgba(255, 190, 54, .95),
+    0 0 42px rgba(255, 166, 24, .62);
+  transform: translateY(-1px);
+}
+#venues .venue-marquee-row.is-click-paused .venue-pill:active { transform: scale(.98); }
+@media (max-width: 640px) {
+  #venues.venues { padding: 3.3rem 0 3.5rem; }
+  #venues .section-header { margin-bottom: 1.7rem; }
+  #venues .venue-marquee { gap: .58rem; }
+  #venues .venue-marquee-set { gap: .5rem; padding: 0 .25rem; }
+  #venues .venue-pill { min-height: 34px; padding: .46rem 1.02rem .48rem; font-size: .68rem; }
+}
+
+/* WideStar venue detail — photographic premium venue card */
+.ws-venue-detail-backdrop {
+  position:fixed; inset:0; z-index:10080;
+  display:none; place-items:center; padding:14px;
+  background:rgba(13,3,6,.88);
+  -webkit-backdrop-filter:blur(5px); backdrop-filter:blur(5px);
+}
+.ws-venue-detail-backdrop.active {
+  display:grid; animation:wsVenueFade .3s ease both;
+}
+.ws-venue-detail {
+  --venue-orange:#f1824a;
+  position:relative; isolation:isolate;
+  width:min(980px, calc(100vw - 28px));
+  height:min(86vh, 870px); min-height:570px;
+  overflow:hidden; display:flex; flex-direction:column; justify-content:flex-end;
+  padding:clamp(28px,4.5vw,52px);
+  color:#fff; border:10px solid #33272a; border-radius:clamp(28px,5vw,58px);
+  background:#302729 center/cover no-repeat;
+  box-shadow:0 28px 100px rgba(0,0,0,.58), inset 0 0 0 1px rgba(255,255,255,.12);
+  transform:translateY(18px) scale(.975);
+  animation:wsVenueCardIn .55s cubic-bezier(.2,.8,.2,1) forwards;
+}
+.ws-venue-detail::before {
+  content:""; position:absolute; inset:0; z-index:0;
+  background:linear-gradient(90deg,rgba(25,14,14,.66),rgba(25,14,14,.40) 58%,rgba(25,14,14,.34)),
+             linear-gradient(0deg,rgba(20,10,10,.78),rgba(20,10,10,.05) 72%);
+}
+.ws-venue-detail-head {
+  position:relative; z-index:1; width:100%; margin-bottom:auto;
+  padding:clamp(82px,12vh,125px) 0 0; border:0;
+}
+.ws-venue-kicker {
+  display:inline-flex; align-items:center;
+  padding:10px 24px; margin-bottom:28px;
+  border-radius:50px; background:var(--venue-orange);
+  color:#fff; font:700 clamp(.9rem,2.6vw,1.8rem)/1.2 Inter,sans-serif;
+  letter-spacing:.01em; text-transform:none;
+  box-shadow:0 8px 24px rgba(0,0,0,.15);
+}
+.ws-venue-detail h3 {
+  margin:0; max-width:90%;
+  color:#fff; font:400 clamp(3.2rem,8vw,6.1rem)/1.02 'Great Vibes',cursive;
+  text-shadow:0 3px 18px rgba(0,0,0,.5);
+  overflow-wrap:anywhere;
+}
+.ws-venue-close {
+  position:absolute; z-index:4; top:clamp(20px,3vw,32px); right:clamp(20px,3vw,32px);
+  display:grid; place-items:center; width:clamp(54px,7.8vw,86px); height:clamp(54px,7.8vw,86px);
+  padding:0; border:0; border-radius:50%; background:#332329;
+  color:#fff; font:400 clamp(1.5rem,3vw,2.2rem)/1 Inter,sans-serif;
+  cursor:pointer; transition:transform .25s ease,background .25s ease;
+}
+.ws-venue-close:hover { transform:rotate(90deg); background:var(--venue-orange); }
+.ws-venue-detail-body {
+  position:relative; z-index:1; width:100%; padding:0;
+  display:flex; flex-direction:column;
+}
+.ws-venue-distance {
+  display:block; padding:0; margin:0 0 8px;
+  border:0; border-radius:0; background:none;
+  color:#fff; font:700 clamp(1.15rem,3vw,2rem)/1.35 Inter,sans-serif;
+  text-shadow:0 2px 8px rgba(0,0,0,.45);
+}
+.ws-venue-distance .pin { display:none; }
+.ws-venue-location {
+  margin:0; color:rgba(255,255,255,.94);
+  font:400 clamp(.95rem,2.6vw,1.7rem)/1.45 Inter,sans-serif;
+  text-shadow:0 2px 8px rgba(0,0,0,.5);
+}
+.ws-venue-rule {
+  height:2px; flex:0 0 2px; width:100%; margin:clamp(24px,4vw,38px) 0;
+  background:var(--venue-orange); opacity:.95;
+}
+.ws-venue-description {
+  margin:0; max-width:100%; color:rgba(255,255,255,.96);
+  font:400 clamp(1rem,2.8vw,1.85rem)/1.55 Inter,sans-serif;
+  text-shadow:0 2px 8px rgba(0,0,0,.48);
+}
+.ws-venue-amenities-title, .ws-venue-amenities { display:none; }
+.ws-venue-actions {
+  display:grid; grid-template-columns:1fr 1fr; gap:clamp(14px,3.5vw,38px);
+  margin-top:clamp(28px,4.5vw,46px);
+}
+.ws-venue-actions button {
+  min-height:clamp(58px,8vw,78px); padding:10px 18px;
+  border-radius:50px; cursor:pointer;
+  font:700 clamp(.95rem,2.7vw,1.8rem)/1.2 Inter,sans-serif;
+  letter-spacing:0; text-transform:none;
+  transition:transform .25s ease,filter .25s ease,background .25s ease;
+}
+.ws-venue-actions button:hover { transform:translateY(-3px); filter:brightness(1.08); }
+.ws-venue-view {
+  border:3px solid var(--venue-orange); color:#fff;
+  background:rgba(32,19,20,.42);
+}
+.ws-venue-book {
+  border:3px solid var(--venue-orange); color:#fff;
+  background:var(--venue-orange);
+}
+@keyframes wsVenueFade { from {opacity:0} to {opacity:1} }
+@keyframes wsVenueCardIn {
+  to { transform:translateY(0) scale(1); }
+}
+@media(max-width:640px) {
+  .ws-venue-detail-backdrop { padding:9px; }
+  .ws-venue-detail {
+    width:100%; height:min(88svh,820px); min-height:530px;
+    padding:24px 20px 22px; border-width:7px; border-radius:34px;
+  }
+  .ws-venue-detail-head { padding-top:clamp(75px,12vh,105px); }
+  .ws-venue-kicker { padding:9px 18px; margin-bottom:22px; font-size:1rem; }
+  .ws-venue-detail h3 { max-width:100%; font-size:clamp(3rem,13vw,4.6rem); }
+  .ws-venue-close { top:17px; right:17px; width:54px; height:54px; font-size:1.55rem; }
+  .ws-venue-distance { font-size:1.08rem; }
+  .ws-venue-location { font-size:.98rem; }
+  .ws-venue-rule { margin:22px 0; }
+  .ws-venue-description { font-size:1rem; line-height:1.55; }
+  .ws-venue-actions { gap:10px; margin-top:25px; }
+  .ws-venue-actions button { min-height:58px; padding:9px 10px; font-size:.92rem; }
+}
+@media(max-width:380px) {
+  .ws-venue-detail { padding:20px 15px 18px; }
+  .ws-venue-actions button { font-size:.82rem; }
+}
+@media(max-height:680px) and (min-width:641px) {
+  .ws-venue-detail { height:94vh; min-height:0; padding:24px 38px; }
+  .ws-venue-detail-head { padding-top:70px; }
+  .ws-venue-kicker { margin-bottom:14px; }
+  .ws-venue-rule { margin:15px 0; }
+  .ws-venue-actions { margin-top:18px; }
+}
+
+/* Desktop correction: keep the reference card proportionate and prevent
+   oversized text / content from pushing the action buttons out of view. */
+@media (min-width:641px) {
+  .ws-venue-detail-backdrop {
+    padding:18px 28px;
+    overflow-y:auto;
+  }
+  .ws-venue-detail {
+    box-sizing:border-box;
+    width:min(980px, calc(100vw - 56px));
+    height:min(870px, calc(100vh - 36px));
+    min-height:0;
+    max-height:calc(100vh - 36px);
+    padding:clamp(30px, 3.8vw, 48px);
+    border-width:10px;
+    border-radius:clamp(30px, 4.2vw, 48px);
+  }
+  .ws-venue-detail-head {
+    flex:0 0 auto;
+    padding-top:clamp(76px, 12vh, 116px);
+    margin-bottom:auto;
+  }
+  .ws-venue-kicker {
+    padding:9px 22px;
+    margin-bottom:22px;
+    font-size:clamp(1rem, 1.8vw, 1.55rem);
+  }
+  .ws-venue-detail h3 {
+    max-width:88%;
+    font-size:clamp(3.2rem, 6.4vw, 5.5rem);
+    line-height:1.02;
+  }
+  .ws-venue-detail-body {
+    flex:0 0 auto;
+    min-height:0;
+  }
+  .ws-venue-distance {
+    font-size:clamp(1.15rem, 2vw, 1.75rem);
+    line-height:1.25;
+    margin-bottom:6px;
+  }
+  .ws-venue-location {
+    font-size:clamp(1rem, 1.65vw, 1.45rem);
+    line-height:1.35;
+  }
+  .ws-venue-rule {
+    margin:clamp(18px, 2.8vh, 28px) 0;
+  }
+  .ws-venue-description {
+    font-size:clamp(1.05rem, 1.7vw, 1.55rem);
+    line-height:1.48;
+    display:-webkit-box;
+    -webkit-box-orient:vertical;
+    -webkit-line-clamp:4;
+    line-clamp:4;
+    overflow:hidden;
+  }
+  .ws-venue-actions {
+    grid-template-columns:1fr 1fr;
+    gap:clamp(18px, 3vw, 38px);
+    margin-top:clamp(22px, 3.2vh, 34px);
+  }
+  .ws-venue-actions button {
+    min-width:0;
+    min-height:68px;
+    padding:10px 18px;
+    font-size:clamp(1.05rem, 1.8vw, 1.55rem);
+    white-space:nowrap;
+  }
+}
+
+/* Final venue modal sizing: content-led height, compact desktop footprint,
+   and no artificial blank row beneath short venue names. */
+.ws-venue-detail {
+  box-sizing:border-box;
+  justify-content:flex-start;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:calc(100svh - 32px);
+  overflow-y:auto;
+  scrollbar-width:thin;
+}
+.ws-venue-detail-head {
+  flex:0 0 auto;
+  margin:0 0 clamp(20px,2.5vh,28px) !important;
+  padding-top:clamp(76px,10vh,100px) !important;
+}
+.ws-venue-detail-body {
+  flex:0 0 auto;
+}
+@media (min-width:641px) {
+  .ws-venue-detail-backdrop {
+    padding:16px 24px;
+    overflow:auto;
+  }
+  .ws-venue-detail {
+    width:min(820px,calc(100vw - 48px)) !important;
+    padding:34px 38px 30px !important;
+    border-width:9px;
+    border-radius:40px;
+  }
+  .ws-venue-detail-head {
+    padding-top:82px !important;
+    margin-bottom:24px !important;
+  }
+  .ws-venue-kicker {
+    padding:8px 20px;
+    margin-bottom:16px;
+    font-size:1.12rem;
+  }
+  .ws-venue-detail h3 {
+    max-width:90%;
+    font-size:clamp(2.8rem,4.6vw,4.25rem) !important;
+    line-height:1.05;
+  }
+  .ws-venue-distance {
+    font-size:clamp(1.1rem,1.8vw,1.45rem);
+    line-height:1.25;
+  }
+  .ws-venue-location {
+    font-size:clamp(.98rem,1.45vw,1.2rem);
+    line-height:1.35;
+  }
+  .ws-venue-rule {
+    margin:18px 0;
+  }
+  .ws-venue-description {
+    font-size:clamp(1rem,1.5vw,1.22rem);
+    line-height:1.48;
+    display:block;
+    overflow:visible;
+  }
+  .ws-venue-actions {
+    gap:22px;
+    margin-top:22px;
+  }
+  .ws-venue-actions button {
+    min-height:60px;
+    padding:9px 16px;
+    font-size:1.12rem;
+  }
+}
+@media (max-width:640px) {
+  .ws-venue-detail-backdrop {
+    padding:9px;
+    overflow:auto;
+  }
+  .ws-venue-detail {
+    width:min(100%,520px) !important;
+    height:auto !important;
+    min-height:0 !important;
+    max-height:calc(100svh - 18px);
+    padding:20px 19px 20px !important;
+    border-width:7px;
+    border-radius:32px;
+  }
+  .ws-venue-detail-head {
+    padding-top:72px !important;
+    margin-bottom:18px !important;
+  }
+  .ws-venue-kicker {
+    padding:8px 16px;
+    margin-bottom:15px;
+    font-size:.95rem;
+  }
+  .ws-venue-detail h3 {
+    font-size:clamp(2.65rem,10vw,3.65rem) !important;
+    line-height:1.04;
+  }
+  .ws-venue-distance { font-size:1.02rem; }
+  .ws-venue-location { font-size:.94rem; }
+  .ws-venue-rule { margin:16px 0; }
+  .ws-venue-description { font-size:.96rem; line-height:1.48; }
+  .ws-venue-actions { gap:10px; margin-top:19px; }
+  .ws-venue-actions button {
+    min-height:52px;
+    padding:8px 9px;
+    font-size:.86rem;
+  }
+}
+@media (max-width:380px) {
+  .ws-venue-detail { padding:18px 14px 17px !important; }
+  .ws-venue-actions button { font-size:.78rem; }
+}
 </style>
 </head>
 <body class="preloading">
@@ -3997,6 +4433,27 @@ body.preloading .hero-bg.active { opacity: 0 !important; }
     </div>
   </div>
 
+
+  <!-- WideStar Premium Venue Preview -->
+  <div class="ws-venue-detail-backdrop" id="wsVenueDetailModal" role="dialog" aria-modal="true" aria-labelledby="wsVenueDetailName" onclick="if(event.target===this) closeVenueDetail()">
+    <article class="ws-venue-detail" id="wsVenueDetailCard">
+      <header class="ws-venue-detail-head">
+        <span class="ws-venue-kicker" id="wsVenueBadge">Premium Venue</span>
+        <h3 id="wsVenueDetailName"></h3>
+        <button class="ws-venue-close" type="button" aria-label="Close venue details" onclick="closeVenueDetail()">×</button>
+      </header>
+      <div class="ws-venue-detail-body">
+        <div class="ws-venue-distance" id="wsVenueDistance"></div>
+        <p class="ws-venue-location" id="wsVenueLocation"></p>
+        <div class="ws-venue-rule"></div>
+        <p class="ws-venue-description" id="wsVenueDescription"></p>
+        <div class="ws-venue-actions">
+          <button class="ws-venue-view" id="wsVenueViewProfile" type="button">View Profile</button>
+          <button class="ws-venue-book" id="wsVenueBook" type="button">Book this Venue</button>
+        </div>
+      </div>
+    </article>
+  </div>
 
   <!-- Location Permission Modal -->
   <div class="loc-modal-overlay" id="locationModal">
@@ -4204,16 +4661,9 @@ body.preloading .hero-bg.active { opacity: 0 !important; }
       <p>Discover our handpicked selection of premium event spaces</p>
     </div>
     <div class="venues-container">
-      <div class="venue-featured-wrapper">
-        <div class="venue-featured" id="venueFeatured">
-          <div class="loading-spinner" id="venuesLoading" style="position:absolute;inset:0;display:grid;place-items:center;z-index:5">
-            <div class="spinner"></div>
-          </div>
-        </div>
-      </div>
-      <div class="venue-thumbs-viewport" id="venueThumbsViewport">
-        <div class="venue-thumbs-clip">
-          <div class="venue-thumbs" id="venueThumbs"></div>
+      <div class="venue-marquee" id="venueMarquee" aria-label="A selection of venues">
+        <div class="loading-spinner" id="venuesLoading" style="display:grid;place-items:center;padding:2rem">
+          <div class="spinner"></div>
         </div>
       </div>
     </div>
@@ -5377,191 +5827,209 @@ body.preloading .hero-bg.active { opacity: 0 !important; }
     function renderVenues() {
       document.getElementById('venuesLoading')?.remove();
       if (!venuesData.length) return;
-      renderVenueFeatured(true);
-      renderVenueThumbs();
+      renderVenueMarquee();
     }
 
-    function renderVenueFeatured(initial) {
-      const featured = document.getElementById('venueFeatured');
-      const v = venuesData[venueCurrentIndex];
-      if (!v) return;
-      const gallery = v.gallery || [v.image];
-      const galleryAttr = JSON.stringify(gallery).replace(/"/g, '&quot;');
-      const desc = v.description || '';
-      // (f) Truncate long descriptions with a Read More toggle
-      const DESC_LIMIT = 140;
-      const isLong = desc.length > DESC_LIMIT;
-      const shortDesc = isLong ? desc.slice(0, DESC_LIMIT).replace(/\s+\S*$/, '') + '…' : desc;
-      const readMoreBtn = isLong
-        ? `<button type="button" class="venue-read-more" onclick="toggleVenueDesc(this)" data-full="${encodeURIComponent(desc)}" data-short="${encodeURIComponent(shortDesc)}">Read More</button>`
-        : '';
-      const descInner = isLong ? `${shortDesc}${readMoreBtn}` : desc;
-      const minutes = computeMinutesFromUser(v);
-      const distanceHtml = (minutes !== null)
-        ? `<span class="venue-distance"><i class="fas fa-map-marker-alt"></i> ${minutes} minutes from you.</span>`
-        : '';
+    // Each row owns its own motion state. Hover and click pause independently;
+    // velocity eases to/from zero over exactly one second.
+    const venueMarquees = [];
+    const VENUE_ROW_COUNT = 7;
+    const VENUE_ROW_SPEED = 42; // pixels per second
+    let venueMotionFrame = 0;
+    let venueMotionLast = 0;
 
-      const html = `
-        <div class="venue-featured-bg entering" style="background-image:url('${v.image}')"></div>
-        <div class="venue-featured-overlay"></div>
-        <div class="venue-featured-top">
-          ${distanceHtml}
-          <span class="venue-featured-badge">${v.badge || 'Premium Venue'}</span>
-        </div>
-        <div class="venue-featured-nav">
-          <button onclick="moveVenueCarousel(-1)" aria-label="Previous venue"><i class="fas fa-arrow-left"></i></button>
-          <button onclick="moveVenueCarousel(1)" aria-label="Next venue"><i class="fas fa-arrow-right"></i></button>
-        </div>
-        <div class="venue-featured-content">
-          <h3 class="venue-featured-name">${v.name}</h3>
-          <p class="venue-featured-desc">${descInner}</p>
-          <div class="venue-featured-actions">
-            <a href="https://widestar.pk/venues" class="venue-btn primary">Book Now</a>
-            <button class="venue-btn ghost" onclick="openGalleryModal(${galleryAttr})">View Gallery</button>
-            <button type="button" class="venue-btn outline" onclick="openBudgetModal(${venueCurrentIndex})">Plan Your Budget</button>
-          </div>
-        </div>
-      `;
-      featured.innerHTML = html;
+    let activeVenueSelection = null;
 
-      // Trigger the enter animation
-      requestAnimationFrame(() => {
-        const bg = featured.querySelector('.venue-featured-bg');
-        if (bg) bg.classList.remove('entering');
-      });
+    function venueText(value, fallback) {
+      if (Array.isArray(value)) return value.join(', ');
+      return (value === undefined || value === null || String(value).trim() === '') ? fallback : String(value);
     }
+    let activeVenueDetail = null;
+    function showVenueDetail(venue) {
+      const modal = document.getElementById('wsVenueDetailModal');
+      const card = document.getElementById('wsVenueDetailCard');
+      if (!modal || !venue) return;
+      activeVenueDetail = venue;
 
-    // ============ (c) Infinite left-panning thumbnail marquee ============
-    // The strip pans continuously at exactly ONE thumbnail per pagination
-    // interval, so the active venue thumbnail always lands dead-centre.
-    const VENUE_DWELL = 5000; // ms per venue (pagination speed)
-    const venueMarquee = { g: 0, last: 0, paused: false, raf: null, pitch: 0 };
+      const minutes = computeMinutesFromUser(venue);
+      document.getElementById('wsVenueDetailName').textContent = venue.name || 'Venue';
+      document.getElementById('wsVenueBadge').textContent = venue.badge || 'Premium Venue';
 
-    function renderVenueThumbs() {
-      const wrap = document.getElementById('venueThumbs');
-      if (!wrap) return;
-      const n = venuesData.length;
-      if (!n) return;
-      const one = venuesData.map((v, i) => `
-        <div class="venue-thumb" data-i="${i}" style="background-image:url('${v.image}')" title="${v.name}" role="button" aria-label="${v.name}"></div>
-      `).join('');
-      // three copies => seamless wrap in both directions
-      wrap.innerHTML = one + one + one;
-      wrap.querySelectorAll('.venue-thumb').forEach(t => {
-        t.addEventListener('click', () => selectVenue(+t.dataset.i));
-      });
-      measureVenuePitch();
-      venueMarquee.g = venueCurrentIndex;
-      updateVenueMarquee();
-      updateVenueThumbsActive();
+      const distance = document.getElementById('wsVenueDistance');
+      distance.textContent = minutes !== null
+        ? `${minutes} minutes away from you`
+        : (venue.distance ? String(venue.distance).replace(/^~\s*/, '') : 'Distance available when location is enabled');
+
+      const location = venue.location || venue.address ||
+        [venue.area, venue.city, venue.province].filter(Boolean).join(', ') ||
+        'Location details will be shared soon.';
+      document.getElementById('wsVenueLocation').textContent = location;
+      document.getElementById('wsVenueDescription').textContent =
+        venue.description || 'Venue details will be updated soon.';
+
+      const image = venue.image || (Array.isArray(venue.gallery) ? venue.gallery.find(Boolean) : '') || '';
+      card.style.backgroundImage = image
+        ? `url("${String(image).replace(/["\\\n\r]/g, '')}")`
+        : 'linear-gradient(135deg,#51413c,#211719)';
+
+      const gallery = Array.isArray(venue.gallery)
+        ? venue.gallery.filter(item => typeof item === 'string' && item.trim())
+        : [];
+      if (image && !gallery.includes(image)) gallery.unshift(image);
+
+      // View Profile and Book this Venue are intentionally inactive for now.
+      document.getElementById('wsVenueViewProfile').onclick = null;
+      document.getElementById('wsVenueBook').onclick = null;
+
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
     }
-
-    function measureVenuePitch() {
-      const wrap = document.getElementById('venueThumbs');
-      const first = wrap && wrap.querySelector('.venue-thumb');
-      if (!first) return;
-      const gap = parseFloat(getComputedStyle(wrap).columnGap || getComputedStyle(wrap).gap || '0') || 0;
-      venueMarquee.pitch = first.getBoundingClientRect().width + gap;
+    function closeVenueDetail() {
+      document.getElementById('wsVenueDetailModal')?.classList.remove('active');
+      document.body.style.overflow = '';
     }
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeVenueDetail();
+    });
 
-    function updateVenueMarquee() {
-      const wrap = document.getElementById('venueThumbs');
-      const view = document.getElementById('venueThumbsViewport');
-      const n = venuesData.length;
-      if (!wrap || !view || !n || !venueMarquee.pitch) return;
-      const P = venueMarquee.pitch;
-      const W = P - (parseFloat(getComputedStyle(wrap).columnGap || '0') || 0);
-      let g = venueMarquee.g % n;
-      if (g < 0) g += n;
-      const centre = view.getBoundingClientRect().width / 2;
-      const x = centre - W / 2 - (g + n) * P;
-      wrap.style.transform = `translate3d(${x}px,0,0)`;
-    }
+    function renderVenueMarquee() {
+      const host = document.getElementById('venueMarquee');
+      if (!host || !venuesData.length) return;
+      host.innerHTML = '';
+      venueMarquees.length = 0;
 
-    function venueMarqueeTick(ts) {
-      const n = venuesData.length;
-      if (!venueMarquee.last) venueMarquee.last = ts;
-      const dt = Math.min(ts - venueMarquee.last, 100);
-      venueMarquee.last = ts;
-      if (n && !venueMarquee.paused) {
-        venueMarquee.g += dt / VENUE_DWELL;
-        updateVenueMarquee();
-        let k = Math.round(venueMarquee.g) % n;
-        if (k < 0) k += n;
-        if (k !== venueCurrentIndex) {
-          venueCurrentIndex = k;
-          renderVenueFeatured(false);
-          updateVenueThumbsActive();
-        }
+      for (let rowIndex = 0; rowIndex < VENUE_ROW_COUNT; rowIndex++) {
+        const row = document.createElement('div');
+        row.className = 'venue-marquee-row';
+        row.setAttribute('aria-label', `Venue row ${rowIndex + 1}`);
+        const viewport = document.createElement('div');
+        viewport.className = 'venue-marquee-window';
+        const track = document.createElement('div');
+        track.className = 'venue-marquee-track';
+
+        // Offset each row for a more natural, editorial rhythm without
+        // changing the one-of-each venue rule within an individual row.
+        const ordered = venuesData.slice(rowIndex % venuesData.length)
+          .concat(venuesData.slice(0, rowIndex % venuesData.length));
+        const makeSet = () => {
+          const set = document.createElement('div');
+          set.className = 'venue-marquee-set';
+          ordered.forEach((venue, index) => {
+            const pill = document.createElement('button');
+            pill.type = 'button';
+            pill.className = 'venue-pill';
+            pill.textContent = venue.name || `Venue ${index + 1}`;
+            pill.setAttribute('aria-label', venue.name || 'Venue');
+            pill.dataset.venueIndex = String(venuesData.indexOf(venue));
+            set.appendChild(pill);
+          });
+          return set;
+        };
+
+        const firstSet = makeSet();
+        track.appendChild(firstSet);
+        viewport.appendChild(track);
+        row.appendChild(viewport);
+        host.appendChild(row);
+
+        const state = {
+          row, viewport, track, firstSet,
+          direction: rowIndex % 2 === 0 ? 1 : -1,
+          position: 0, speed: 0, targetSpeed: VENUE_ROW_SPEED,
+          hoverPaused: false, clickPaused: false,
+          cycle: 0, canLoop: false
+        };
+        row.addEventListener('click', event => {
+          const clickedPill = event.target.closest('.venue-pill');
+          if (!clickedPill) return;
+          const index = Number(clickedPill.dataset.venueIndex);
+          venueMarquees.forEach(other => {
+            other.clickPaused = false;
+            other.row.classList.remove('is-click-paused');
+            other.row.querySelectorAll('.venue-pill.is-neon').forEach(pill => pill.classList.remove('is-neon'));
+          });
+          activeVenueSelection = { index, rowState: state };
+          state.clickPaused = true;
+          row.classList.add('is-click-paused');
+          // The clicked venue remains the sole active selection, including its duplicate loop copy.
+          row.querySelectorAll(`.venue-pill[data-venue-index="${index}"]`).forEach(pill => pill.classList.add('is-neon'));
+          showVenueDetail(venuesData[index]);
+        });
+        // Pause only the row whose venue label is actually under the pointer.
+        row.addEventListener('pointerover', event => {
+          if (event.target.closest('.venue-pill')) state.hoverPaused = true;
+        });
+        row.addEventListener('pointerout', event => {
+          const leaving = event.target.closest('.venue-pill');
+          const entering = event.relatedTarget && event.relatedTarget.closest ? event.relatedTarget.closest('.venue-pill') : null;
+          if (leaving && !entering) state.hoverPaused = false;
+        });
+        row.addEventListener('focusin', event => {
+          if (event.target.closest('.venue-pill')) state.hoverPaused = true;
+        });
+        row.addEventListener('focusout', e => {
+          if (!row.contains(e.relatedTarget) || !e.relatedTarget.closest?.('.venue-pill')) state.hoverPaused = false;
+        });
+        venueMarquees.push(state);
       }
-      venueMarquee.raf = requestAnimationFrame(venueMarqueeTick);
-    }
 
-    function updateVenueThumbsActive() {
-      const n = venuesData.length;
-      document.querySelectorAll('#venueThumbs .venue-thumb').forEach((t) => {
-        t.classList.toggle('active', n && (+t.dataset.i) === venueCurrentIndex);
+      // Measure after layout. A second copy is only added when one complete
+      // unique set is at least as wide as the viewport, preventing duplicate
+      // venue names from appearing together in the visible window.
+      requestAnimationFrame(() => {
+        venueMarquees.forEach(state => {
+          const width = state.firstSet.getBoundingClientRect().width;
+          const viewWidth = state.viewport.getBoundingClientRect().width;
+          state.cycle = width;
+          state.canLoop = width >= viewWidth + 2;
+          if (state.canLoop) {
+            state.track.appendChild(state.firstSet.cloneNode(true));
+            state.position = state.direction > 0 ? -width : 0;
+          } else {
+            state.position = 0;
+            state.speed = 0;
+            state.targetSpeed = 0;
+            state.track.classList.add('is-static');
+          }
+          state.track.style.transform = `translate3d(${state.position}px,0,0)`;
+        });
+        if (!venueMotionFrame) venueMotionFrame = requestAnimationFrame(tickVenueMarquees);
       });
     }
 
-    // (f/d) Read More: dynamically inject the full description into a NEW
-    // inner div with its own bounded scroll area. This keeps the venue name
-    // anchored, avoids the -webkit-line-clamp -> overflow:visible glitch, and
-    // guarantees long descriptions can't clip against the wrapper.
-    function toggleVenueDesc(btn) {
-      const p = btn.parentNode;
-      if (!p) return;
-      const expanded = btn.dataset.expanded === '1';
-      const full  = decodeURIComponent(btn.dataset.full  || '');
-      const short = decodeURIComponent(btn.dataset.short || '');
-      const text  = expanded ? short : full;
-      // Rebuild the paragraph so the button sits inline right after the text.
-      p.textContent = text + ' ';
-      btn.textContent = expanded ? 'Read More' : 'Read Less';
-      btn.dataset.expanded = expanded ? '0' : '1';
-      p.appendChild(btn);
+    function tickVenueMarquees(timestamp) {
+      if (!venueMotionLast) venueMotionLast = timestamp;
+      const dt = Math.min(timestamp - venueMotionLast, 40);
+      venueMotionLast = timestamp;
+
+      venueMarquees.forEach(state => {
+        if (!state.canLoop) return;
+        const paused = state.hoverPaused || state.clickPaused;
+        state.targetSpeed = paused ? 0 : VENUE_ROW_SPEED;
+        const difference = state.targetSpeed - state.speed;
+        const change = VENUE_ROW_SPEED * (dt / 1000);
+        if (Math.abs(difference) <= change) state.speed = state.targetSpeed;
+        else state.speed += Math.sign(difference) * change;
+
+        state.position += state.direction * state.speed * (dt / 1000);
+        if (state.direction > 0 && state.position >= 0) state.position -= state.cycle;
+        if (state.direction < 0 && state.position <= -state.cycle) state.position += state.cycle;
+        state.track.style.transform = `translate3d(${state.position}px,0,0)`;
+      });
+      venueMotionFrame = requestAnimationFrame(tickVenueMarquees);
     }
 
-    function selectVenue(i) {
-      const n = venuesData.length; if (!n) return;
-      // keep the marquee position in sync with the chosen venue
-      const base = Math.round(venueMarquee.g / n) * n;
-      let target = base + i;
-      if (Math.abs(target - venueMarquee.g) > n / 2) target += (target < venueMarquee.g ? n : -n);
-      venueMarquee.g = target;
-      updateVenueMarquee();
-      if (i === venueCurrentIndex) return;
-      venueCurrentIndex = i;
-      renderVenueFeatured(false);
-      updateVenueThumbsActive();
+    // Retain legacy function names referenced elsewhere on the page.
+    function renderVenueFeatured() {}
+    function renderVenueThumbs() {}
+    function updateVenueThumbsActive() {}
+    function selectVenue(i) { if (venuesData.length) venueCurrentIndex = ((i % venuesData.length) + venuesData.length) % venuesData.length; }
+    function startVenueAutoRotate() {}
+    function stopVenueAutoRotate() {}
+    function pauseVenueAutoFor() {}
+    function moveVenueCarousel(direction) {
+      if (venuesData.length) venueCurrentIndex = (venueCurrentIndex + direction + venuesData.length) % venuesData.length;
     }
-
-    // (d) Auto-slideshow controls
-    function startVenueAutoRotate() {
-      venueMarquee.paused = false;
-      venueMarquee.last = 0;
-      if (!venueMarquee.raf) venueMarquee.raf = requestAnimationFrame(venueMarqueeTick);
-    }
-    function stopVenueAutoRotate() { venueMarquee.paused = true; }
-    function pauseVenueAutoFor(ms) {
-      stopVenueAutoRotate();
-      clearTimeout(window.__venuePauseT);
-      window.__venuePauseT = setTimeout(startVenueAutoRotate, ms);
-    }
-
-    function moveVenueCarousel(direction, manual) {
-      const n = venuesData.length; if (!n) return;
-      venueMarquee.g = Math.round(venueMarquee.g) + direction;
-      updateVenueMarquee();
-      let k = venueMarquee.g % n; if (k < 0) k += n;
-      venueCurrentIndex = k;
-      renderVenueFeatured(false);
-      updateVenueThumbsActive();
-      // (d) Manual navigation pauses auto-slideshow for 10 seconds
-      if (manual !== false) pauseVenueAutoFor(10000);
-    }
-
-
 
     // =====================================
     // TESTIMONIALS
