@@ -4375,20 +4375,23 @@ body.preloading .hero-bg.active { opacity: 0 !important; }
 
 .ws-venue-location[hidden], .ws-venue-distance[hidden] { display:none !important; }
 
-
 /* WideStar interaction polish: remove Android/Chrome tap flash while
    preserving a visible focus indicator for keyboard users. */
+
 :where(a, button, [role="button"], input, select, textarea, summary) {
   -webkit-tap-highlight-color: transparent;
 }
+
 :where(a, button, [role="button"], input, select, textarea, summary):focus:not(:focus-visible) {
   outline: none !important;
   box-shadow: none !important;
 }
+
 :where(a, button, [role="button"], input, select, textarea, summary):focus-visible {
   outline: 2px solid var(--accent, #f1824a);
   outline-offset: 3px;
 }
+    
 </style>
 </head>
 <body class="preloading">
@@ -4653,12 +4656,12 @@ body.preloading .hero-bg.active { opacity: 0 !important; }
     <div class="hero-content">
       <div class="hero-badge">100% FREE SERVICE</div>
       <h1>
-        <span class="static-text">Your Dream Venue for</span><br>
+        <span class="static-text">Book Your Dream Venue for Your Dream</span><br>
         <span class="typewriter-wrapper">
           <span class="typewriter-text" id="typewriter"></span>
         </span>
       </h1>
-      <p>Explore our collection of curated venues tailored to your location and budget.</p>
+      <p>Explore our collection of curated venues tailored to your budget.</p>
       <div class="hero-buttons">
         <a href="https://widestar.pk/venues" class="btn-primary">Get Started</a>
         <a href="#venues" class="btn-secondary">Explore Venues</a>
@@ -7028,4 +7031,3 @@ document.addEventListener('click', function(event) {
 </script>
 </body>
 </html>
-
