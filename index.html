@@ -4374,6 +4374,21 @@ body.preloading .hero-bg.active { opacity: 0 !important; }
 }
 
 .ws-venue-location[hidden], .ws-venue-distance[hidden] { display:none !important; }
+
+
+/* WideStar interaction polish: remove Android/Chrome tap flash while
+   preserving a visible focus indicator for keyboard users. */
+:where(a, button, [role="button"], input, select, textarea, summary) {
+  -webkit-tap-highlight-color: transparent;
+}
+:where(a, button, [role="button"], input, select, textarea, summary):focus:not(:focus-visible) {
+  outline: none !important;
+  box-shadow: none !important;
+}
+:where(a, button, [role="button"], input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--accent, #f1824a);
+  outline-offset: 3px;
+}
 </style>
 </head>
 <body class="preloading">
