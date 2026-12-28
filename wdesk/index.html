@@ -1379,7 +1379,7 @@
 
     async function apiCall(action, data = {}) {
       if (!isBackendConfigured()) {
-        return { success: false, error: 'Live backend is not configured yet.' };
+        return { success: false, error: 'Connector is not configured yet.' };
       }
       try {
         const token = sessionStorage.getItem(STAFF_TOKEN_KEY) || '';
