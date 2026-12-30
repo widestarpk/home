@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WDesk | WideStar</title>
+  <meta name="theme-color" id="meta-theme-color" content="#171411" />
+  <meta name="color-scheme" content="dark light" />
+  <title>WideStar Staff Portal — Venue Services CRM</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -645,7 +647,7 @@
     /* CHAT */
     .chat-layout { display: grid; grid-template-columns: 290px 1fr; min-height: 490px; border: 1px solid var(--border); border-radius: 26px; background: var(--surface); overflow: hidden; }
     .chat-list { border-right: 1px solid var(--hairline); overflow-y: auto; background: var(--surface-2); }
-    .chat-item { padding: 13px 16px; border-bottom: 1px solid var(--hairline); cursor: pointer; transition: background 140ms; }
+    .chat-item { display: block; width: 100%; text-align: left; border: 0; background: transparent; color: var(--ink); padding: 13px 16px; border-bottom: 1px solid var(--hairline); cursor: pointer; transition: background 140ms; }
     .chat-item:hover { background: var(--surface); }
     .chat-item.active { background: var(--surface); box-shadow: inset 3px 0 0 var(--card-sand); }
     .chat-pane { display: flex; flex-direction: column; min-height: 490px; }
@@ -671,7 +673,7 @@
     .cmdk-list { max-height: 360px; overflow-y: auto; padding: 8px; }
     .cmdk-item { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 14px; border: 0; background: transparent; color: var(--ink); font-size: 13px; text-align: left; cursor: pointer; }
     .cmdk-item:hover { background: var(--gold-soft); }
-    .toast-wrap { position: fixed; bottom: 24px; right: 24px; z-index: 200; display: flex; flex-direction: column; gap: 8px; max-width: 340px; }
+    .toast-wrap { position: fixed; bottom: 96px; right: 26px; z-index: 200; display: flex; flex-direction: column; gap: 8px; max-width: 340px; pointer-events: none; }
     .toast { background: #141210; color: #F6F2EC; padding: 11px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 500; box-shadow: var(--shadow-lg); border: 1px solid rgba(236,196,158,0.28); animation: wsFadeUp 180ms var(--ease) both; }
     .toast.err { background: #7F1D1D; border-color: rgba(248,113,113,0.45); }
     .more-sheet-backdrop { position: fixed; inset: 0; z-index: 110; background: rgba(10,9,8,0.62); backdrop-filter: blur(5px); display: flex; align-items: flex-end; }
@@ -721,7 +723,7 @@
       .ws-header { padding: 12px 16px; gap: 10px; }
       .ws-header-stats { width: 100%; gap: 8px 12px; justify-content: space-between; }
       .ws-body { padding: 16px 14px 86px; }
-      .toast-wrap { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); right: 14px; left: 14px; max-width: none; }
+      .toast-wrap { bottom: calc(88px + env(safe-area-inset-bottom, 0px)); right: 14px; left: 14px; max-width: none; }
       .schedule-board { grid-template-columns: 68px minmax(0, 1fr); }
     }
     @media print {
@@ -792,7 +794,7 @@
       position: relative;
       padding: 36px 28px 66px;
       text-align: center;
-      background: linear-gradient(155deg, #D66A34 0%, #BA5320 62%, #9B3E14 100%);
+      background: radial-gradient(circle at 22% 18%, rgba(217,107,39,0.34), transparent 52%), radial-gradient(circle at 86% 88%, rgba(236,196,158,0.16), transparent 50%), linear-gradient(155deg, #211B16 0%, #171411 60%, #110E0B 100%);
       color: #FFF8F2;
       overflow: hidden;
     }
@@ -939,29 +941,21 @@
       -webkit-appearance: none;
       width: 18px;
       height: 18px;
+      margin: 0;
+      flex-shrink: 0;
       border-radius: 5px;
       border: 1.5px solid var(--border-strong, var(--border));
-      background: var(--surface-2);
+      background-color: var(--surface-2);
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 11px 11px;
       cursor: pointer;
-      display: grid;
-      place-items: center;
       transition: background-color 160ms ease, border-color 160ms ease;
     }
-    .ws-auth-remember input[type="checkbox"]::after {
-      content: "";
-      width: 9px;
-      height: 5px;
-      border-left: 2px solid #FFFFFF;
-      border-bottom: 2px solid #FFFFFF;
-      transform: rotate(-45deg) translate(1px, -1px) scale(0);
-      transition: transform 140ms ease;
-    }
     .ws-auth-remember input[type="checkbox"]:checked {
-      background: #D66A34;
-      border-color: #D66A34;
-    }
-    .ws-auth-remember input[type="checkbox"]:checked::after {
-      transform: rotate(-45deg) translate(1px, -1px) scale(1);
+      background-color: #D96B27;
+      border-color: #D96B27;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.2 8.4l3.1 3.1 6.5-6.8'/%3E%3C/svg%3E");
     }
     .ws-auth-error {
       font-size: 12.5px;
@@ -1174,9 +1168,413 @@
       transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
     }
     .ws-close-x:hover { background: rgba(214,106,52,0.28); border-color: #ECC49E; transform: rotate(90deg); }
+
+    /* ===== Universal Native Theme, Tap-Highlight Removal & Custom Scrollbar ===== */
+    :root, html[data-theme="light"] {
+      color-scheme: light;
+      accent-color: #D96B27;
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      accent-color: #D96B27;
+    }
+    *, *::before, *::after {
+      -webkit-tap-highlight-color: transparent !important;
+    }
+    button:focus, a:focus, input:focus, select:focus, textarea:focus,
+    [role="button"]:focus, [tabindex]:focus {
+      outline: none !important;
+    }
+    input, select, textarea, progress {
+      accent-color: #D96B27;
+    }
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(186, 83, 32, 0.44) transparent;
+    }
+    html[data-theme="dark"] * {
+      scrollbar-color: rgba(217, 107, 39, 0.5) rgba(23, 20, 17, 0.45);
+    }
+    ::-webkit-scrollbar {
+      width: 9px;
+      height: 9px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    html[data-theme="dark"] ::-webkit-scrollbar-track {
+      background: rgba(23, 20, 17, 0.38);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(20, 18, 16, 0.24);
+      border-radius: 999px;
+      border: 2px solid transparent;
+      background-clip: content-box;
+    }
+    html[data-theme="dark"] ::-webkit-scrollbar-thumb {
+      background: rgba(236, 196, 158, 0.30);
+      border-radius: 999px;
+      border: 2px solid transparent;
+      background-clip: content-box;
+    }
+    ::-webkit-scrollbar-thumb:hover,
+    html[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+      background: #D96B27;
+      border: 2px solid transparent;
+      background-clip: content-box;
+    }
+
+    /* ===== Actual WideStar Logo Image (no caption, pointer-events: none) ===== */
+    .ws-brand-logo-img {
+      display: block;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      pointer-events: none !important;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-user-drag: none;
+    }
+    .ws-brand-anchor {
+      display: inline-flex;
+      align-items: center;
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+    .ws-auth-logo-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .ws-auth-logo-img {
+      height: 44px;
+      width: auto;
+      max-width: 210px;
+      object-fit: contain;
+      pointer-events: none !important;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* ===== Two-Panel Desktop Login Split Screen ===== */
+    @media (min-width: 860px) {
+      .ws-auth-shell {
+        padding: 36px 28px;
+      }
+      .ws-auth-card {
+        max-width: 960px;
+        min-height: 560px;
+        display: grid;
+        grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+        border-radius: 36px;
+        overflow: hidden;
+      }
+      .ws-auth-hero {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 56px 46px;
+        min-height: 100%;
+      }
+      .ws-auth-logo-img {
+        height: 58px;
+        max-width: 260px;
+      }
+      .ws-auth-title {
+        font-size: 38px;
+      }
+      .ws-auth-sub {
+        font-size: 15px;
+        max-width: 340px;
+        margin-top: 12px;
+      }
+      .ws-auth-sheet {
+        margin-top: 0;
+        border-radius: 0;
+        justify-content: center;
+        padding: 52px 46px;
+      }
+      .ws-auth-theme-btn {
+        top: 20px;
+        right: 20px;
+        border-color: var(--border);
+        background: var(--surface-2);
+        color: var(--ink);
+      }
+      .ws-auth-theme-btn:hover {
+        background: var(--surface-3);
+      }
+    }
+    .ws-auth-card > .ws-auth-theme-btn {
+      z-index: 6;
+    }
+    @media (max-width: 859px) {
+      .ws-auth-card > .ws-auth-theme-btn {
+        border: 1px solid rgba(255,248,242,0.28);
+        background: rgba(20,18,16,0.22);
+        color: #FFF8F2;
+      }
+    }
+
+    html[data-theme="light"] .ws-brand-anchor {
+      background: #171411;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    html[data-theme="light"] .sidebar .ws-brand-anchor,
+    html[data-theme="light"] .ws-header .ws-brand-anchor {
+      background: transparent;
+      padding: 0;
+    }
+    .ws-auth-hero-svg { opacity: 0.08; }
+    .ws-auth-logo-img {
+      filter: drop-shadow(0 8px 24px rgba(0,0,0,0.45));
+    }
+    /* Crisp border separation between dark left hero and dark right form sheet */
+    @media (min-width: 860px) {
+      html[data-theme="dark"] .ws-auth-hero {
+        border-right: 1px solid rgba(236,196,158,0.10);
+      }
+      html[data-theme="dark"] .ws-auth-card {
+        box-shadow: 0 38px 100px -26px rgba(0,0,0,0.72), 0 0 0 1px rgba(236,196,158,0.08);
+      }
+    }
+    /* Floating Chat Bubble inside Lead Workspace */
+    .ws-chat-fab {
+      position: fixed;
+      right: 26px;
+      bottom: 26px;
+      z-index: 95;
+      width: 56px;
+      height: 56px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 248, 242, 0.22);
+      background: linear-gradient(135deg, #D96B27 0%, #BA5320 100%);
+      color: #FFF8F2;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(186, 83, 32, 0.36), 0 4px 12px rgba(20, 18, 16, 0.24);
+      transition: transform 200ms cubic-bezier(.22, 1, .36, 1), box-shadow 200ms ease, filter 180ms ease;
+    }
+    .ws-chat-fab:hover {
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 16px 34px rgba(186, 83, 32, 0.44), 0 6px 14px rgba(20, 18, 16, 0.28);
+      filter: brightness(1.05);
+    }
+    .ws-chat-fab:active {
+      transform: scale(0.94);
+    }
+    .ws-chat-fab svg {
+      width: 24px;
+      height: 24px;
+    }
+    .ws-chat-fab-badge {
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: #141210;
+      color: #ECC49E;
+      border: 2px solid var(--bg);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+    @media (max-width: 860px) {
+      .ws-chat-fab {
+        right: 16px;
+        bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+        width: 54px;
+        height: 54px;
+      }
+    }
+    @media print {
+      .ws-chat-fab, #ws-top-loader { display: none !important; }
+    }
+
+    /* Smooth global action loading bar & button spinner */
+    #ws-top-loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0;
+      overflow: hidden;
+      background: rgba(217, 107, 39, 0.16);
+      transition: opacity 180ms ease;
+    }
+    #ws-top-loader.is-active { opacity: 1; }
+    #ws-top-loader .ws-top-loader-bar {
+      position: absolute;
+      top: 0;
+      left: -45%;
+      width: 45%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent 0%, #ECC49E 25%, #D96B27 65%, #F1824A 100%);
+      animation: wsTopLoaderSlide 1.05s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    @keyframes wsTopLoaderSlide {
+      0% { left: -45%; width: 35%; }
+      50% { left: 28%; width: 52%; }
+      100% { left: 105%; width: 30%; }
+    }
+    @keyframes wsBtnSpin {
+      to { transform: rotate(360deg); }
+    }
+    .ws-btn-busy {
+      position: relative;
+      pointer-events: none !important;
+      opacity: 0.82 !important;
+      cursor: progress !important;
+    }
+    .ws-btn-busy::before {
+      content: "";
+      display: inline-block;
+      width: 13px;
+      height: 13px;
+      margin-right: 6px;
+      border-radius: 50%;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      vertical-align: middle;
+      animation: wsBtnSpin 620ms linear infinite;
+      flex-shrink: 0;
+    }
+
+    /* Non-scrollable live-chat viewport lock in Lead Workspace Messenger */
+    .ws-body.ws-chat-mode {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 14px 16px calc(14px + env(safe-area-inset-bottom, 0px));
+      min-height: 0;
+    }
+    .ws-chat-panel {
+      flex: 1 1 0%;
+      min-height: 0;
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .ws-chat-panel .panel-head {
+      flex-shrink: 0;
+      padding: 12px 16px;
+    }
+    .ws-chat-panel .panel-title {
+      font-size: 19px;
+      line-height: 1.2;
+    }
+    .ws-chat-panel .chat-messages {
+      flex: 1 1 0%;
+      min-height: 0;
+      height: auto !important;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+    .ws-chat-panel .chat-input-bar {
+      flex-shrink: 0;
+      padding: 10px 12px;
+    }
+    .ws-chat-panel .chat-input-bar input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    @media (max-width: 860px) {
+      .ws-body.ws-chat-mode {
+        padding: 10px 10px calc(10px + env(safe-area-inset-bottom, 0px));
+      }
+      html.staff-hub-chat-mode,
+      body.staff-hub-chat-mode {
+        height: 100dvh;
+        max-height: 100dvh;
+        overflow: hidden;
+      }
+      body.staff-hub-chat-mode #app,
+      body.staff-hub-chat-mode .app-shell,
+      body.staff-hub-chat-mode .app-main {
+        height: 100dvh;
+        max-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        min-height: 0;
+      }
+      body.staff-hub-chat-mode .mobile-bar { flex: 0 0 58px; }
+      body.staff-hub-chat-mode .container {
+        flex: 1 1 0%;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        padding: 8px 10px calc(84px + env(safe-area-inset-bottom, 0px));
+      }
+      body.staff-hub-chat-mode .page-head {
+        flex-shrink: 0;
+        margin-bottom: 10px;
+      }
+      body.staff-hub-chat-mode .chat-layout {
+        flex: 1 1 0%;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      body.staff-hub-chat-mode .chat-list {
+        flex-shrink: 0;
+        max-height: 136px;
+        border-right: 0;
+        border-bottom: 1px solid var(--hairline);
+        overflow-y: auto;
+      }
+      body.staff-hub-chat-mode .chat-pane {
+        flex: 1 1 0%;
+        min-height: 0;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      body.staff-hub-chat-mode .chat-messages {
+        flex: 1 1 0%;
+        min-height: 0;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+      }
+      body.staff-hub-chat-mode .chat-input-bar {
+        flex-shrink: 0;
+        padding: 10px 12px;
+      }
+      body.staff-hub-chat-mode .chat-input-bar input {
+        flex: 1;
+        min-width: 0;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #ws-top-loader .ws-top-loader-bar { animation: none; width: 100%; }
+    }
   </style>
 <script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
 <body>
+  <div id="ws-top-loader" aria-hidden="true"><div class="ws-top-loader-bar"></div></div>
   <div id="app"></div>
   <div id="modal-root"></div>
   <div id="cmdk-root"></div>
@@ -1190,7 +1588,7 @@
     // Paste your deployed Google Apps Script Web App URL below.
     // Deploy code.gs as a Web App and paste the live /exec URL below.
     // =========================================================================
-    const DEFAULT_WEB_APP_URL = 'YOUR_APPS_SCRIPT_WEB_APP_URL';
+    const DEFAULT_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwtVcEvSgkRFgp5c4KCS3nQUKDwrPtQD6CKPEwTh6IovyTKLk2GLfnDyObR0V-3R5pMvA/exec';
     const STAFF_TOKEN_KEY = 'widestar_staff_session_token';
     const STAFF_REMEMBER_EMAIL_KEY = 'widestar_staff_remember_email';
     const OVERRIDE_URL_KEY = 'widestar_webapp_url_override';
@@ -1219,6 +1617,11 @@
       else for (let i = 0; i < 6; i++) arr[i] = Math.floor(Math.random() * 256);
       for (let i = 0; i < 6; i++) out += chars[arr[i] % chars.length];
       return out;
+    }
+    function generateDigits6() {
+      const arr = new Uint32Array(1);
+      const r = (window.crypto && crypto.getRandomValues) ? (crypto.getRandomValues(arr)[0] / 4294967296) : Math.random();
+      return String(100000 + Math.floor(r * 900000));
     }
     const BUDGET_CATEGORY_MAX = { economy: 100000, standard: 250000, premium: 500000, luxury: 500000 };
     const CITY_COORDS = { Islamabad: { lat: 33.6844, lng: 73.0479 }, Rawalpindi: { lat: 33.5651, lng: 73.0169 } };
@@ -1306,7 +1709,7 @@
     function safeUrl(u) {
       const s = String(u || '').trim();
       if (!s) return '';
-      if (s.startsWith('/') || s.startsWith('?')) return s;
+      if (s.startsWith('/') || s.startsWith('?') || s.startsWith('./') || s.startsWith('../')) return s;
       return /^https?:\/\//i.test(s) ? s : '';
     }
     function pkr(n) { return 'PKR ' + Math.round(Number(n || 0)).toLocaleString('en-PK'); }
@@ -1377,11 +1780,490 @@
       return `<svg viewBox="0 0 ${size * 4} ${size * 4}" width="92" height="92" role="img" aria-label="Payment QR Code" style="background:#fff;padding:6px;border:1px solid #E4DCCB;border-radius:6px">${cells.join('')}</svg>`;
     }
 
-    async function apiCall(action, data = {}) {
-      if (!isBackendConfigured()) {
-        return { success: false, error: 'Connector is not configured yet.' };
-      }
+    // =========================================================================
+    // OFFLINE FALLBACK DATA ENGINE (only active when backend URL is unset)
+    // =========================================================================
+    const OFFLINE_STAFF_DB_KEY = 'widestar_offline_staff_db_v2';
+    function createInitialOfflineStaffDb() {
+      const now = Date.now();
+      const iso = (d) => new Date(now + d * 86400000).toISOString();
+      const ds = (d) => new Date(now + d * 86400000).toISOString().substring(0, 10);
+      const users = [
+        { userId: 'USR-001', email: 'admin@widestar.pk', pass: 'WideStar#2026', role: 'Admin', fullName: 'Zainab Malik', agentId: '' },
+        { userId: 'USR-002', email: 'lead@widestar.pk', pass: 'TeamLead#2026', role: 'Team Lead', fullName: 'Hamza Tariq', agentId: 'AGT-001' },
+        { userId: 'USR-003', email: 'vbm@widestar.pk', pass: 'VbmAgent#2026', role: 'VBM', fullName: 'Sara Ahmed', agentId: 'AGT-002' }
+      ];
+      const teams = [
+        { TeamID: 'TM-001', TeamName: 'Team North', TeamLeadAgentID: 'AGT-001', Status: 'Active', Notes: 'Islamabad & Rawalpindi luxury weddings', CreatedAt: iso(-90) },
+        { TeamID: 'TM-002', TeamName: 'Admin Direct', TeamLeadAgentID: 'ADMIN', Status: 'Active', Notes: 'Direct house accounts', CreatedAt: iso(-90) }
+      ];
+      const agents = [
+        { agentId: 'AGT-001', fullName: 'Hamza Tariq', email: 'lead@widestar.pk', phone: '0300-1112233', whatsapp: '0300-1112233', role: 'Team Lead', teamId: 'TM-001', teamLeadId: 'AGT-001', directRate: 50, overrideRate: 10, status: 'Active', notes: 'Leads Team North', createdAt: iso(-90) },
+        { agentId: 'AGT-002', fullName: 'Sara Ahmed', email: 'vbm@widestar.pk', phone: '0312-9994455', whatsapp: '0312-9994455', role: 'VBM', teamId: 'TM-001', teamLeadId: 'AGT-001', directRate: 40, overrideRate: 0, status: 'Active', notes: 'Senior VBM — Team North', createdAt: iso(-75) },
+        { agentId: 'AGT-003', fullName: 'Bilal Raza', email: 'bilal@widestar.pk', phone: '0331-2228899', whatsapp: '0331-2228899', role: 'VBM', teamId: 'TM-002', teamLeadId: 'ADMIN', directRate: 40, overrideRate: 0, status: 'Active', notes: 'Admin Direct VBM', createdAt: iso(-60) }
+      ];
+      const venues = [
+        { id: 'VEN-001', name: 'The Margalla Grand Marquee', city: 'Islamabad', location: 'F-10 Markaz, Islamabad', venueType: 'Marquee', venueSetting: 'Indoor', budgetCategory: 'Premium', startingPrice: 450000, seatedCapacity: 600, floatingCapacity: 850, lat: 33.6924, lng: 72.9948, coverImage: '../assets/venues/venue_margalla_grand.jpg', ownerName: 'Tariq Mahmood', managerName: 'Tariq Mahmood', managerPhone: '0321-8884400', blacklistStatus: 'Active', disputeStatus: 'None', overdueReportsCount: 0, halls: [{ id: 'HAL-001', name: 'Kohsar Hall', hallCharges: 450000, capacity: 600 }], menus: [{ id: 'MNU-001', name: 'Royal Heritage Menu', pricePerHead: 3200 }] },
+        { id: 'VEN-002', name: 'Saffron Banquet Hall', city: 'Islamabad', location: 'Blue Area, Islamabad', venueType: 'Banquet Hall', venueSetting: 'Indoor', budgetCategory: 'Standard', startingPrice: 240000, seatedCapacity: 480, floatingCapacity: 650, lat: 33.7180, lng: 73.0609, coverImage: '../assets/venues/venue_saffron_banquet.jpg', ownerName: 'Kamran Siddiqui', managerName: 'Adnan Qureshi', managerPhone: '0301-7773311', blacklistStatus: 'Active', disputeStatus: 'None', overdueReportsCount: 0, halls: [{ id: 'HAL-003', name: 'Saffron Hall A', hallCharges: 240000, capacity: 480 }], menus: [{ id: 'MNU-003', name: 'Classic Walima Menu', pricePerHead: 2250 }] },
+        { id: 'VEN-003', name: 'Chinar Garden Lawn', city: 'Rawalpindi', location: 'Bahria Town Phase 8, Rawalpindi', venueType: 'Lawn', venueSetting: 'Outdoor', budgetCategory: 'Standard', startingPrice: 185000, seatedCapacity: 450, floatingCapacity: 700, lat: 33.5200, lng: 73.0900, coverImage: '../assets/venues/venue_chinar_lawn.jpg', ownerName: 'Faisal Nadeem', managerName: 'Faisal Nadeem', managerPhone: '0334-6662200', blacklistStatus: 'Active', disputeStatus: 'None', overdueReportsCount: 0, halls: [{ id: 'HAL-004', name: 'Pine Lawn', hallCharges: 185000, capacity: 450 }], menus: [{ id: 'MNU-004', name: 'Mehndi BBQ Feast', pricePerHead: 1950 }] },
+        { id: 'VEN-004', name: 'Serene Courtyard Marquee', city: 'Islamabad', location: 'E-11, Islamabad', venueType: 'Marquee', venueSetting: 'Indoor', budgetCategory: 'Luxury', startingPrice: 500000, seatedCapacity: 750, floatingCapacity: 1000, lat: 33.6975, lng: 72.9667, coverImage: '../assets/venues/venue_margalla_grand.jpg', ownerName: 'Raza Gillani', managerName: 'Imran Shah', managerPhone: '0300-4447788', blacklistStatus: 'Active', disputeStatus: 'None', overdueReportsCount: 1, halls: [{ id: 'HAL-005', name: 'Imperial Hall', hallCharges: 500000, capacity: 750 }], menus: [{ id: 'MNU-005', name: 'Imperial Tasting', pricePerHead: 3800 }] },
+        { id: 'VEN-005', name: 'Jasmine Budget Hall', city: 'Rawalpindi', location: 'Saddar, Rawalpindi', venueType: 'Banquet Hall', venueSetting: 'Indoor', budgetCategory: 'Economy', startingPrice: 95000, seatedCapacity: 250, floatingCapacity: 350, lat: 33.5980, lng: 73.0520, coverImage: '../assets/venues/venue_saffron_banquet.jpg', ownerName: 'Nadeem Butt', managerName: 'Nadeem Butt', managerPhone: '0345-5551100', blacklistStatus: 'Active', disputeStatus: 'None', overdueReportsCount: 0, halls: [{ id: 'HAL-006', name: 'Jasmine Main', hallCharges: 95000, capacity: 250 }], menus: [{ id: 'MNU-006', name: 'Economy Dinner', pricePerHead: 1500 }] },
+        { id: 'VEN-006', name: 'Margalla Breeze Lawn', city: 'Islamabad', location: 'Bani Gala, Islamabad', venueType: 'Lawn', venueSetting: 'Outdoor', budgetCategory: 'Premium', startingPrice: 390000, seatedCapacity: 550, floatingCapacity: 800, lat: 33.7105, lng: 73.1420, coverImage: '../assets/venues/venue_chinar_lawn.jpg', ownerName: 'Salman Afridi', managerName: 'Salman Afridi', managerPhone: '0302-1239876', blacklistStatus: 'Active', disputeStatus: 'None', overdueReportsCount: 0, halls: [{ id: 'HAL-007', name: 'Lakeview Lawn', hallCharges: 390000, capacity: 550 }], menus: [{ id: 'MNU-007', name: 'Sunset Lawn Feast', pricePerHead: 2800 }] }
+      ];
+      const leads = [
+        { leadId: 'WS7K2P', clientId: '482913', clientName: 'Ayesha Khan', clientPhone: '0300-5551234', clientWhatsApp: '0300-5551234', clientEmail: 'ayesha.khan@example.pk', city: 'Islamabad', preferredLocation: 'F-10', eventType: 'Walima', subType: 'Formal Dinner', eventDate: ds(48), guests: 450, budgetMax: 500000, venueSetting: 'Indoor', pinLocation: '33.692400, 72.994800', pinLat: 33.6924, pinLng: 72.9948, maxDistance: 15, status: 'Quoted', currentRound: 2, assignedAgentId: 'AGT-001', source: 'Instagram', specialRequirements: 'Wheelchair access, warm gold lighting.', createdAt: iso(-10), updatedAt: iso(-1) },
+        { leadId: 'RM4P9X', clientId: '715304', clientName: 'Omar Farooq', clientPhone: '0333-4449876', clientWhatsApp: '0333-4449876', clientEmail: 'omar.farooq@example.pk', city: 'Rawalpindi', preferredLocation: 'Bahria Town Phase 8', eventType: 'Mehndi', subType: 'Outdoor Night', eventDate: ds(62), guests: 300, budgetMax: 250000, venueSetting: 'Outdoor', pinLocation: '33.520000, 73.090000', pinLat: 33.52, pinLng: 73.09, maxDistance: 12, status: 'Venues Curated', currentRound: 1, assignedAgentId: 'AGT-002', source: 'Website', specialRequirements: 'Fairy-light canopy and live dhol area.', createdAt: iso(-6), updatedAt: iso(-1) },
+        { leadId: 'K9M2TN', clientId: '', clientName: 'Hina & Usman', clientPhone: '0321-7776655', clientWhatsApp: '0321-7776655', clientEmail: 'hina.usman@example.pk', city: 'Islamabad', preferredLocation: 'G-11', eventType: 'Baraat', subType: 'Grand Evening', eventDate: ds(75), guests: 500, budgetMax: 500000, venueSetting: 'Indoor', pinLocation: '', pinLat: null, pinLng: null, maxDistance: 18, status: 'New Lead', currentRound: 1, assignedAgentId: 'AGT-002', source: 'Referral', specialRequirements: 'Prefer marquee with valet.', createdAt: iso(-2), updatedAt: iso(-2) },
+        { leadId: 'B5Q8VZ', clientId: '592108', clientName: 'Saad Javed', clientPhone: '0345-8881122', clientWhatsApp: '0345-8881122', clientEmail: 'saad.javed@example.pk', city: 'Islamabad', preferredLocation: 'E-11', eventType: 'Nikkah', subType: 'Daytime Reception', eventDate: ds(20), guests: 380, budgetMax: 500000, venueSetting: 'Indoor', pinLocation: '33.697500, 72.966700', pinLat: 33.6975, pinLng: 72.9667, maxDistance: 10, status: 'Invoiced', currentRound: 1, assignedAgentId: 'AGT-002', source: 'WhatsApp', specialRequirements: 'Minimal floral aisle.', createdAt: iso(-46), updatedAt: iso(-4) },
+        { leadId: 'P3D6WL', clientId: '830441', clientName: 'Marium Siddiq', clientPhone: '0301-2223344', clientWhatsApp: '0301-2223344', clientEmail: 'marium.s@example.pk', city: 'Islamabad', preferredLocation: 'Bani Gala', eventType: 'Walima', subType: 'Garden Lunch', eventDate: ds(-5), guests: 400, budgetMax: 500000, venueSetting: 'Outdoor', pinLocation: '33.710500, 73.142000', pinLat: 33.7105, pinLng: 73.142, maxDistance: 15, status: 'Paid', currentRound: 1, assignedAgentId: 'AGT-003', source: 'Website', specialRequirements: 'Lake-facing stage.', createdAt: iso(-60), updatedAt: iso(-3) }
+      ];
+      const clients = leads.filter(l => l.clientId).map(l => ({
+        clientId: l.clientId, leadId: l.leadId, fullName: l.clientName, phone: l.clientPhone, whatsapp: l.clientWhatsApp,
+        email: l.clientEmail, city: l.city, preferredLocation: l.preferredLocation, eventType: l.eventType, subType: l.subType,
+        eventDate: l.eventDate, guests: l.guests, budgetMax: l.budgetMax, venueSetting: l.venueSetting, pinLocation: l.pinLocation,
+        pinLat: l.pinLat, pinLng: l.pinLng, maxDistance: l.maxDistance, assignedAgentId: l.assignedAgentId, accountStatus: 'Active',
+        createdAt: l.createdAt, lastLoginAt: iso(-1)
+      }));
+      const rounds = [
+        { RoundID: 'RND-101', LeadID: 'WS7K2P', RoundNumber: 1, Preferences: 'Indoor near F-10', Notes: 'Initial shortlist', CreatedAt: iso(-9) },
+        { RoundID: 'RND-102', LeadID: 'WS7K2P', RoundNumber: 2, Preferences: 'AC waiver negotiation', Notes: 'Revised quote sent', CreatedAt: iso(-1) },
+        { RoundID: 'RND-201', LeadID: 'RM4P9X', RoundNumber: 1, Preferences: 'Outdoor Mehndi', Notes: 'Bahria Town lawns', CreatedAt: iso(-5) }
+      ];
+      const curated = [
+        { CurationID: 'CUR-101', LeadID: 'WS7K2P', RoundNumber: 1, VenueID: 'VEN-001', VenueName: 'The Margalla Grand Marquee', Notes: 'AC waived above 400 guests', CreatedAt: iso(-8) },
+        { CurationID: 'CUR-102', LeadID: 'WS7K2P', RoundNumber: 1, VenueID: 'VEN-002', VenueName: 'Saffron Banquet Hall', Notes: 'Budget-friendly central option', CreatedAt: iso(-8) },
+        { CurationID: 'CUR-201', LeadID: 'RM4P9X', RoundNumber: 1, VenueID: 'VEN-003', VenueName: 'Chinar Garden Lawn', Notes: 'Ideal for fairy-light Mehndi', CreatedAt: iso(-5) }
+      ];
+      const requests = [
+        { RequestID: 'REQ-1001', LeadID: 'WS7K2P', RoundID: 'RND-101', RoundNumber: 1, ClientID: '482913', VenueID: 'VEN-001', VenueName: 'The Margalla Grand Marquee', HallName: 'Kohsar Hall', TimeSlot: 'Night', RequestType: 'Venue Request', EventDate: ds(48), Guests: 450, RequestedBudget: 1680000, Status: 'Quoted', CreatedAt: iso(-3) }
+      ];
+      const quotes = [
+        { QuotationID: 'QT-2001', RequestID: 'REQ-1001', LeadID: 'WS7K2P', RoundID: 'RND-102', RoundNumber: 2, ClientID: '482913', VenueID: 'VEN-001', VenueName: 'The Margalla Grand Marquee', HallName: 'Kohsar Hall', MenuName: 'Royal Heritage Menu', TotalEventValue: 1620000, AdvanceRequired: 350000, ValidityDate: ds(12), Inclusions: 'Complimentary AC waiver, floral aisle, valet team.', VenueTerms: '25% advance confirms booking.', ClientDecision: 'Pending', Status: 'Sent', CreatedAt: iso(-1) }
+      ];
+      const proposals = [];
+      const visits = [
+        { VisitID: 'VIS-3001', LeadID: 'WS7K2P', ClientID: '482913', ClientName: 'Ayesha Khan', VenueID: 'VEN-001', VenueName: 'The Margalla Grand Marquee', VisitDate: ds(5), VisitTime: '04:30 PM', MeetingContact: 'Tariq Mahmood', MeetingPhone: '0321-8884400', Status: 'Scheduled', Notes: 'Gate 1 walkthrough', CreatedAt: iso(-2) }
+      ];
+      const invoices = [
+        { InvoiceID: 'INV-5001', LeadID: 'B5Q8VZ', ClientID: '592108', ClientName: 'Saad Javed', VenueID: 'VEN-004', VenueName: 'Serene Courtyard Marquee', VenuePhone: '0300-4447788', TotalEventValue: 1900000, BookingAdvance: 400000, CommissionPercent: 10, CommissionAmount: 190000, SettledAmount: 0, Status: 'Unpaid', DeadlineAt: iso(-35), CreatedAt: iso(-42) },
+        { InvoiceID: 'INV-5002', LeadID: 'P3D6WL', ClientID: '830441', ClientName: 'Marium Siddiq', VenueID: 'VEN-006', VenueName: 'Margalla Breeze Lawn', VenuePhone: '0302-1239876', TotalEventValue: 1500000, BookingAdvance: 300000, CommissionPercent: 10, CommissionAmount: 150000, SettledAmount: 150000, Status: 'Paid', DeadlineAt: iso(-15), CreatedAt: iso(-30) }
+      ];
+      const installments = [];
+      const venuePayments = [
+        { PaymentID: 'VP-1001', InvoiceID: 'INV-5002', LeadID: 'P3D6WL', Amount: 150000, Method: 'Bank Transfer', Reference: 'TXN-884102', PaidAt: iso(-5), RecordedBy: 'Zainab Malik' }
+      ];
+      const agentCommissions = [
+        { CommissionID: 'COM-1001', LeadID: 'P3D6WL', InvoiceID: 'INV-5002', AgentID: 'AGT-003', CommissionType: 'Direct', RatePercent: 40, BaseRevenue: 150000, Amount: 60000, PaidAmount: 30000, Status: 'Partial', CreatedAt: iso(-5) },
+        { CommissionID: 'COM-1002', LeadID: 'B5Q8VZ', InvoiceID: 'INV-5001', AgentID: 'AGT-002', CommissionType: 'Direct', RatePercent: 40, BaseRevenue: 190000, Amount: 76000, PaidAmount: 0, Status: 'Unpaid', CreatedAt: iso(-42) },
+        { CommissionID: 'COM-1003', LeadID: 'B5Q8VZ', InvoiceID: 'INV-5001', AgentID: 'AGT-001', CommissionType: 'Team Override', RatePercent: 10, BaseRevenue: 190000, Amount: 19000, PaidAmount: 0, Status: 'Unpaid', CreatedAt: iso(-42) }
+      ];
+      const agentPayments = [
+        { PayoutID: 'AP-1001', AgentID: 'AGT-003', Amount: 30000, Method: 'Bank Transfer', Reference: 'PAY-2026-01', Notes: 'Partial payout', PaidAt: iso(-3), RecordedBy: 'Zainab Malik' }
+      ];
+      const conversations = [
+        { ConversationID: 'CONV-101', Type: 'AgentClient', LeadID: 'WS7K2P', ClientID: '482913', AgentID: 'AGT-001', Title: 'Ayesha Khan (WS7K2P)', UnreadForStaff: 1, UnreadForClient: 0, LastMessageAt: iso(-1) },
+        { ConversationID: 'CONV-102', Type: 'AgentClient', LeadID: 'RM4P9X', ClientID: '715304', AgentID: 'AGT-002', Title: 'Omar Farooq (RM4P9X)', UnreadForStaff: 0, UnreadForClient: 1, LastMessageAt: iso(-1) }
+      ];
+      const messages = [
+        { MessageID: 'MSG-1', ConversationID: 'CONV-101', LeadID: 'WS7K2P', SenderRole: 'Agent', SenderID: 'AGT-001', SenderName: 'Hamza Tariq', Body: 'Shortlisted two indoor venues within 15 km of F-10.', CreatedAt: iso(-3) },
+        { MessageID: 'MSG-2', ConversationID: 'CONV-101', LeadID: 'WS7K2P', SenderRole: 'Client', SenderID: '482913', SenderName: 'Ayesha Khan', Body: 'Can we check if AC charges can be waived at Margalla Grand?', CreatedAt: iso(-2) },
+        { MessageID: 'MSG-3', ConversationID: 'CONV-101', LeadID: 'WS7K2P', SenderRole: 'Agent', SenderID: 'AGT-001', SenderName: 'Hamza Tariq', Body: 'AC waiver confirmed — Round 2 quotation uploaded.', CreatedAt: iso(-1) }
+      ];
+      const documents = [
+        { DocumentID: 'DOC-4001', LeadID: 'WS7K2P', ClientID: '482913', DocType: 'Proposal', Title: 'Round 2 Proposal — Margalla Grand', FileURL: '', CreatedAt: iso(-1) }
+      ];
+      const activities = [
+        { ActivityID: 'ACT-101', LeadID: 'WS7K2P', ActorRole: 'Team Lead', ActorName: 'Hamza Tariq', Action: 'LOG_QUOTATION', Summary: 'Uploaded Round 2 quotation for The Margalla Grand Marquee (PKR 1,620,000).', CreatedAt: iso(-1) },
+        { ActivityID: 'ACT-102', LeadID: 'K9M2TN', ActorRole: 'Admin', ActorName: 'Zainab Malik', Action: 'ASSIGN_LEAD', Summary: 'Assigned lead Hina & Usman to Sara Ahmed.', CreatedAt: iso(-2) },
+        { ActivityID: 'ACT-103', LeadID: 'P3D6WL', ActorRole: 'Admin', ActorName: 'Zainab Malik', Action: 'VENUE_PAYMENT', Summary: 'Recorded PKR 150,000 settlement from Margalla Breeze Lawn.', CreatedAt: iso(-5) }
+      ];
+      const notifications = [
+        { notificationId: 'NOTIF-1', type: 'payment', title: 'Overdue Commission Reminder', body: 'INV-5001 (Serene Courtyard Marquee) is 35 days overdue — PKR 190,000 pending.', leadId: 'B5Q8VZ', targetRoles: ['Admin', 'Team Lead', 'VBM'], targetAgentId: 'AGT-002', isRead: false, createdAt: iso(-1) },
+        { notificationId: 'NOTIF-2', type: 'assignment', title: 'New Lead Assigned', body: 'Hina & Usman (Baraat · 500 guests · Islamabad) assigned to Sara Ahmed.', leadId: 'K9M2TN', targetRoles: ['Admin', 'Team Lead', 'VBM'], targetAgentId: 'AGT-002', isRead: false, createdAt: iso(-2) },
+        { notificationId: 'NOTIF-3', type: 'status', title: 'Quotation Updated', body: 'Ayesha Khan (WS7K2P) moved to Quoted with Round 2 pricing.', leadId: 'WS7K2P', targetRoles: ['Admin', 'Team Lead'], targetAgentId: 'AGT-001', isRead: false, createdAt: iso(-1) }
+      ];
+      const settings = {
+        CompanyName: 'WideStar Venue Services',
+        AdminEmail: 'admin@widestar.pk',
+        DefaultCommissionPercent: '10',
+        SimpleAgentRate: '40',
+        TeamLeadDirectRate: '50',
+        TeamLeadOverrideRate: '10',
+        InstallmentAdvanceThreshold: '80',
+        PaymentAccountTitle: 'WideStar Venue Services',
+        PaymentBankName: 'Meezan Bank',
+        PaymentAccountNumber: 'PK00MEZN0000000000000000',
+        PaymentInstructions: 'Share transfer receipt on WhatsApp referencing Invoice ID.',
+        ClientPortalUrl: window.location.origin + '/deliverables/client.html',
+        StaffPortalUrl: window.location.origin + '/deliverables/staff.html',
+        OverdueReportThresholdDays: '30'
+      };
+      const websiteInquiries = [
+        { bookingId: 'WEB-901', timestamp: iso(-1), clientName: 'Bilal & Sana', clientPhone: '0322-1114455', clientEmail: 'bilal.sana@example.pk', eventType: 'Walima', subType: 'Evening', eventDate: ds(90), guests: 400, venueName: 'The Margalla Grand Marquee', hallName: 'Kohsar Hall', timeSlot: 'Night', estimatedTotal: 1450000, status: 'New' }
+      ];
+      return { sessions: {}, users, teams, agents, venues, leads, clients, rounds, curated, requests, quotes, proposals, visits, invoices, installments, venuePayments, agentCommissions, agentPayments, conversations, messages, documents, activities, notifications, settings, websiteInquiries };
+    }
+
+    function loadOfflineStaffDb() {
       try {
+        const raw = localStorage.getItem(OFFLINE_STAFF_DB_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (p && Array.isArray(p.users) && Array.isArray(p.leads)) return p;
+        }
+      } catch (e) {}
+      const db = createInitialOfflineStaffDb();
+      saveOfflineStaffDb(db);
+      return db;
+    }
+    function saveOfflineStaffDb(db) {
+      try { localStorage.setItem(OFFLINE_STAFF_DB_KEY, JSON.stringify(db)); } catch (e) {}
+    }
+
+    function offlineTeamMembers(db, leadAgentId) {
+      const ids = [leadAgentId];
+      db.agents.forEach(a => { if (a.teamLeadId === leadAgentId && ids.indexOf(a.agentId) === -1) ids.push(a.agentId); });
+      return ids;
+    }
+    function offlineCanAccessLead(db, user, lead) {
+      if (user.role === 'Admin') return true;
+      if (user.role === 'Team Lead') return offlineTeamMembers(db, user.agentId).indexOf(lead.assignedAgentId) !== -1;
+      return lead.assignedAgentId === user.agentId;
+    }
+    function offlineVisibleNotifs(db, user) {
+      return (db.notifications || []).filter(n => {
+        if (n.isRead) return false;
+        if (user.role === 'Admin') return true;
+        if (user.role === 'Team Lead') return n.targetAgentId === user.agentId || offlineTeamMembers(db, user.agentId).indexOf(n.targetAgentId) !== -1 || (n.targetRoles || []).indexOf('Team Lead') !== -1;
+        return n.targetAgentId === user.agentId;
+      });
+    }
+    function offlineKpis(leads, invoices, commissions, agentPayments, agents, clients, visits) {
+      const activeStatuses = ['New Lead','Contacted','Client Created','Venues Curated','Awaiting Response','Quoted','Counter-Quoted','Visit Scheduled','Booking Confirmed','Invoiced'];
+      let pending = 0, collected = 0, overdue = 0;
+      const now = Date.now();
+      invoices.forEach(inv => {
+        const amt = Number(inv.CommissionAmount || 0), paid = Number(inv.SettledAmount || 0);
+        if (inv.Status === 'Paid') collected += paid || amt;
+        else {
+          collected += paid;
+          pending += Math.max(0, amt - paid);
+          if (inv.DeadlineAt && new Date(inv.DeadlineAt).getTime() < now) overdue++;
+        }
+      });
+      const earned = commissions.reduce((s, c) => s + Number(c.Amount || 0), 0);
+      const direct = commissions.filter(c => c.CommissionType === 'Direct').reduce((s, c) => s + Number(c.Amount || 0), 0);
+      const ov = commissions.filter(c => c.CommissionType === 'Team Override').reduce((s, c) => s + Number(c.Amount || 0), 0);
+      const paidOut = agentPayments.reduce((s, p) => s + Number(p.Amount || 0), 0);
+      return {
+        totalLeads: leads.length,
+        newLeads: leads.filter(l => l.status === 'New Lead').length,
+        activeBookings: leads.filter(l => activeStatuses.indexOf(l.status) !== -1).length,
+        completedBookings: leads.filter(l => l.status === 'Paid' || l.status === 'Closed').length,
+        awaitingResponses: leads.filter(l => l.status === 'Awaiting Response').length,
+        upcomingVisits: visits.filter(v => v.Status === 'Scheduled').length,
+        pendingVenueCommissions: Math.round(pending),
+        collectedRevenue: Math.round(collected),
+        overdueInvoices: overdue,
+        totalAgentCommEarned: Math.round(earned),
+        directCommissionEarned: Math.round(direct),
+        overrideCommissionEarned: Math.round(ov),
+        totalAgentPaid: Math.round(paidOut),
+        outstandingAgentCommissions: Math.max(0, Math.round(earned - paidOut)),
+        activeAgents: agents.filter(a => a.status === 'Active').length,
+        registeredClients: clients.length
+      };
+    }
+
+    function offlineStaffApiCall(action, data = {}) {
+      const db = loadOfflineStaffDb();
+      const token = sessionStorage.getItem(STAFF_TOKEN_KEY) || '';
+      if (action === 'crmStaffLogin') {
+        const email = String(data.email || '').trim().toLowerCase();
+        const pass = String(data.password || '');
+        const u = db.users.find(x => x.email.toLowerCase() === email && x.pass === pass);
+        if (!u) return { success: false, error: 'Invalid email or password.' };
+        const sessionUser = { userId: u.userId, email: u.email, role: u.role, fullName: u.fullName, agentId: u.agentId };
+        const tok = 'ws_s_' + u.userId + '_' + Date.now().toString(36);
+        db.sessions[tok] = sessionUser;
+        saveOfflineStaffDb(db);
+        const loginOut = { success: true, token: tok, user: sessionUser };
+        if (data.includeBootstrap) {
+          loginOut.bootstrap = offlineStaffApiCall('crmGetStaffBootstrap', {});
+        }
+        return loginOut;
+      }
+      if (action === 'crmStaffLogout') {
+        if (token && db.sessions[token]) { delete db.sessions[token]; saveOfflineStaffDb(db); }
+        return { success: true };
+      }
+      const user = token ? db.sessions[token] : null;
+      if (!user) return { success: false, error: 'AUTH_REQUIRED' };
+
+      const allowedAgents = user.role === 'Admin'
+        ? db.agents.map(a => a.agentId)
+        : (user.role === 'Team Lead' ? offlineTeamMembers(db, user.agentId) : [user.agentId]);
+      const scopedLeads = db.leads.filter(l => offlineCanAccessLead(db, user, l));
+      const leadIds = {}; scopedLeads.forEach(l => leadIds[l.leadId] = true);
+
+      if (action === 'crmGetStaffBootstrap') {
+        const scopedVisits = db.visits.filter(v => leadIds[v.LeadID]);
+        const scopedInvoices = db.invoices.filter(i => leadIds[i.LeadID]);
+        const scopedComm = db.agentCommissions.filter(c => user.role === 'Admin' || allowedAgents.indexOf(c.AgentID) !== -1);
+        const scopedPay = db.agentPayments.filter(p => user.role === 'Admin' || allowedAgents.indexOf(p.AgentID) !== -1);
+        const scopedClients = db.clients.filter(c => user.role === 'Admin' || allowedAgents.indexOf(c.assignedAgentId) !== -1);
+        const scopedAgents = user.role === 'Admin' ? db.agents : db.agents.filter(a => allowedAgents.indexOf(a.agentId) !== -1);
+        const enrichedLeads = scopedLeads.map(l => {
+          const inv = scopedInvoices.find(i => i.LeadID === l.leadId);
+          return Object.assign({}, l, {
+            roundsCount: db.rounds.filter(r => r.LeadID === l.leadId).length || l.currentRound || 1,
+            visitsCount: scopedVisits.filter(v => v.LeadID === l.leadId).length,
+            messagesCount: db.messages.filter(m => m.LeadID === l.leadId).length,
+            pendingRequestsCount: db.requests.filter(r => r.LeadID === l.leadId && r.Status === 'Submitted').length,
+            invoiceStatus: inv ? inv.Status : '',
+            invoiceAmount: inv ? Number(inv.CommissionAmount || 0) : 0,
+            invoiceDeadline: inv ? inv.DeadlineAt : ''
+          });
+        });
+        return {
+          success: true, user, settings: db.settings, leads: enrichedLeads, agents: scopedAgents,
+          teams: db.teams, clients: scopedClients, venues: db.venues, visits: scopedVisits,
+          invoices: scopedInvoices, installments: db.installments.filter(i => leadIds[i.LeadID]),
+          venuePayments: db.venuePayments.filter(p => leadIds[p.LeadID]),
+          agentCommissions: scopedComm, agentPayments: scopedPay,
+          activities: db.activities.slice(0, 60),
+          notifications: offlineVisibleNotifs(db, user),
+          conversationsCount: db.conversations.filter(c => user.role === 'Admin' || leadIds[c.LeadID]).length,
+          websiteInquiries: user.role === 'Admin' ? db.websiteInquiries : [],
+          kpis: offlineKpis(enrichedLeads, scopedInvoices, scopedComm, scopedPay, scopedAgents, scopedClients, scopedVisits)
+        };
+      }
+      if (action === 'crmGetNotifications') {
+        return { success: true, notifications: offlineVisibleNotifs(db, user) };
+      }
+      if (action === 'crmMarkNotificationRead') {
+        const n = db.notifications.find(x => x.notificationId === data.notificationId);
+        if (n) { n.isRead = true; saveOfflineStaffDb(db); }
+        return { success: true };
+      }
+      if (action === 'crmMarkAllNotificationsRead') {
+        offlineVisibleNotifs(db, user).forEach(n => n.isRead = true);
+        saveOfflineStaffDb(db);
+        return { success: true };
+      }
+      if (action === 'crmGetLeadWorkspace') {
+        const lead = db.leads.find(l => l.leadId === data.leadId);
+        if (!lead) return { success: false, error: 'Lead not found.' };
+        const conv = db.conversations.find(c => c.LeadID === lead.leadId) || null;
+        return {
+          success: true, lead,
+          client: lead.clientId ? db.clients.find(c => c.clientId === lead.clientId) || null : null,
+          agent: db.agents.find(a => a.agentId === lead.assignedAgentId) || null,
+          rounds: db.rounds.filter(r => r.LeadID === lead.leadId),
+          curatedVenues: db.curated.filter(c => c.LeadID === lead.leadId),
+          bookingRequests: db.requests.filter(r => r.LeadID === lead.leadId),
+          quotations: db.quotes.filter(q => q.LeadID === lead.leadId),
+          proposals: db.proposals.filter(p => p.LeadID === lead.leadId),
+          visits: db.visits.filter(v => v.LeadID === lead.leadId),
+          invoices: db.invoices.filter(i => i.LeadID === lead.leadId),
+          installments: db.installments.filter(i => i.LeadID === lead.leadId),
+          venuePayments: db.venuePayments.filter(p => p.LeadID === lead.leadId),
+          commissions: db.agentCommissions.filter(c => c.LeadID === lead.leadId),
+          documents: db.documents.filter(d => d.LeadID === lead.leadId),
+          activities: db.activities.filter(a => a.LeadID === lead.leadId),
+          conversation: conv,
+          messages: conv ? db.messages.filter(m => m.ConversationID === conv.ConversationID) : []
+        };
+      }
+      if (action === 'crmCreateLead') {
+        const inp = data.lead || data;
+        const leadId = generateAlphaNum6();
+        const lead = {
+          leadId, clientId: '', clientName: inp.clientName || 'New Lead', clientPhone: inp.clientPhone || '',
+          clientWhatsApp: inp.clientWhatsApp || inp.clientPhone || '', clientEmail: inp.clientEmail || '',
+          city: inp.city || 'Islamabad', preferredLocation: inp.preferredLocation || '',
+          eventType: inp.eventType || 'Walima', subType: inp.subType || '', eventDate: inp.eventDate || '',
+          guests: Number(inp.guests || 0), budgetMax: Number(inp.budgetMax || 0), venueSetting: inp.venueSetting || '',
+          pinLocation: '', pinLat: null, pinLng: null, maxDistance: Number(inp.maxDistance || 0),
+          status: 'New Lead', currentRound: 1, assignedAgentId: inp.assignedAgentId || user.agentId || 'AGT-001',
+          source: inp.source || 'Direct', specialRequirements: inp.specialRequirements || '',
+          createdAt: new Date().toISOString(), updatedAt: new Date().toISOString()
+        };
+        db.leads.unshift(lead);
+        db.activities.unshift({ ActivityID: 'ACT-' + Date.now(), LeadID: leadId, ActorRole: user.role, ActorName: user.fullName, Action: 'CREATE_LEAD', Summary: 'Created lead ' + lead.clientName + ' (' + leadId + ').', CreatedAt: new Date().toISOString() });
+        db.notifications.unshift({ notificationId: 'NOTIF-' + Date.now(), type: 'assignment', title: 'New Lead Assigned', body: lead.clientName + ' (' + leadId + ') assigned.', leadId, targetRoles: ['Admin', 'Team Lead', 'VBM'], targetAgentId: lead.assignedAgentId, isRead: false, createdAt: new Date().toISOString() });
+        saveOfflineStaffDb(db);
+        return { success: true, leadId, lead };
+      }
+      if (action === 'crmUpdateLead') {
+        const l = db.leads.find(x => x.leadId === data.leadId);
+        if (!l) return { success: false, error: 'Lead not found.' };
+        Object.assign(l, data.updates || {}, { updatedAt: new Date().toISOString() });
+        saveOfflineStaffDb(db);
+        return { success: true, lead: l };
+      }
+      if (action === 'crmCreateClientAccount') {
+        const l = db.leads.find(x => x.leadId === data.leadId);
+        if (!l) return { success: false, error: 'Lead not found.' };
+        if (l.clientId) return { success: true, clientId: l.clientId, alreadyExists: true };
+        const clientId = generateDigits6();
+        l.clientId = clientId; l.status = 'Client Created';
+        const client = { clientId, leadId: l.leadId, fullName: l.clientName, phone: l.clientPhone, whatsapp: l.clientWhatsApp, email: l.clientEmail, city: l.city, preferredLocation: l.preferredLocation, eventType: l.eventType, subType: l.subType, eventDate: l.eventDate, guests: l.guests, budgetMax: l.budgetMax, venueSetting: l.venueSetting, pinLocation: l.pinLocation, pinLat: l.pinLat, pinLng: l.pinLng, maxDistance: l.maxDistance, assignedAgentId: l.assignedAgentId, accountStatus: 'Active', createdAt: new Date().toISOString() };
+        db.clients.unshift(client);
+        saveOfflineStaffDb(db);
+        return { success: true, clientId, client };
+      }
+      if (action === 'crmAutoCurateVenues') {
+        const l = db.leads.find(x => x.leadId === data.leadId);
+        if (!l) return { success: false, error: 'Lead not found.' };
+        const maxDist = Number(l.maxDistance || 0);
+        const setting = String(l.venueSetting || '').trim();
+        if (!maxDist || !setting) return { success: false, error: 'Max Distance and Venue Setting must be defined before auto-curation can run.' };
+        const origin = parseCoords(l.pinLocation, l.pinLat, l.pinLng) || CITY_COORDS[l.city] || null;
+        const matched = db.venues.filter(v => {
+          if (v.blacklistStatus === 'Blacklisted') return false;
+          if (!venueMatchesSetting(v.venueType, setting)) return false;
+          if (!venueMatchesBudgetMax(v, l.budgetMax)) return false;
+          if (origin) {
+            const vc = getVenueCoords(v);
+            if (!vc) return false;
+            const dLat = (vc.lat - origin.lat) * Math.PI / 180;
+            const dLng = (vc.lng - origin.lng) * Math.PI / 180;
+            const a = Math.sin(dLat / 2) ** 2 + Math.cos(origin.lat * Math.PI / 180) * Math.cos(vc.lat * Math.PI / 180) * Math.sin(dLng / 2) ** 2;
+            const km = 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+            if (km > maxDist) return false;
+          }
+          return true;
+        });
+        let added = 0;
+        matched.forEach(v => {
+          if (!db.curated.some(c => c.LeadID === l.leadId && c.VenueID === v.id)) {
+            db.curated.push({ CurationID: 'CUR-' + Math.floor(1000 + Math.random() * 9000), LeadID: l.leadId, RoundNumber: l.currentRound || 1, VenueID: v.id, VenueName: v.name, Notes: 'Auto-curated match', CreatedAt: new Date().toISOString() });
+            added++;
+          }
+        });
+        if (added > 0 && l.status === 'Client Created') l.status = 'Venues Curated';
+        saveOfflineStaffDb(db);
+        return { success: true, count: added, matched: matched.length, added };
+      }
+      if (action === 'crmCurateVenues') {
+        const l = db.leads.find(x => x.leadId === data.leadId);
+        if (!l) return { success: false, error: 'Lead not found.' };
+        (data.venueIds || []).forEach(vid => {
+          const v = db.venues.find(x => x.id === vid);
+          if (v && !db.curated.some(c => c.LeadID === l.leadId && c.VenueID === vid)) {
+            db.curated.push({ CurationID: 'CUR-' + Math.floor(1000 + Math.random() * 9000), LeadID: l.leadId, RoundNumber: data.roundNumber || l.currentRound || 1, VenueID: vid, VenueName: v.name, Notes: data.notes || '', CreatedAt: new Date().toISOString() });
+          }
+        });
+        saveOfflineStaffDb(db);
+        return { success: true };
+      }
+      if (action === 'crmRemoveCuratedVenue') {
+        db.curated = db.curated.filter(c => c.CurationID !== data.curationId);
+        saveOfflineStaffDb(db);
+        return { success: true };
+      }
+      if (action === 'crmChangeLeadStatus') {
+        const l = db.leads.find(x => x.leadId === data.leadId);
+        if (l) { l.status = data.status; l.updatedAt = new Date().toISOString(); saveOfflineStaffDb(db); }
+        return { success: true };
+      }
+      if (action === 'crmGetCalendar') {
+        const events = [];
+        db.visits.filter(v => leadIds[v.LeadID]).forEach(v => events.push({ id: v.VisitID, type: 'Venue Visit', date: v.VisitDate, time: v.VisitTime, title: 'Visit: ' + v.VenueName + ' — ' + v.ClientName, status: v.Status, leadId: v.LeadID }));
+        db.invoices.filter(i => leadIds[i.LeadID] && i.Status !== 'Paid').forEach(i => events.push({ id: i.InvoiceID, type: new Date(i.DeadlineAt) < Date.now() ? 'Overdue Commission' : 'Commission Deadline', date: String(i.DeadlineAt || '').substring(0, 10), time: '', title: i.VenueName + ' (' + pkr(i.CommissionAmount) + ')', status: i.Status, leadId: i.LeadID }));
+        return { success: true, events };
+      }
+      if (action === 'crmGetReports') {
+        if (user.role === 'VBM') return { success: false, error: 'Access denied.' };
+        const visAgents = user.role === 'Admin' ? db.agents : db.agents.filter(a => allowedAgents.indexOf(a.agentId) !== -1);
+        const agentReport = visAgents.map(a => {
+          const aLeads = scopedLeads.filter(l => l.assignedAgentId === a.agentId);
+          const paid = aLeads.filter(l => l.status === 'Paid' || l.status === 'Closed').length;
+          const direct = db.agentCommissions.filter(c => c.AgentID === a.agentId && c.CommissionType === 'Direct').reduce((s, c) => s + Number(c.Amount || 0), 0);
+          const override = db.agentCommissions.filter(c => c.AgentID === a.agentId && c.CommissionType === 'Team Override').reduce((s, c) => s + Number(c.Amount || 0), 0);
+          const paidOut = db.agentPayments.filter(p => p.AgentID === a.agentId).reduce((s, p) => s + Number(p.Amount || 0), 0);
+          return { agentId: a.agentId, fullName: a.fullName, role: a.role, status: a.status, totalLeads: aLeads.length, convertedLeads: paid, conversionRate: aLeads.length ? Math.round(paid / aLeads.length * 100) : 0, directCommission: direct, overrideCommission: override, totalEarned: direct + override, totalPaid: paidOut, outstanding: Math.max(0, direct + override - paidOut) };
+        });
+        return { success: true, agentReport, totals: { revenue: db.invoices.reduce((s, i) => s + Number(i.SettledAmount || 0), 0), pending: db.invoices.filter(i => i.Status !== 'Paid').reduce((s, i) => s + Math.max(0, Number(i.CommissionAmount || 0) - Number(i.SettledAmount || 0)), 0) } };
+      }
+      if (action === 'crmGetConversations') {
+        const list = db.conversations.filter(c => user.role === 'Admin' || leadIds[c.LeadID]);
+        return { success: true, conversations: list };
+      }
+      if (action === 'crmGetMessages') {
+        return { success: true, messages: db.messages.filter(m => m.ConversationID === data.conversationId) };
+      }
+      if (action === 'crmSendMessage') {
+        db.messages.push({ MessageID: 'MSG-' + Date.now(), ConversationID: data.conversationId, LeadID: data.leadId || '', SenderRole: user.role === 'Admin' ? 'Admin' : 'Agent', SenderID: user.agentId || user.userId, SenderName: user.fullName, Body: data.body || data.text || '', CreatedAt: new Date().toISOString() });
+        saveOfflineStaffDb(db);
+        return { success: true };
+      }
+      if (action === 'crmSaveSettings') {
+        Object.assign(db.settings, data.settings || {});
+        saveOfflineStaffDb(db);
+        return { success: true, settings: db.settings };
+      }
+      return { success: true };
+    }
+
+    // Global smooth loading state tracker (top shimmer bar + clicked button spinner)
+    let __wsPendingCount = 0;
+    let __wsLastActionBtn = null;
+    let __wsLastActionAt = 0;
+    const __WS_READ_ACTIONS = new Set(['crmGetStaffBootstrap', 'crmStaffLogin', 'crmGetLeadWorkspace', 'crmGetConversations', 'crmGetMessages', 'crmGetNotifications', 'crmGetCalendar', 'crmGetReports']);
+    document.addEventListener('click', (e) => {
+      const btn = e.target && e.target.closest ? e.target.closest('button') : null;
+      if (btn && !btn.disabled) {
+        __wsLastActionBtn = btn;
+        __wsLastActionAt = Date.now();
+      }
+    }, true);
+    document.addEventListener('submit', (e) => {
+      const form = e.target;
+      const btn = form && form.querySelector ? form.querySelector('button[type="submit"], button:not([type])') : null;
+      if (btn && !btn.disabled) {
+        __wsLastActionBtn = btn;
+        __wsLastActionAt = Date.now();
+      }
+    }, true);
+    function __wsBeginActionLoading(action) {
+      __wsPendingCount++;
+      const loader = document.getElementById('ws-top-loader');
+      if (loader) loader.classList.add('is-active');
+      let btn = null;
+      if (!__WS_READ_ACTIONS.has(action) && __wsLastActionBtn && (Date.now() - __wsLastActionAt < 450) && document.contains(__wsLastActionBtn)) {
+        btn = __wsLastActionBtn;
+        __wsLastActionBtn = null;
+        if (!btn.classList.contains('ws-btn-busy')) {
+          btn.dataset.wsWasDisabled = btn.disabled ? '1' : '0';
+          btn.classList.add('ws-btn-busy');
+          btn.disabled = true;
+          btn.setAttribute('aria-busy', 'true');
+        }
+      }
+      return btn;
+    }
+    function __wsEndActionLoading(btn) {
+      __wsPendingCount = Math.max(0, __wsPendingCount - 1);
+      if (__wsPendingCount === 0) {
+        const loader = document.getElementById('ws-top-loader');
+        if (loader) loader.classList.remove('is-active');
+      }
+      if (btn) {
+        btn.classList.remove('ws-btn-busy');
+        btn.removeAttribute('aria-busy');
+        if (btn.dataset.wsWasDisabled !== '1') btn.disabled = false;
+        delete btn.dataset.wsWasDisabled;
+      }
+    }
+
+    async function apiCall(action, data = {}) {
+      const busyBtn = __wsBeginActionLoading(action);
+      try {
+        if (!isBackendConfigured()) {
+          return offlineStaffApiCall(action, data);
+        }
         const token = sessionStorage.getItem(STAFF_TOKEN_KEY) || '';
         const res = await fetch(getWebAppUrl(), {
           method: 'POST',
@@ -1397,6 +2279,8 @@
         return json;
       } catch (err) {
         return { success: false, error: 'Could not reach WideStar server. Check connection and Web App URL.' };
+      } finally {
+        __wsEndActionLoading(busyBtn);
       }
     }
 
@@ -1436,9 +2320,312 @@
       activeConvMessages: [],
       hasAdmin: true,
       notifOpen: false,
-      notifLoading: false
+      notifLoading: false,
+      hasRenderedApp: false,
+      lastWsChatCount: 0,
+      lastWsChatKey: '',
+      forceWsChatScroll: false,
+      lastHubChatCount: 0,
+      lastHubChatConvId: '',
+      forceHubChatScroll: false
     };
-    document.documentElement.setAttribute('data-theme', STATE.theme);
+
+    // Global, loop-free History API / popstate navigation controller
+    const WSNav = (() => {
+      const stack = [];
+      let depth = 0;
+      let initialized = false;
+      let ignorePopCount = 0;
+      let clearIgnoreTimer = null;
+
+      function currentTop() {
+        return stack.length ? stack[stack.length - 1] : null;
+      }
+
+      let guardArmed = false;
+
+      function ensureGuard() {
+        if (guardArmed) return;
+        guardArmed = true;
+        try {
+          if (!window.history.state || !window.history.state.__wsStaffNav) {
+            window.history.replaceState({ __wsStaffNav: true, depth: 0, type: 'sentinel' }, '');
+            window.history.pushState({ __wsStaffNav: true, depth: 1, type: 'root' }, '');
+            depth = 1;
+          } else if (window.history.state.type === 'sentinel') {
+            window.history.pushState({ __wsStaffNav: true, depth: 1, type: 'root' }, '');
+            depth = 1;
+          } else {
+            depth = Number(window.history.state.depth || 1);
+          }
+        } catch (e) {}
+      }
+
+      function init() {
+        if (initialized) return;
+        initialized = true;
+        ensureGuard();
+        window.addEventListener('popstate', onPop);
+      }
+
+      function markIgnore() {
+        ignorePopCount++;
+        clearTimeout(clearIgnoreTimer);
+        clearIgnoreTimer = setTimeout(() => { ignorePopCount = 0; }, 220);
+      }
+
+      function push(entry) {
+        init();
+        const top = currentTop();
+        if (top && entry.type === 'tab' && top.type === 'tab' && top.tab === entry.tab && top.subKey === entry.subKey) return;
+        if (top && entry.type === 'wsTab' && top.type === 'wsTab' && top.leadId === entry.leadId && top.wsTab === entry.wsTab) return;
+        if (top && entry.type === 'workspace' && top.type === 'workspace' && top.leadId === entry.leadId) return;
+        if (top && entry.type === 'cmdk' && top.type === 'cmdk') return;
+        if (top && entry.type === 'notif' && top.type === 'notif') return;
+        depth += 1;
+        const item = Object.assign({ depth }, entry);
+        stack.push(item);
+        try {
+          window.history.pushState({ __wsStaffNav: true, depth, type: item.type, key: item.key || '' }, '');
+        } catch (e) {}
+      }
+
+      function replaceTop(entry) {
+        init();
+        if (stack.length) {
+          const item = Object.assign({ depth: stack[stack.length - 1].depth }, entry);
+          stack[stack.length - 1] = item;
+          try {
+            window.history.replaceState({ __wsStaffNav: true, depth: item.depth, type: item.type, key: item.key || '' }, '');
+          } catch (e) {}
+        } else {
+          push(entry);
+        }
+      }
+
+      function popProgrammatic(matchType, replaceWith) {
+        let idx = -1;
+        for (let i = stack.length - 1; i >= 0; i--) {
+          if (stack[i].type === matchType) { idx = i; break; }
+        }
+        if (idx === -1) {
+          if (replaceWith) push(replaceWith);
+          return;
+        }
+        if (replaceWith) {
+          stack.splice(idx);
+          push(replaceWith);
+          return;
+        }
+        if (idx === stack.length - 1) {
+          stack.pop();
+          markIgnore();
+          try { window.history.back(); } catch (e) { ignorePopCount = Math.max(0, ignorePopCount - 1); }
+        } else {
+          stack.splice(idx, 1);
+        }
+      }
+
+      function popMatchingRange(types) {
+        while (stack.length && types.includes(stack[stack.length - 1].type)) {
+          stack.pop();
+        }
+      }
+
+      function resetToRoot() {
+        stack.length = 0;
+        depth = 1;
+        try {
+          window.history.replaceState({ __wsStaffNav: true, depth: 1, type: 'root' }, '');
+        } catch (e) {}
+      }
+
+      function onPop(ev) {
+        if (ignorePopCount > 0) {
+          ignorePopCount--;
+          return;
+        }
+        // 1. Always close topmost open overlay first
+        const modalRoot = document.getElementById('modal-root');
+        if (modalRoot && modalRoot.innerHTML) {
+          const top = currentTop();
+          if (top && top.type === 'modalStep' && typeof top.restore === 'function') {
+            stack.pop();
+            top.restore();
+            return;
+          }
+          if (top && top.type === 'modal') stack.pop();
+          closeModal(true);
+          return;
+        }
+        if (STATE.cmdkOpen) {
+          if (currentTop() && currentTop().type === 'cmdk') stack.pop();
+          closeCmdk(true);
+          return;
+        }
+        if (STATE.notifOpen) {
+          if (currentTop() && currentTop().type === 'notif') stack.pop();
+          closeNotificationsPanel(true);
+          return;
+        }
+        // 2. If Lead Workspace is open, step back through wsTab history before closing workspace
+        if (STATE.activeLeadId && STATE.wsData) {
+          const top = currentTop();
+          if (top && top.type === 'wsTab' && top.leadId === STATE.activeLeadId) {
+            stack.pop();
+            STATE.wsTab = top.prevWsTab || 'info';
+            renderWorkspace();
+            const wsBody = document.querySelector('#workspace-root .ws-body');
+            if (wsBody && typeof top.prevWsScroll === 'number') wsBody.scrollTop = top.prevWsScroll;
+            return;
+          }
+          if (top && top.type === 'workspace') stack.pop();
+          else popMatchingRange(['wsTab']);
+          const prevScrollY = top && typeof top.prevScrollY === 'number' ? top.prevScrollY : window.scrollY;
+          closeWorkspace(true);
+          window.scrollTo({ top: prevScrollY, behavior: 'instant' });
+          return;
+        }
+        // 3. Otherwise return to previous tab / sub-tab preserving filters & scroll
+        const popped = stack.pop();
+        if (popped && (popped.type === 'tab' || popped.type === 'subtab')) {
+          STATE.tab = popped.prevTab || STATE.tab;
+          if (typeof popped.prevBookingsSub !== 'undefined') STATE.bookingsSub = popped.prevBookingsSub;
+          if (typeof popped.prevPaymentsSub !== 'undefined') STATE.paymentsSub = popped.prevPaymentsSub;
+          if (typeof popped.prevSettingsSub !== 'undefined') STATE.settingsSub = popped.prevSettingsSub;
+          if (typeof popped.prevDashFilter !== 'undefined') STATE.dashFilter = popped.prevDashFilter;
+          render();
+          if (typeof popped.prevScrollY === 'number') {
+            window.scrollTo({ top: popped.prevScrollY, left: popped.prevScrollX || 0, behavior: 'instant' });
+          }
+          return;
+        }
+        // 4. Guard root against accidentally exiting the app on an extra Back press
+        if (!stack.length && ev && ev.state && ev.state.type === 'sentinel') {
+          depth = 1;
+          try {
+            window.history.pushState({ __wsStaffNav: true, depth: 1, type: 'root' }, '');
+          } catch (e) {}
+          return;
+        }
+        if (!stack.length && STATE.user) {
+          depth = Math.max(depth, 1);
+          try {
+            window.history.pushState({ __wsStaffNav: true, depth, type: 'root' }, '');
+          } catch (e) {}
+        }
+      }
+
+      return { init, push, replaceTop, popProgrammatic, popMatchingRange, resetToRoot };
+    })();
+
+    // Helpers to preserve scroll position, active input focus, and typed values across DOM rebuilds
+    function captureMainSnapshot() {
+      const root = document.getElementById('app');
+      const active = document.activeElement;
+      const focusState = (active && root && root.contains(active) && /INPUT|TEXTAREA|SELECT/.test(active.tagName))
+        ? {
+            id: active.id || '',
+            cls: active.className || '',
+            placeholder: active.getAttribute('placeholder') || '',
+            value: active.value,
+            selStart: typeof active.selectionStart === 'number' ? active.selectionStart : null,
+            selEnd: typeof active.selectionEnd === 'number' ? active.selectionEnd : null
+          }
+        : null;
+      const hubChat = document.getElementById('hub-chat-scroll');
+      return {
+        winX: window.scrollX,
+        winY: window.scrollY,
+        rootMinH: root ? root.offsetHeight : 0,
+        focusState,
+        hubChatTop: hubChat ? hubChat.scrollTop : null,
+        hubChatNearBottom: hubChat ? (hubChat.scrollHeight - hubChat.scrollTop - hubChat.clientHeight < 64) : true
+      };
+    }
+
+    function restoreMainSnapshot(snap) {
+      const root = document.getElementById('app');
+      if (snap.focusState && root) {
+        let el = snap.focusState.id ? document.getElementById(snap.focusState.id) : null;
+        if (!el && snap.focusState.placeholder) {
+          const candidates = root.querySelectorAll('input, textarea, select');
+          for (const c of candidates) {
+            if (c.getAttribute('placeholder') === snap.focusState.placeholder) { el = c; break; }
+          }
+        }
+        if (el) {
+          if (typeof snap.focusState.value === 'string' && el.value !== snap.focusState.value) {
+            el.value = snap.focusState.value;
+          }
+          try { el.focus({ preventScroll: true }); } catch (e) {}
+          if (snap.focusState.selStart !== null && typeof el.setSelectionRange === 'function') {
+            try { el.setSelectionRange(snap.focusState.selStart, snap.focusState.selEnd); } catch (e) {}
+          }
+        }
+      }
+      const hubChat = document.getElementById('hub-chat-scroll');
+      if (hubChat) {
+        const msgCount = (STATE.activeConvMessages || []).length;
+        const convChanged = STATE.activeConvId !== STATE.lastHubChatConvId;
+        if (STATE.forceHubChatScroll || convChanged || (msgCount > STATE.lastHubChatCount && snap.hubChatNearBottom)) {
+          hubChat.scrollTop = hubChat.scrollHeight;
+        } else if (snap.hubChatTop !== null) {
+          hubChat.scrollTop = snap.hubChatTop;
+        }
+        STATE.lastHubChatCount = msgCount;
+        STATE.lastHubChatConvId = STATE.activeConvId || '';
+        STATE.forceHubChatScroll = false;
+      }
+      if (window.scrollY !== snap.winY || window.scrollX !== snap.winX) {
+        window.scrollTo({ top: snap.winY, left: snap.winX, behavior: 'instant' });
+      }
+      if (root) {
+        requestAnimationFrame(() => { root.style.minHeight = ''; });
+      }
+    }
+
+    function setSubTab(prop, value, afterFn) {
+      if (STATE[prop] === value) return;
+      WSNav.push({
+        type: 'subtab',
+        tab: STATE.tab,
+        subKey: prop + ':' + value,
+        prevTab: STATE.tab,
+        prevBookingsSub: STATE.bookingsSub,
+        prevPaymentsSub: STATE.paymentsSub,
+        prevSettingsSub: STATE.settingsSub,
+        prevDashFilter: STATE.dashFilter,
+        prevScrollX: window.scrollX,
+        prevScrollY: window.scrollY
+      });
+      STATE[prop] = value;
+      if (typeof afterFn === 'function') afterFn();
+      else render();
+    }
+
+    function setWsTab(tabId) {
+      if (STATE.wsTab === tabId) return;
+      const wsBody = document.querySelector('#workspace-root .ws-body');
+      WSNav.push({
+        type: 'wsTab',
+        leadId: STATE.activeLeadId,
+        wsTab: tabId,
+        prevWsTab: STATE.wsTab,
+        prevWsScroll: wsBody ? wsBody.scrollTop : 0
+      });
+      STATE.wsTab = tabId;
+      renderWorkspace(true);
+    }
+    const WS_LOGO_URL = 'https://raw.githubusercontent.com/widestarpk/home/refs/heads/main/logo_dark.png';
+    function syncNativeTheme(theme) {
+      const t = theme === 'light' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.style.colorScheme = t;
+      const meta = document.getElementById('meta-theme-color');
+      if (meta) meta.setAttribute('content', t === 'dark' ? '#171411' : '#D96B27');
+    }
+    syncNativeTheme(STATE.theme);
 
     function toggleTheme() {
       const next = STATE.theme === 'dark' ? 'light' : 'dark';
@@ -1446,7 +2633,7 @@
         STATE.theme = next;
         localStorage.setItem('widestar_theme_mode', next);
         document.documentElement.classList.add('theme-animating');
-        document.documentElement.setAttribute('data-theme', next);
+        syncNativeTheme(next);
         render();
         if (STATE.activeLeadId && STATE.wsData) renderWorkspace();
         if (STATE.notifOpen) renderNotificationsDrawer();
@@ -1484,19 +2671,27 @@
         if (!STATE.user) return;
         e.preventDefault();
         openCmdk();
-      } else if (e.key === 'Escape' && STATE.cmdkOpen) {
-        closeCmdk();
+      } else if (e.key === 'Escape') {
+        const mr = document.getElementById('modal-root');
+        if (mr && mr.innerHTML) closeModal();
+        else if (STATE.cmdkOpen) closeCmdk();
+        else if (STATE.notifOpen) closeNotificationsPanel();
+        else if (STATE.activeLeadId) closeWorkspace();
       }
     });
     function openCmdk() {
+      const wasOpen = STATE.cmdkOpen;
       STATE.cmdkOpen = true; STATE.cmdkQuery = '';
       renderCmdk();
-      setTimeout(() => { const el = document.getElementById('cmdk-inp'); if (el) el.focus(); }, 20);
+      if (!wasOpen) WSNav.push({ type: 'cmdk', key: 'search' });
+      setTimeout(() => { const el = document.getElementById('cmdk-inp'); if (el) el.focus({ preventScroll: true }); }, 20);
     }
-    function closeCmdk() {
+    function closeCmdk(fromPop, replaceWith) {
+      const wasOpen = STATE.cmdkOpen;
       STATE.cmdkOpen = false;
       const el = document.getElementById('cmdk-root');
       if (el) el.innerHTML = '';
+      if (wasOpen && !fromPop) WSNav.popProgrammatic('cmdk', replaceWith);
     }
     function cmdkResultsHtml() {
       const q = STATE.cmdkQuery.toLowerCase().trim();
@@ -1578,7 +2773,7 @@
           <div style="max-width:740px;margin:0 auto" class="invoice-sheet">
             <div class="invoice-banner">
               <div>
-                <div class="brand" style="cursor:default">WIDESTAR</div>
+                <img class="ws-brand-logo-img" src="${WS_LOGO_URL}" alt="WideStar" draggable="false" style="height:30px" />
                 <div style="font-size:12px;color:rgba(247,243,236,0.72);margin-top:4px">Verified Event Booking Proposal</div>
               </div>
               <div style="text-align:right">
@@ -1612,12 +2807,52 @@
       return true;
     }
 
-    // Boot
+    // Boot with instant stale-while-revalidate cache + GAS warm-up
+    const STAFF_BOOT_CACHE_KEY = 'widestar_staff_boot_cache_v1';
+    let __wsStaffWarmupSent = false;
+    function warmUpStaffBackend() {
+      if (__wsStaffWarmupSent || !isBackendConfigured()) return;
+      __wsStaffWarmupSent = true;
+      fetch(getWebAppUrl(), {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'crmPing' })
+      }).catch(() => {});
+    }
+    function saveStaffBootCache(payload) {
+      try {
+        if (payload && payload.success && payload.user) {
+          localStorage.setItem(STAFF_BOOT_CACHE_KEY, JSON.stringify({ userId: payload.user.userId, cachedAt: Date.now(), data: payload }));
+        }
+      } catch (e) {}
+    }
+    function loadStaffBootCache() {
+      try {
+        const raw = localStorage.getItem(STAFF_BOOT_CACHE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.data && parsed.data.success) return parsed.data;
+      } catch (e) {}
+      return null;
+    }
+
     async function boot() {
+      WSNav.init();
       if (await checkProposalViewer()) return;
       const hasSess = !!sessionStorage.getItem(STAFF_TOKEN_KEY);
       if (hasSess) {
+        const cached = loadStaffBootCache();
+        if (cached) {
+          STATE.user = cached.user;
+          STATE.data = cached;
+          STATE.booted = true;
+          render();
+          loadBootstrap().then(() => { if (STATE.user) render(); });
+          return;
+        }
         await loadBootstrap();
+      } else {
+        warmUpStaffBackend();
       }
       STATE.booted = true;
       render();
@@ -1625,12 +2860,14 @@
 
     async function loadBootstrap() {
       const res = await apiCall('crmGetStaffBootstrap');
-      if (res.success) {
+      if (res && res.success) {
         STATE.user = res.user;
         STATE.data = res;
-      } else {
+        saveStaffBootCache(res);
+      } else if (!STATE.data) {
         STATE.user = null;
       }
+      return res;
     }
 
     // =========================================================================
@@ -1638,12 +2875,12 @@
     // =========================================================================
     // Shared UI helpers matching reference concave-notch design system
     function wsWordmark(size) {
-      const fs = size || 22;
-      return `<span class="ws-wordmark" style="font-size:${fs}px" onclick="if(STATE.user)switchTab('dashboard')">W<span class="ws-o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></span>RD<span class="ws-o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l3 6 6 3-6 3-3 6-3-6-6-3 6-3z"/></svg></span>STAR</span>`.replace("RD", "IDEST");
+      const h = Math.max(22, Math.round((size || 20) * 1.45));
+      return `<button type="button" class="ws-brand-anchor" aria-label="WideStar Home" onclick="if(STATE.user)switchTab('dashboard')"><img class="ws-brand-logo-img" src="${WS_LOGO_URL}" alt="WideStar" draggable="false" style="height:${h}px" /></button>`;
     }
     function wsBrandLogo(size) {
-      const fs = size || 20;
-      return `<span class="ws-wordmark" style="font-size:${fs}px" onclick="if(STATE.user)switchTab('dashboard')"><span class="ws-o" style="width:1.15em;height:1.15em;margin-right:0.35em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.5"/><path d="M12 3v18M3 12h18"/></svg></span>WIDESTAR</span>`;
+      const h = Math.max(24, Math.round((size || 18) * 1.65));
+      return `<button type="button" class="ws-brand-anchor" aria-label="WideStar Home" onclick="if(STATE.user)switchTab('dashboard')"><img class="ws-brand-logo-img" src="${WS_LOGO_URL}" alt="WideStar" draggable="false" style="height:${h}px" /></button>`;
     }
     const SVG_ARROW_UR = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>';
     const SVG_PHONE = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
@@ -1687,10 +2924,22 @@
         return;
       }
       if (!STATE.user) {
+        STATE.hasRenderedApp = false;
+        document.documentElement.classList.remove('staff-hub-chat-mode');
+        document.body.classList.remove('staff-hub-chat-mode');
         root.innerHTML = renderLogin();
         bindStaffSwipe();
         return;
       }
+      const isAdminCheck = STATE.user.role === 'Admin';
+      const activeSettingsSub = (!isAdminCheck && (STATE.settingsSub === 'agents' || STATE.settingsSub === 'system')) ? 'messenger' : STATE.settingsSub;
+      const isHubChatMode = STATE.tab === 'settings' && activeSettingsSub === 'messenger';
+      document.documentElement.classList.toggle('staff-hub-chat-mode', isHubChatMode);
+      document.body.classList.toggle('staff-hub-chat-mode', isHubChatMode);
+      const snap = captureMainSnapshot();
+      if (snap.rootMinH > 0) root.style.minHeight = snap.rootMinH + 'px';
+      const mainEnterClass = !STATE.hasRenderedApp ? 'view-enter' : '';
+      STATE.hasRenderedApp = true;
       const overdueCount = (STATE.data && STATE.data.kpis && STATE.data.kpis.overdueInvoices) || 0;
       const isAdmin = STATE.user.role === 'Admin';
       const isTL = STATE.user.role === 'Team Lead';
@@ -1769,7 +3018,7 @@
               </div>
             </header>
 
-            <main class="container view-enter">
+            <main class="container ${mainEnterClass}">
               ${STATE.tab === 'dashboard' ? renderDashboard() : ''}
               ${STATE.tab === 'bookings' ? renderBookings() : ''}
               ${STATE.tab === 'payments' ? renderPayments() : ''}
@@ -1786,6 +3035,7 @@
             </nav>
           </div>
         </div>`;
+      restoreMainSnapshot(snap);
     }
 
     function openMoreSheet() {
@@ -1802,14 +3052,15 @@
                 <div style="font-size:12px;color:var(--muted)">${esc(normalizeRole(STATE.user.role))} · ${esc(STATE.user.email)}</div>
               </div>
             </div>
-            <button class="more-sheet-item" onclick="closeModal();switchTab('calendar')"><span>Schedule & Visits</span><span>›</span></button>
-            <button class="more-sheet-item" onclick="closeModal();switchTab('settings');STATE.settingsSub='messenger';loadConversations();render();"><span>Messenger</span><span>›</span></button>
-            <button class="more-sheet-item" onclick="closeModal();switchTab('settings')"><span>${isAdmin ? 'Teams & Settings' : 'Connection'}</span><span>›</span></button>
-            <button class="more-sheet-item" onclick="closeModal();openCmdk()"><span>Search</span><span>›</span></button>
+            <button class="more-sheet-item" onclick="closeModal(true);WSNav.popProgrammatic('modal');switchTab('calendar')"><span>Schedule & Visits</span><span>›</span></button>
+            <button class="more-sheet-item" onclick="closeModal(true);WSNav.popProgrammatic('modal');STATE.settingsSub='messenger';switchTab('settings')"><span>Messenger</span><span>›</span></button>
+            <button class="more-sheet-item" onclick="closeModal(true);WSNav.popProgrammatic('modal');switchTab('settings')"><span>${isAdmin ? 'Teams & Settings' : 'Connection'}</span><span>›</span></button>
+            <button class="more-sheet-item" onclick="closeModal(true);WSNav.popProgrammatic('modal',{type:'cmdk',key:'search'});openCmdk()"><span>Search</span><span>›</span></button>
             <button class="more-sheet-item" onclick="closeModal();toggleTheme()"><span>${STATE.theme === 'dark' ? 'Light Mode' : 'Dark Mode'}</span><span>›</span></button>
-            <button class="more-sheet-item" style="color:#F87171" onclick="closeModal();doLogout()"><span>Sign Out</span></button>
+            <button class="more-sheet-item" style="color:#F87171" onclick="closeModal(true);doLogout()"><span>Sign Out</span></button>
           </div>
         </div>`;
+      WSNav.push({ type: 'modal', key: 'more-sheet' });
     }
 
     function renderLogin() {
@@ -1818,8 +3069,8 @@
       return `
         <div class="ws-auth-shell">
           <div class="ws-auth-card">
+            <button type="button" class="ws-auth-theme-btn" aria-label="Switch theme" onclick="toggleTheme()">${STATE.theme === 'dark' ? ICONS.sun : ICONS.moon}</button>
             <div class="ws-auth-hero">
-              <button type="button" class="ws-auth-theme-btn" aria-label="Switch theme" onclick="toggleTheme()">${STATE.theme === 'dark' ? ICONS.sun : ICONS.moon}</button>
               <svg class="ws-auth-hero-svg" viewBox="0 0 440 240" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
                 <circle cx="58" cy="52" r="54" fill="#FFF8F2"/>
                 <rect x="330" y="18" width="90" height="90" rx="26" transform="rotate(18 330 18)" fill="#FFF8F2"/>
@@ -1828,12 +3079,11 @@
                 <circle cx="378" cy="170" r="22" fill="#ECC49E"/>
               </svg>
               <div class="ws-auth-hero-inner">
-                <div class="ws-auth-brand">
-                  <span class="ws-auth-brand-mark"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v20M2 12h20"/></svg></span>
-                  <span>WIDESTAR</span>
+                <div class="ws-auth-logo-wrap">
+                  <img class="ws-auth-logo-img" src="${WS_LOGO_URL}" alt="WideStar" draggable="false" />
                 </div>
                 <h1 class="ws-auth-title">Welcome Back</h1>
-                <p class="ws-auth-sub">Sign in with your email and password.</p>
+                <p class="ws-auth-sub">Sign in with your staff email and password to manage venue bookings.</p>
               </div>
             </div>
             <form id="login-form" class="ws-auth-sheet" onsubmit="event.preventDefault();triggerStaffSwipeSubmit();">
@@ -1984,9 +3234,9 @@
         if (remember && remember.checked) localStorage.setItem(STAFF_REMEMBER_EMAIL_KEY, email);
         else localStorage.removeItem(STAFF_REMEMBER_EMAIL_KEY);
       } catch (e) {}
-      const res = await apiCall('crmStaffLogin', { email, password });
-      if (!res.success) {
-        showLoginError(res.error || 'Sign in failed.');
+      const res = await apiCall('crmStaffLogin', { email, password, includeBootstrap: true });
+      if (!res || !res.success) {
+        showLoginError((res && res.error) || 'Sign in failed.');
         resetStaffSwipe(true);
         return;
       }
@@ -1995,7 +3245,13 @@
       STATE.bookingsSub = 'leads';
       STATE.settingsSub = STATE.user.role === 'Admin' ? 'agents' : 'messenger';
       STATE.activeConvId = null; STATE.conversations = []; STATE.activeConvMessages = [];
-      await loadBootstrap();
+      if (res.bootstrap && res.bootstrap.success) {
+        STATE.user = res.bootstrap.user || STATE.user;
+        STATE.data = res.bootstrap;
+        saveStaffBootCache(res.bootstrap);
+      } else {
+        await loadBootstrap();
+      }
       STATE.tab = 'dashboard';
       render();
       toast('Welcome back, ' + STATE.user.fullName);
@@ -2003,9 +3259,11 @@
 
     // ===== Slide-Out Notifications Drawer (Right Edge) =====
     async function openNotificationsPanel() {
+      const wasOpen = STATE.notifOpen;
       STATE.notifOpen = true;
       STATE.notifLoading = true;
       renderNotificationsDrawer();
+      if (!wasOpen) WSNav.push({ type: 'notif', key: 'notifications' });
       const res = await apiCall('crmGetNotifications');
       STATE.notifLoading = false;
       if (res && res.success && STATE.data) {
@@ -2014,9 +3272,11 @@
       renderNotificationsDrawer();
       render();
     }
-    function closeNotificationsPanel() {
+    function closeNotificationsPanel(fromPop, replaceWith) {
+      const wasOpen = STATE.notifOpen;
       STATE.notifOpen = false;
       renderNotificationsDrawer();
+      if (wasOpen && !fromPop) WSNav.popProgrammatic('notif', replaceWith);
     }
     function renderNotificationsDrawer() {
       const root = document.getElementById('notif-root');
@@ -2055,40 +3315,63 @@
     }
     async function markNotifRead(notificationId, leadId, el) {
       if (el) el.classList.add('marking');
-      await apiCall('crmMarkNotificationRead', { notificationId });
+      // Optimistic instant removal & navigation
       if (STATE.data && Array.isArray(STATE.data.notifications)) {
         STATE.data.notifications = STATE.data.notifications.filter(n => n.NotificationID !== notificationId);
+        saveStaffBootCache(STATE.data);
       }
-      setTimeout(() => {
-        renderNotificationsDrawer();
-        render();
-        if (leadId) {
-          closeNotificationsPanel();
-          openLeadWorkspace(leadId);
-        }
-      }, 180);
+      renderNotificationsDrawer();
+      render();
+      apiCall('crmMarkNotificationRead', { notificationId }).catch(() => {});
+      if (leadId) {
+        closeNotificationsPanel(true);
+        openLeadWorkspace(leadId, 'info', true);
+      }
     }
     async function markAllNotifsRead() {
+      const prev = (STATE.data && Array.isArray(STATE.data.notifications)) ? STATE.data.notifications.slice() : [];
+      if (STATE.data) STATE.data.notifications = [];
+      renderNotificationsDrawer();
+      render();
+      toast('All notifications marked as read.');
       const res = await apiCall('crmMarkAllNotificationsRead');
-      if (res && res.success) {
-        if (STATE.data) STATE.data.notifications = [];
+      if (!res || !res.success) {
+        if (STATE.data) STATE.data.notifications = prev;
         renderNotificationsDrawer();
         render();
-        toast('All notifications marked as read.');
-      } else {
         toast((res && res.error) || 'Could not update notifications.', true);
+      } else {
+        saveStaffBootCache(STATE.data);
       }
     }
 
     async function doLogout() {
-      await apiCall('crmStaffLogout');
+      apiCall('crmStaffLogout').catch(() => {});
       sessionStorage.removeItem(STAFF_TOKEN_KEY);
+      try { localStorage.removeItem(STAFF_BOOT_CACHE_KEY); } catch (e) {}
+      STATE.wsCache = {};
       STATE.user = null; STATE.data = null; STATE.bookingsSub = 'leads'; STATE.settingsSub = 'agents';
       STATE.conversations = []; STATE.activeConvId = null; STATE.activeConvMessages = []; STATE.reports = null;
-      closeWorkspace();
+      STATE.hasRenderedApp = false;
+      closeWorkspace(true);
+      WSNav.resetToRoot();
       render();
     }
     async function switchTab(tab) {
+      if (tab !== STATE.tab) {
+        WSNav.push({
+          type: 'tab',
+          tab,
+          subKey: '',
+          prevTab: STATE.tab,
+          prevBookingsSub: STATE.bookingsSub,
+          prevPaymentsSub: STATE.paymentsSub,
+          prevSettingsSub: STATE.settingsSub,
+          prevDashFilter: STATE.dashFilter,
+          prevScrollX: window.scrollX,
+          prevScrollY: window.scrollY
+        });
+      }
       STATE.tab = tab;
       if (tab === 'calendar') {
         const res = await apiCall('crmGetCalendar');
@@ -2405,10 +3688,10 @@
         <div class="page-head">
           <div><h1 class="page-title">Leads (${(STATE.data.leads || []).length})</h1></div>
           <div class="subtabs">
-            <button class="subtab ${STATE.bookingsSub === 'leads' ? 'active' : ''}" onclick="STATE.bookingsSub='leads';render()">Leads</button>
-            <button class="subtab ${STATE.bookingsSub === 'venues' ? 'active' : ''}" onclick="STATE.bookingsSub='venues';render()">Venues</button>
-            <button class="subtab ${STATE.bookingsSub === 'clients' ? 'active' : ''}" onclick="STATE.bookingsSub='clients';render()">Clients</button>
-            ${canSeeReports ? `<button class="subtab ${STATE.bookingsSub === 'reports' ? 'active' : ''}" onclick="STATE.bookingsSub='reports';loadReports().then(render)">Reports</button>` : ''}
+            <button class="subtab ${STATE.bookingsSub === 'leads' ? 'active' : ''}" onclick="setSubTab('bookingsSub','leads')">Leads</button>
+            <button class="subtab ${STATE.bookingsSub === 'venues' ? 'active' : ''}" onclick="setSubTab('bookingsSub','venues')">Venues</button>
+            <button class="subtab ${STATE.bookingsSub === 'clients' ? 'active' : ''}" onclick="setSubTab('bookingsSub','clients')">Clients</button>
+            ${canSeeReports ? `<button class="subtab ${STATE.bookingsSub === 'reports' ? 'active' : ''}" onclick="setSubTab('bookingsSub','reports',()=>loadReports().then(render))">Reports</button>` : ''}
           </div>
         </div>
         ${STATE.bookingsSub === 'leads' ? renderLeadsTable() : ''}
@@ -2617,9 +3900,9 @@
             <div class="page-sub">WideStar revenue, venue settlements, direct commissions (40% Agent / 50% Team Lead on own bookings), and team overrides (10% on each team member's booking) are kept in separate ledgers.</div>
           </div>
           <div class="subtabs">
-            <button class="subtab ${STATE.paymentsSub === 'venues' ? 'active' : ''}" onclick="STATE.paymentsSub='venues';render()">Venue Settlements</button>
-            <button class="subtab ${STATE.paymentsSub === 'commissions' ? 'active' : ''}" onclick="STATE.paymentsSub='commissions';render()">Agent Commissions</button>
-            <button class="subtab ${STATE.paymentsSub === 'history' ? 'active' : ''}" onclick="STATE.paymentsSub='history';render()">Payout History</button>
+            <button class="subtab ${STATE.paymentsSub === 'venues' ? 'active' : ''}" onclick="setSubTab('paymentsSub','venues')">Venue Settlements</button>
+            <button class="subtab ${STATE.paymentsSub === 'commissions' ? 'active' : ''}" onclick="setSubTab('paymentsSub','commissions')">Agent Commissions</button>
+            <button class="subtab ${STATE.paymentsSub === 'history' ? 'active' : ''}" onclick="setSubTab('paymentsSub','history')">Payout History</button>
           </div>
         </div>
         <section class="kpi-grid">
@@ -2812,10 +4095,10 @@
         <div class="page-head">
           <div><h1 class="page-title">${isAdmin ? 'Settings' : 'Messages'}</h1></div>
           <div class="subtabs">
-            ${isAdmin ? `<button class="subtab ${activeSub === 'agents' ? 'active' : ''}" onclick="STATE.settingsSub='agents';render()">Teams & Agents</button>` : ''}
-            ${isAdmin ? `<button class="subtab ${activeSub === 'system' ? 'active' : ''}" onclick="STATE.settingsSub='system';render()">System Settings</button>` : ''}
-            <button class="subtab ${activeSub === 'messenger' ? 'active' : ''}" onclick="STATE.settingsSub='messenger';loadConversations().then(render)">Messenger</button>
-            <button class="subtab ${activeSub === 'connection' ? 'active' : ''}" onclick="STATE.settingsSub='connection';render()">Connection</button>
+            ${isAdmin ? `<button class="subtab ${activeSub === 'agents' ? 'active' : ''}" onclick="setSubTab('settingsSub','agents')">Teams & Agents</button>` : ''}
+            ${isAdmin ? `<button class="subtab ${activeSub === 'system' ? 'active' : ''}" onclick="setSubTab('settingsSub','system')">System Settings</button>` : ''}
+            <button class="subtab ${activeSub === 'messenger' ? 'active' : ''}" onclick="setSubTab('settingsSub','messenger',()=>loadConversations().then(render))">Messenger</button>
+            <button class="subtab ${activeSub === 'connection' ? 'active' : ''}" onclick="setSubTab('settingsSub','connection')">Connection</button>
           </div>
         </div>
         ${activeSub === 'agents' && isAdmin ? renderAgentsSettings() : ''}
@@ -2964,12 +4247,11 @@
     }
     async function selectConversation(id) {
       STATE.activeConvId = id;
+      STATE.forceHubChatScroll = true;
       const res = await apiCall('crmGetMessages', { conversationId: id });
       if (res.success) STATE.activeConvMessages = res.messages || [];
       else toast(res.error || 'Could not load conversation.', true);
       render();
-      const box = document.getElementById('hub-chat-scroll');
-      if (box) box.scrollTop = box.scrollHeight;
     }
     async function startAdminChat(agentId) {
       STATE.tab = 'settings'; STATE.settingsSub = 'messenger';
@@ -3011,9 +4293,29 @@
     async function sendHubMessage(e) {
       e.preventDefault();
       const inp = document.getElementById('hub-msg-input');
-      if (!inp.value.trim()) return;
-      const res = await apiCall('crmSendMessage', { conversationId: STATE.activeConvId, text: inp.value.trim() });
-      if (res.success) { inp.value = ''; await selectConversation(STATE.activeConvId); }
+      const body = inp ? inp.value.trim() : '';
+      if (!body) return;
+      const convId = STATE.activeConvId;
+      const prevMsgs = (STATE.activeConvMessages || []).slice();
+      const tempId = 'MSG-TMP-' + Date.now();
+      STATE.activeConvMessages = prevMsgs.concat([{
+        MessageID: tempId,
+        SenderRole: (STATE.user && STATE.user.role) || 'Agent',
+        SenderName: (STATE.user && STATE.user.fullName) || 'You',
+        Body: body,
+        CreatedAt: new Date().toISOString()
+      }]);
+      inp.value = '';
+      render();
+      const res = await apiCall('crmSendMessage', { conversationId: convId, text: body });
+      if (!res || !res.success) {
+        STATE.activeConvMessages = prevMsgs;
+        render();
+        return toast((res && res.error) || 'Could not send message.', true);
+      }
+      if (res.messageId) {
+        STATE.activeConvMessages = (STATE.activeConvMessages || []).map(m => m.MessageID === tempId ? Object.assign({}, m, { MessageID: res.messageId }) : m);
+      }
     }
 
     function renderConnectionSettings() {
@@ -3045,40 +4347,103 @@
     // =========================================================================
     // FULL-SCREEN LEAD WORKSPACE (8 Navigation Sections)
     // =========================================================================
-    async function openLeadWorkspace(leadId, tab) {
+    async function openLeadWorkspace(leadId, tab, replaceNotif) {
+      const wasOpen = !!STATE.activeLeadId;
+      const prevScrollY = window.scrollY;
+      STATE.wsCache = STATE.wsCache || {};
       STATE.activeLeadId = leadId;
       STATE.wsTab = tab || 'info';
+      const cachedWs = STATE.wsCache[leadId];
+      if (cachedWs) {
+        // Instant open from cache, then refresh silently in background
+        STATE.wsData = cachedWs;
+        STATE.wsRound = cachedWs.lead.currentRound || 1;
+        renderWorkspace(true);
+        if (replaceNotif) {
+          WSNav.popProgrammatic('notif', { type: 'workspace', leadId, prevScrollY, key: leadId });
+        } else if (!wasOpen) {
+          WSNav.push({ type: 'workspace', leadId, prevScrollY, key: leadId });
+        }
+        apiCall('crmGetLeadWorkspace', { leadId }).then(res => {
+          if (res && res.success) {
+            STATE.wsCache[leadId] = res;
+            if (STATE.activeLeadId === leadId) {
+              STATE.wsData = res;
+              renderWorkspace(false);
+            }
+          }
+        }).catch(() => {});
+        return;
+      }
       const res = await apiCall('crmGetLeadWorkspace', { leadId });
-      if (!res.success) return toast(res.error || 'Could not open lead workspace.', true);
+      if (!res || !res.success) {
+        if (!wasOpen) STATE.activeLeadId = null;
+        return toast((res && res.error) || 'Could not open lead workspace.', true);
+      }
+      STATE.wsCache[leadId] = res;
       STATE.wsData = res;
       STATE.wsRound = res.lead.currentRound || 1;
-      renderWorkspace();
+      renderWorkspace(true);
+      if (replaceNotif) {
+        WSNav.popProgrammatic('notif', { type: 'workspace', leadId, prevScrollY, key: leadId });
+      } else if (!wasOpen) {
+        WSNav.push({ type: 'workspace', leadId, prevScrollY, key: leadId });
+      }
     }
-    function closeWorkspace() {
+    function closeWorkspace(fromPop) {
+      const wasOpen = !!STATE.activeLeadId;
+      const prevWinY = window.scrollY;
       STATE.activeLeadId = null; STATE.wsData = null;
       document.getElementById('workspace-root').innerHTML = '';
-      if (STATE.user) loadBootstrap().then(render);
+      if (wasOpen && !fromPop) {
+        WSNav.popMatchingRange(['wsTab']);
+        WSNav.popProgrammatic('workspace');
+      }
+      if (STATE.user) {
+        render();
+        window.scrollTo({ top: prevWinY, behavior: 'instant' });
+        loadBootstrap().then(() => {
+          if (STATE.user && !STATE.activeLeadId) {
+            render();
+            window.scrollTo({ top: prevWinY, behavior: 'instant' });
+          }
+        });
+      }
     }
     async function refreshWorkspace() {
       if (!STATE.activeLeadId) return;
-      const res = await apiCall('crmGetLeadWorkspace', { leadId: STATE.activeLeadId });
-      if (res.success) { STATE.wsData = res; renderWorkspace(); }
+      const leadId = STATE.activeLeadId;
+      const res = await apiCall('crmGetLeadWorkspace', { leadId });
+      if (res && res.success) {
+        STATE.wsCache = STATE.wsCache || {};
+        STATE.wsCache[leadId] = res;
+        if (STATE.activeLeadId === leadId) {
+          STATE.wsData = res;
+          renderWorkspace(false);
+        }
+      }
     }
 
-    function renderWorkspace() {
+    function renderWorkspace(resetTabScroll) {
       const wd = STATE.wsData;
       if (!wd) return;
+      const wsRoot = document.getElementById('workspace-root');
+      const prevWsBody = wsRoot ? wsRoot.querySelector('.ws-body') : null;
+      const prevBodyScroll = (!resetTabScroll && prevWsBody) ? prevWsBody.scrollTop : 0;
+      const prevChat = document.getElementById('ws-chat-scroll');
+      const prevChatScroll = prevChat ? prevChat.scrollTop : null;
+      const chatNearBottom = prevChat ? (prevChat.scrollHeight - prevChat.scrollTop - prevChat.clientHeight < 64) : true;
       const l = wd.lead;
       const tabs = [
         ['info','Client Information'],['curation','Curation & Proposals'],['messenger','Messenger'],
         ['visits','Venue Visits'],['booking','Booking'],['payments','Payments'],
         ['documents','Documents'],['activity','Activity Log']
       ];
-      document.getElementById('workspace-root').innerHTML = `
+      wsRoot.innerHTML = `
         <div class="workspace-overlay" role="dialog" aria-modal="true" aria-label="Lead Workspace ${esc(l.leadId)}">
           <div class="ws-header">
             <div class="ws-header-left">
-              <span class="brand" style="font-size:18px;cursor:default">WIDESTAR</span>
+              <img class="ws-brand-logo-img" src="${WS_LOGO_URL}" alt="WideStar" draggable="false" style="height:28px" />
               <span class="mono" style="color:var(--gold);font-weight:600">${esc(l.leadId)}</span>
               <div>
                 <div class="serif" style="font-size:24px;line-height:1.1;color:#fff">${esc(l.clientName)}</div>
@@ -3095,9 +4460,9 @@
             </div>
           </div>
           <nav class="ws-nav">
-            ${tabs.map(([id, label]) => `<button class="ws-tab ${STATE.wsTab === id ? 'active' : ''}" onclick="STATE.wsTab='${id}';renderWorkspace()">${label}</button>`).join('')}
+            ${tabs.map(([id, label]) => `<button class="ws-tab ${STATE.wsTab === id ? 'active' : ''}" onclick="setWsTab('${id}')">${label}</button>`).join('')}
           </nav>
-          <div class="ws-body">
+          <div class="ws-body ${STATE.wsTab === 'messenger' ? 'ws-chat-mode' : ''}">
             ${STATE.wsTab === 'info' ? wsInfo() : ''}
             ${STATE.wsTab === 'curation' ? wsCuration() : ''}
             ${STATE.wsTab === 'messenger' ? wsMessenger() : ''}
@@ -3107,9 +4472,28 @@
             ${STATE.wsTab === 'documents' ? wsDocuments() : ''}
             ${STATE.wsTab === 'activity' ? wsActivity() : ''}
           </div>
+          ${STATE.wsTab !== 'messenger' ? `
+            <button type="button" class="ws-chat-fab" aria-label="Open Lead Messenger" title="Open Messenger" onclick="setWsTab('messenger')">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              ${Number(wd.unreadMessages || 0) > 0 ? `<span class="ws-chat-fab-badge">${Number(wd.unreadMessages)}</span>` : ''}
+            </button>` : ''}
         </div>`;
+      const newWsBody = wsRoot.querySelector('.ws-body');
+      if (newWsBody && prevBodyScroll > 0) newWsBody.scrollTop = prevBodyScroll;
       const cb = document.getElementById('ws-chat-scroll');
-      if (cb) cb.scrollTop = cb.scrollHeight;
+      if (cb) {
+        const wsMsgs = (wd.messages || []).length;
+        const chatKey = l.leadId + ':' + STATE.wsTab;
+        const justEntered = chatKey !== STATE.lastWsChatKey;
+        if (STATE.forceWsChatScroll || justEntered || (wsMsgs > STATE.lastWsChatCount && chatNearBottom)) {
+          cb.scrollTop = cb.scrollHeight;
+        } else if (prevChatScroll !== null) {
+          cb.scrollTop = prevChatScroll;
+        }
+        STATE.lastWsChatCount = wsMsgs;
+        STATE.lastWsChatKey = chatKey;
+        STATE.forceWsChatScroll = false;
+      }
     }
 
     function wsInfo() {
@@ -3154,8 +4538,8 @@
               <h2 class="panel-title" style="margin-bottom:10px">Client Portal Access</h2>
               ${l.clientId ? `
                 <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:14px;margin-bottom:14px">
-                  <div class="kpi-label">Unique Client ID (Login Only)</div>
-                  <div class="mono" style="font-size:24px;font-weight:700;letter-spacing:0.06em;margin-top:4px">${esc(l.clientId)}</div>
+                  <div class="kpi-label">6-Digit Client ID (Login Only)</div>
+                  <div class="mono" style="font-size:26px;font-weight:700;letter-spacing:0.14em;font-variant-numeric:tabular-nums;margin-top:4px">${esc(l.clientId)}</div>
                   <div class="meta-line" style="margin-top:6px">Status: <span class="st st-ok">${esc(client ? client.accountStatus : 'Active')}</span></div>
                 </div>
                 <div class="row-gap">
@@ -3320,9 +4704,9 @@
     function wsMessenger() {
       const msgs = STATE.wsData.messages || [];
       return `
-        <section class="panel" style="max-width:860px;margin:0 auto;overflow:hidden">
+        <section class="panel ws-chat-panel">
           <div class="panel-head"><h2 class="panel-title">Direct Client Messenger · ${esc(STATE.wsData.lead.clientName)}</h2></div>
-          <div id="ws-chat-scroll" class="chat-messages" style="height:430px">
+          <div id="ws-chat-scroll" class="chat-messages">
             ${msgs.map(m => {
               const out = m.SenderRole !== 'Client';
               return `<div class="bubble ${out ? 'out' : 'in'}"><div>${esc(m.Body)}</div><div class="bubble-meta">${esc(m.SenderName)} (${esc(m.SenderRole)}) · ${esc(fmtTime(m.CreatedAt))}</div></div>`;
@@ -3422,7 +4806,7 @@
 
         <div class="invoice-sheet" style="margin-bottom:18px">
           <div class="invoice-banner">
-            <div><div class="brand" style="cursor:default">WIDESTAR</div><div style="font-size:12px;color:rgba(247,243,236,0.72)">Commission Invoice · Venue Services</div></div>
+            <div><img class="ws-brand-logo-img" src="${WS_LOGO_URL}" alt="WideStar" draggable="false" style="height:30px" /><div style="font-size:12px;color:rgba(247,243,236,0.72)">Commission Invoice · Venue Services</div></div>
             <div style="text-align:right"><div class="mono" style="color:var(--gold);font-size:17px">${esc(inv.InvoiceID)}</div><div style="font-size:12px;opacity:0.78">Issued ${esc(fmtDate(inv.CreatedAt))}</div></div>
           </div>
           <div class="form-grid" style="margin-bottom:18px">
@@ -3487,8 +4871,10 @@
     // =========================================================================
     // MODALS
     // =========================================================================
-    function showModal(title, bodyHtml, footHtml, large) {
-      document.getElementById('modal-root').innerHTML = `
+    function showModal(title, bodyHtml, footHtml, large, stepRestoreFn) {
+      const mr = document.getElementById('modal-root');
+      const alreadyOpen = mr && !!mr.innerHTML;
+      mr.innerHTML = `
         <div class="backdrop" onclick="if(event.target===this) closeModal()">
           <div class="modal ${large ? 'modal-lg' : ''}" role="dialog" aria-modal="true">
             <div class="modal-head" style="flex-direction:column;align-items:stretch;gap:0">
@@ -3501,8 +4887,19 @@
             ${footHtml ? `<div class="modal-foot">${footHtml}</div>` : ''}
           </div>
         </div>`;
+      if (!alreadyOpen) WSNav.push({ type: 'modal', key: title });
+      else if (typeof stepRestoreFn === 'function') WSNav.push({ type: 'modalStep', key: title, restore: stepRestoreFn });
+      else WSNav.replaceTop({ type: 'modal', key: title });
     }
-    function closeModal() { document.getElementById('modal-root').innerHTML = ''; }
+    function closeModal(fromPop) {
+      const mr = document.getElementById('modal-root');
+      const wasOpen = mr && !!mr.innerHTML;
+      if (mr) mr.innerHTML = '';
+      if (wasOpen && !fromPop) {
+        WSNav.popMatchingRange(['modalStep']);
+        WSNav.popProgrammatic('modal');
+      }
+    }
 
     function convertInquiryToLead(q) { openNewLeadModal(q); }
     function openNewLeadModal(prefill) {
@@ -3936,18 +5333,20 @@
       showModal('Update Curated Venues?', `
         <p style="margin:0;color:var(--ink-2);line-height:1.55">You updated preferences that affect venue matching. Choose how you would like to curate venues:</p>`,
         `<button class="btn btn-outline" onclick="closeModal()">Not now</button>
-         <button class="btn btn-outline" onclick="confirmAutoCurateMode('replace', ${roundNumber})">Curate for this round</button>
-         <button class="btn btn-gold" onclick="confirmAutoCurateMode('next', ${roundNumber})">Curate for next round</button>`);
+         <button class="btn btn-outline" onclick="confirmAutoCurateMode('replace', ${roundNumber}, true)">Curate for this round</button>
+         <button class="btn btn-gold" onclick="confirmAutoCurateMode('next', ${roundNumber}, true)">Curate for next round</button>`);
     }
 
-    function confirmAutoCurateMode(mode, roundNumber) {
+    function confirmAutoCurateMode(mode, roundNumber, fromChoiceModal) {
       const msg = mode === 'replace'
         ? `This will override any curated venues for Round ${roundNumber}. Are you sure you want to continue?`
         : `This will start a new round with new curated venues. Are you sure you want to continue?`;
       showModal(mode === 'replace' ? 'Override Current Round?' : 'Start Next Round?', `
         <p style="margin:0;color:var(--ink-2);line-height:1.55">${esc(msg)}</p>`,
         `<button class="btn btn-outline" onclick="closeModal()">Cancel</button>
-         <button class="btn btn-gold" onclick="runAutoCurate('${mode}', ${roundNumber})">Yes, Continue</button>`);
+         <button class="btn btn-gold" onclick="runAutoCurate('${mode}', ${roundNumber})">Yes, Continue</button>`,
+        false,
+        fromChoiceModal ? () => openCurationChangeModal(roundNumber) : null);
     }
 
     function triggerAutoCurateCheck(roundNumber) {
@@ -4021,13 +5420,44 @@
     async function sendWsMessage(e) {
       e.preventDefault();
       const inp = document.getElementById('ws-msg-input');
-      if (!inp.value.trim()) return;
-      const res = await apiCall('crmSendMessage', { leadId: STATE.activeLeadId, text: inp.value.trim() });
-      if (res.success) { inp.value = ''; await refreshWorkspace(); }
+      const body = inp ? inp.value.trim() : '';
+      if (!body || !STATE.wsData) return;
+      const leadId = STATE.activeLeadId;
+      const prevMsgs = (STATE.wsData.messages || []).slice();
+      const tempId = 'MSG-TMP-' + Date.now();
+      STATE.wsData.messages = prevMsgs.concat([{
+        MessageID: tempId,
+        SenderRole: (STATE.user && STATE.user.role) || 'Agent',
+        SenderName: (STATE.user && STATE.user.fullName) || 'You',
+        Body: body,
+        CreatedAt: new Date().toISOString()
+      }]);
+      inp.value = '';
+      STATE.forceWsChatScroll = true;
+      renderWorkspace(false);
+      const res = await apiCall('crmSendMessage', { leadId, text: body });
+      if (!res || !res.success) {
+        if (STATE.activeLeadId === leadId && STATE.wsData) {
+          STATE.wsData.messages = prevMsgs;
+          renderWorkspace(false);
+        }
+        return toast((res && res.error) || 'Could not send message.', true);
+      }
+      if (res.messageId && STATE.activeLeadId === leadId && STATE.wsData) {
+        STATE.wsData.messages = (STATE.wsData.messages || []).map(m => m.MessageID === tempId ? Object.assign({}, m, { MessageID: res.messageId }) : m);
+      }
     }
     async function updateVisit(visitId, status) {
-      await apiCall('crmUpdateVisitStatus', { visitId, status });
-      await refreshWorkspace(); toast('Visit updated.');
+      if (STATE.wsData && Array.isArray(STATE.wsData.visits)) {
+        STATE.wsData.visits = STATE.wsData.visits.map(v => String(v.VisitID) === String(visitId) ? Object.assign({}, v, { Status: status }) : v);
+        renderWorkspace(false);
+      }
+      toast('Visit updated.');
+      const res = await apiCall('crmUpdateVisitStatus', { visitId, status });
+      if (!res || !res.success) {
+        await refreshWorkspace();
+        toast((res && res.error) || 'Could not update visit.', true);
+      }
     }
     async function toggleAgent(agentId, status) {
       await apiCall('crmToggleAgentStatus', { agentId, status });
@@ -4049,4 +5479,3 @@
   </script>
 </body>
 </html>
-
